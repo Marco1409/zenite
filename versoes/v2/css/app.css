@@ -791,11 +791,16 @@ body.menu-open .menu-btn i:last-child{transform:rotate(-45deg)}
   .missions{grid-template-columns:1fr}
   .banner{height:520px}
   .home-banner{height:700px}
-  .b-copy{top:8%}
+  .b-copy{top:8%;text-shadow:0 1px 16px rgba(6,24,64,.6)}
   .b-actions{flex-direction:column;align-items:flex-start;gap:16px}
   .home-banner .kid{right:-6%;height:38%}
   .sim-banner .kid{right:-6%;height:46%}
   .streak{padding:0 12px}
+  .a-head-in{padding:0 8px 0 14px}
+  .a-right{gap:8px}
+  .a-logo span{font-size:24px}
+  .a-head .theme-btn{padding:0 6px}
+  .tab{flex:none;white-space:nowrap;padding:0 13px}
   .prof-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
   .prof-stats .stat{padding:14px 12px}
   .prof-stats .stat-v{font-size:30px}
@@ -818,6 +823,10 @@ body.menu-open .menu-btn i:last-child{transform:rotate(-45deg)}
   .sum{padding:30px 22px}
 }
 
+@media (max-width:400px){
+  .streak .dot{display:none}
+  .streak{padding:0 10px;font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }

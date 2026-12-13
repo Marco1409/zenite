@@ -102,7 +102,7 @@ void main(){
       fLine = mix(-e, e, k) - d;
     } else if (st < 4.5){                           /* 4 shredder strips */
       float n = 7.;
-      float x01 = (p.x + A * .5) / A;
+      float x01 = (p.x + A * .5) / A + .005 * snoise(vec2(p.y * 14., 1.7)) + .002 * snoise(vec2(p.y * 50., 4.1));
       float i = floor(x01 * n);
       float dl = hash(vec2(i, 3.7));
       float ki = clamp(k * 1.7 - dl * .7, 0., 1.);
@@ -130,7 +130,7 @@ void main(){
       fLine = mix(-M, hy, k) - abs(p.y);
     } else {                                        /* 8 bars rising in a wave */
       float n = 9.;
-      float x01 = (p.x * dr + A * .5) / A;
+      float x01 = (p.x * dr + A * .5) / A + .005 * snoise(vec2(p.y * 14., 5.3)) + .002 * snoise(vec2(p.y * 50., 2.9));
       float i = floor(clamp(x01, 0., .999) * n);
       float ki = clamp(k * 1.6 - (i / (n - 1.)) * .6, 0., 1.);
       fLine = mix(-hy, hy, ki) - p.y;
@@ -456,34 +456,45 @@ class TearScene {
   }
 }
 
-/* ═════════════ The veil: full-screen paper for transitions ═════════════ */
+/* ═════════════ The veil: full-screen paper for transitions ═════════════
+   uOpen is how much of the screen is a hole: 0 = all paper, 1 = page visible.
+   A spec picks the tear: { style, dir, origin: [cssX, cssY], paper: 'sky' | 'athena' }
+     0 sweep  1 iris  2 curtain  3 diagonal  4 strips  5 split  6 holes  7 eyelid  8 bars */
+const ease = {
+  inOut: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  out: k => 1 - Math.pow(1 - k, 3.4),
+};
 class Veil {
   constructor(el, srcs) {
     this.el = el;
     this.canvas = el.querySelector('canvas');
-    this.srcs = srcs;               // { light: sky, dark: night }
+    this.srcs = srcs;               // { sky: {light, dark}, athena: {light, dark} }
     this.ok = false;
-    this.phase = 1; this.open = 0; this.fade = 1;
+    this.open = 0; this.fade = 1;
+    this.spec = { style: 0, dir: 1 };
+    this.paper = 'sky';
+    this.tex = {}; this.aspect = {};
     this.t0 = performance.now();
     const ctx = makeGL(this.canvas);
     if (!ctx) { this.ready = Promise.resolve(); return; }
     this.gl = ctx.gl; this.u = ctx.u;
-    this.gl.uniform1f(this.u.uMode, 3);
-    this.gl.uniform1f(this.u.uDrift, 0);
-    this.gl.uniform2f(this.u.uAnchor, .5, .5);
-    this.gl.uniform1f(this.u.uHasP2, 0);
-    this.gl.uniform1i(this.u.uCount, 0);
-    this.gl.uniform1f(this.u.uHover, 0);
-    this.gl.uniform2f(this.u.uPar, 0, 0);
-    this.gl.uniform2f(this.u.uMouse, 0, 0);
-    this.gl.uniform3fv(this.u.uTears, new Float32Array(MAX_TEARS * 3));
-    this.ready = Promise.all([loadImage(srcs.light), loadImage(srcs.dark)]).then(([a, b]) => {
-      try {
-        this.tex = { light: texture(this.gl, a, 0), dark: texture(this.gl, b, 0) };
-        this.aspect = { light: a.naturalWidth / a.naturalHeight, dark: b.naturalWidth / b.naturalHeight };
-        this.ok = true;
-      } catch (e) { this.ok = false; }
-    }).catch(() => {});
+    const gl = this.gl, u = this.u;
+    gl.uniform1f(u.uMode, 3);
+    gl.uniform1f(u.uDrift, 0);
+    gl.uniform2f(u.uAnchor, .5, .5);
+    gl.uniform1f(u.uHasP2, 0);
+    gl.uniform1i(u.uCount, 0);
+    gl.uniform1f(u.uHover, 0);
+    gl.uniform2f(u.uPar, 0, 0);
+    gl.uniform2f(u.uMouse, 0, 0);
+    gl.uniform3fv(u.uTears, new Float32Array(MAX_TEARS * 3));
+    const load = key => Promise.all([loadImage(srcs[key].light), loadImage(srcs[key].dark)]).then(([a, b]) => {
+      this.tex[key] = { light: texture(gl, a, 0), dark: texture(gl, b, 0) };
+      this.aspect[key] = { light: a.naturalWidth / a.naturalHeight, dark: b.naturalWidth / b.naturalHeight };
+    });
+    this.ready = load('sky').then(() => { this.ok = true; }).catch(() => {});
+    /* the statue paper is a bonus: load it after the sky, never wait for it */
+    this.ready.then(() => srcs.athena && load('athena').catch(() => {}));
     addEventListener('resize', () => { if (this.el.classList.contains('on')) this.draw(); });
   }
 
@@ -499,21 +510,31 @@ class Veil {
 
   setTheme(theme) { this.theme = theme === 'dark' ? 'dark' : 'light'; }
 
+  use(spec) {
+    this.spec = Object.assign({ style: 0, dir: 1 }, spec);
+    this.paper = this.spec.paper && this.tex[this.spec.paper] ? this.spec.paper : 'sky';
+  }
+
   draw() {
     if (!this.ok) return;
-    const { gl, u } = this;
+    const { gl, u, spec } = this;
     this.resize();
+    const W = innerWidth, H = innerHeight;
+    const o = spec.origin || [W / 2, H / 2];
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.tex[this.theme]);
+    gl.bindTexture(gl.TEXTURE_2D, this.tex[this.paper][this.theme]);
     gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height);
     gl.uniform1f(u.uDpr, this.dpr);
-    gl.uniform1f(u.uCssH, innerHeight);
+    gl.uniform1f(u.uCssH, H);
     gl.uniform1f(u.uTime, (performance.now() - this.t0) / 1000);
     gl.uniform1f(u.uZoom, 1.0);
-    gl.uniform1f(u.uPaperA, this.aspect[this.theme]);
+    gl.uniform1f(u.uPaperA, this.aspect[this.paper][this.theme]);
     gl.uniform1f(u.uPaper2A, 1);
     gl.uniform1f(u.uUnderA, 1);
-    gl.uniform1f(u.uPhase, this.phase);
+    gl.uniform1f(u.uPhase, 0);
+    gl.uniform1f(u.uStyle, spec.style);
+    gl.uniform1f(u.uDir, spec.dir < 0 ? -1 : 1);
+    gl.uniform2f(u.uOrigin, (o[0] - W / 2) / H, (H / 2 - o[1]) / H);
     gl.uniform1f(u.uOpen, this.open);
     gl.uniform1f(u.uFade, this.fade);
     gl.clearColor(0, 0, 0, 0);
@@ -527,16 +548,17 @@ class Veil {
     this.el.classList.add('on');
     if (!this.ok) { this.el.classList.add('solid'); return; }
     this.el.classList.remove('solid');
-    this.phase = 1; this.open = 0; this.fade = 1;
+    this.use({ style: 0 });
+    this.open = 0; this.fade = 1;
     this.draw();
   }
 
-  tween(dur, ease, fn) {
+  tween(dur, fn, from, to) {
     return new Promise(res => {
       const t0 = performance.now();
       const step = () => {
         const k = Math.min(1, (performance.now() - t0) / dur);
-        fn(ease(k));
+        this.open = from + (to - from) * fn(k);
         this.draw();
         if (k < 1) requestAnimationFrame(step); else res();
       };
@@ -544,8 +566,8 @@ class Veil {
     });
   }
 
-  /* paper sweeps across the screen from the right */
-  cover(theme) {
+  /* paper closes over the page */
+  cover(theme, spec = {}) {
     this.setTheme(theme);
     this.el.classList.add('on');
     if (!this.ok || REDUCED) {
@@ -555,17 +577,18 @@ class Veil {
     }
     this.el.classList.remove('solid');
     this.el.style.opacity = '';
-    this.phase = 0; this.open = 0; this.fade = 1;
-    return this.tween(620, k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, v => (this.open = v));
+    this.use(spec);
+    this.fade = 1;
+    return this.tween(spec.dur || 680, ease.inOut, 1, 0);
   }
 
-  /* paper rips open from the middle and falls away */
-  reveal() {
-    if (!this.ok || REDUCED) {
+  /* paper tears away and shows the new page */
+  reveal(spec = {}) {
+    if (!this.ok || REDUCED || this.el.classList.contains('solid')) {
       return this.fadeTo(0, REDUCED ? 120 : 380).then(() => { this.el.classList.remove('on', 'solid'); this.el.style.opacity = ''; });
     }
-    this.phase = 1; this.open = 0;
-    return this.tween(980, k => 1 - Math.pow(1 - k, 3.4), v => (this.open = v)).then(() => {
+    this.use(Object.assign({ paper: this.spec.paper }, spec));
+    return this.tween(spec.dur || 1050, ease.out, 0, 1).then(() => {
       this.el.classList.remove('on');
       this.open = 0;
     });

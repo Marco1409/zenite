@@ -1,17 +1,56 @@
 /* ═══════════════════════════════════════════════════════════
-   Zênite — router, motion and theme
+   Zênite v2 — router, motion, theme and game feedback
    ═══════════════════════════════════════════════════════════ */
 (function () {
 'use strict';
 
 const { TearScene, Veil, REDUCED } = window.Tear;
 const Pages = window.Pages;
-const { NAV, CHECK, GLYPH, THEME_ICONS } = window.ZIcons;
+const { NAV, CHECK, GLYPH, MOON, SUN, I } = window.ZIcons;
+const Store = window.Store;
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const app = document.getElementById('app');
 const veilEl = document.getElementById('veil');
-const veil = new Veil(veilEl, { light: 'assets/ceu.webp', dark: 'assets/noite.webp' });
+const veil = new Veil(veilEl, {
+  sky: { light: 'assets/ceu.webp', dark: 'assets/ceu-noite.webp' },
+  athena: { light: 'assets/atena.webp', dark: 'assets/atena-noite.webp' },
+});
+
+/* ── one transition per pair of tabs ──
+   The page you leave decides how the paper closes, the page you open decides
+   how it tears away, and the menu order decides the direction. */
+const ORDER = ['', 'inicio', 'questoes', 'provas', 'simulados', 'desempenho', 'revisao', 'perfil'];
+const avatarPoint = () => {
+  const a = document.querySelector('.a-head .avatar, .prof-ava');
+  if (!a) return [innerWidth - 60, 46];
+  const r = a.getBoundingClientRect();
+  return [r.left + r.width / 2, Math.max(20, r.top + r.height / 2)];
+};
+const EXIT = {
+  '': () => ({ style: 2, dir: -1 }),                                    /* rises from the bottom */
+  inicio: d => ({ style: 0, dir: d }),                                  /* sweeps sideways */
+  questoes: d => ({ style: 4, dir: d, dur: 760 }),                      /* shredder strips */
+  provas: d => ({ style: 3, dir: d, paper: 'athena' }),                 /* diagonal, statue paper */
+  simulados: () => ({ style: 1, origin: [innerWidth / 2, innerHeight / 2] }), /* iris closing */
+  desempenho: () => ({ style: 2, dir: 1 }),                             /* falls from the top */
+  revisao: d => ({ style: 1, origin: d > 0 ? [innerWidth, innerHeight] : [0, 0], paper: 'athena' }), /* from a corner */
+  perfil: () => ({ style: 1, origin: avatarPoint() }),                  /* closes on the avatar */
+};
+const ENTER = {
+  '': () => ({ style: 7 }),                                             /* eyelid */
+  inicio: () => ({ style: 1, origin: [innerWidth / 2, innerHeight * .45] }), /* torn from the centre */
+  questoes: () => ({ style: 6, dur: 1200 }),                            /* punched holes */
+  provas: () => ({ style: 5 }),                                         /* cracks down the middle */
+  simulados: d => ({ style: 4, dir: -d, dur: 1150 }),                   /* strips */
+  desempenho: d => ({ style: 8, dir: d, dur: 1200 }),                   /* columns rising, like a chart */
+  revisao: d => ({ style: 3, dir: -d }),                                /* diagonal */
+  perfil: () => ({ style: 1, origin: avatarPoint() }),                  /* opens from the avatar */
+};
+const transition = (from, to) => {
+  const d = ORDER.indexOf(to) >= ORDER.indexOf(from) ? 1 : -1;
+  return { out: EXIT[from](d), in: ENTER[to](d) };
+};
 const ROUTES = ['', 'inicio', 'questoes', 'provas', 'simulados', 'desempenho', 'revisao', 'perfil'];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const html = document.documentElement;
@@ -31,21 +70,32 @@ const theme = () => html.dataset.theme === 'dark' ? 'dark' : 'light';
 function setTheme(t, persist) {
   html.dataset.theme = t;
   if (persist) { try { localStorage.setItem('zenite-theme', t); } catch (e) {} }
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#060c18' : '#ffffff');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0a101e' : '#f5f8ff');
   document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro'));
   document.querySelectorAll('.menu .tlabel').forEach(l => (l.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro'));
 }
 let busy = false, pending = null;
-async function toggleTheme() {
+async function toggleTheme(e) {
   if (busy) return;
   busy = true;
   const next = theme() === 'dark' ? 'light' : 'dark';
+  const btn = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget : document.querySelector('[data-theme-toggle]');
+  const r = btn ? btn.getBoundingClientRect() : null;
+  const origin = r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth - 80, 46];
   lenis && lenis.stop();
-  await veil.cover(next);
+  /* the new sky closes in around the switch, the page is rebuilt with the night (or day) prints, then it opens again */
+  await veil.cover(next, { style: 1, origin, dur: 720 });
   setTheme(next, true);
-  await wait(80);
-  await veil.reveal();
+  const y = lenis ? lenis.scroll : scrollY;
+  unmount();
+  mount(current ? current.name : parse());
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+  await Promise.race([Promise.all([...app.querySelectorAll('img')].map(im => im.decode().catch(() => {}))), wait(600)]);
+  ScrollTrigger.refresh();
   lenis && lenis.start();
+  const rev = veil.reveal({ style: 1, origin, dur: 1000 });
+  setTimeout(() => enter(app, current.ctx, true), REDUCED ? 0 : 200);
+  await rev;
   busy = false;
   if (pending !== null) { const p = pending; pending = null; if (p !== current.name) navigate(); }
 }
@@ -70,8 +120,8 @@ menu.innerHTML = `
       ${[['', 'Página inicial']].concat(NAV, [['perfil', 'Perfil']]).map(([id, l], i) => `<a href="#/${id}" data-r="${id}"><span class="n">0${i + 1}</span><span>${l}</span></a>`).join('')}
     </nav>
     <div class="menu-foot">
-      <span>Banco de questões / UFRGS e PUC-RS</span>
-      <button class="theme-btn" data-theme-toggle>${THEME_ICONS}<span class="tlabel">Modo escuro</span></button>
+      <span>Banco de questões / UFRGS e PUCRS</span>
+      <button class="theme-btn" data-theme-toggle><span class="ic">${MOON}${SUN}</span><span class="tlabel">Modo escuro</span></button>
     </div>
   </div>`;
 let menuTl = null;
@@ -127,6 +177,7 @@ function makeCtx(name) {
     quick(el, prop, dur) { return gsap.quickTo(el, prop, { duration: dur, ease: 'power3.out' }); },
     onEnter(el, fn) { ctx.enterQueue.push([el, fn]); },
     toast, go: h => { location.hash = h; },
+    reward: (events, from) => reward(events, from),
     scrollTo(el, offset) { lenis ? lenis.scrollTo(el, { offset, duration: 1 }) : el.scrollIntoView({ behavior: 'smooth' }); },
     refresh() { ScrollTrigger.refresh(); },
     swapText(el, text) {
@@ -217,7 +268,7 @@ function makeCtx(name) {
           hide.hidden = true; gsap.set(hide, { clearProps: 'all' });
           show.hidden = false;
           gsap.fromTo(show, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'expo.out' });
-          gsap.from(show.querySelectorAll('.area-row, .mission, .topics li, .league li, .h2, .sec-head'), { autoAlpha: 0, y: 14, duration: .7, stagger: .04, ease: 'expo.out' });
+          gsap.from(show.querySelectorAll('.area-row, .mission, .topics li, .badge, .ladder li, .rule, .h2, .sec-head'), { autoAlpha: 0, y: 14, duration: .7, stagger: .04, ease: 'expo.out' });
           animateBars(show, .15);
           ScrollTrigger.refresh();
         } });
@@ -289,7 +340,7 @@ function play(el, delay) {
   }
 }
 
-function enter(root, ctx) {
+function enter(root, ctx, quick) {
   if (REDUCED) {
     ctx.enterQueue.forEach(([, fn]) => fn());
     return;
@@ -315,7 +366,7 @@ function enter(root, ctx) {
   };
   els.forEach(el => {
     const top = el.getBoundingClientRect().top;
-    if (top < vh * .96) play(el, Math.min(i++ * .065, .9));
+    if (top < vh * .96) play(el, Math.min(i++ * (quick ? .03 : .065), quick ? .4 : .9));
     else watch(el, () => play(el, 0));
   });
   // bars and counters start when they come into view
@@ -340,22 +391,24 @@ function enter(root, ctx) {
 let lastBar = null;
 function wireChrome(root, ctx) {
   root.querySelectorAll('[data-theme-toggle]').forEach(b => ctx.on(b, 'click', toggleTheme));
+  syncLive(root);
   root.querySelectorAll('[data-menu]').forEach(b => ctx.on(b, 'click', openMenu));
   setTheme(theme());
 
   const nav = root.querySelector('.a-nav');
   if (nav) {
-    const barEl = nav.querySelector('.a-nav-bar');
+    const barEl = nav.querySelector('.a-nav-pill');
     const active = nav.querySelector('a.on');
-    const pos = a => { const r = a.getBoundingClientRect(), nr = nav.getBoundingClientRect(); return { x: r.left - nr.left, w: r.width }; };
-    const moveTo = (p, d) => gsap.to(barEl, { x: p.x, width: p.w, autoAlpha: 1, duration: d, ease: 'expo.out' });
+    const pos = a => { const r = a.getBoundingClientRect(), nr = nav.getBoundingClientRect(); return { x: r.left - nr.left, y: r.top - nr.top, w: r.width }; };
+    const moveTo = (p, d) => gsap.to(barEl, { x: p.x, y: p.y, width: p.w, autoAlpha: 1, duration: d, ease: 'expo.out' });
     const home = () => active ? moveTo(pos(active), .7) : gsap.to(barEl, { autoAlpha: 0, width: 0, duration: .4 });
-    if (lastBar) gsap.set(barEl, { x: lastBar.x, width: lastBar.w, autoAlpha: 1 });
-    else if (active) gsap.set(barEl, { x: pos(active).x, width: pos(active).w });
+    if (lastBar) gsap.set(barEl, { x: lastBar.x, y: lastBar.y, width: lastBar.w, autoAlpha: 1 });
+    else if (active) gsap.set(barEl, { x: pos(active).x, y: pos(active).y, width: pos(active).w });
+    else gsap.set(barEl, { autoAlpha: 0 });
     ctx.enterHome = home;
     nav.querySelectorAll('a').forEach(a => ctx.on(a, 'mouseenter', () => moveTo(pos(a), .55)));
     ctx.on(nav, 'mouseleave', home);
-    ctx.on(window, 'resize', () => { if (active) gsap.set(barEl, { x: pos(active).x, width: pos(active).w }); });
+    ctx.on(window, 'resize', () => { if (active) gsap.set(barEl, { x: pos(active).x, y: pos(active).y, width: pos(active).w }); });
     ctx.cleanup.push(() => { lastBar = active ? pos(active) : null; });
   } else {
     ctx.cleanup.push(() => { lastBar = null; });
@@ -385,6 +438,131 @@ function wireChrome(root, ctx) {
     });
   }
 }
+
+/* ═════════════ Game feedback: live numbers, XP flight, level up ═════════════ */
+const fmtN = n => n.toLocaleString('pt-BR');
+function syncLive(root = document, animate) {
+  const L = Store.level(), S = Store.state;
+  const set = (key, val) => root.querySelectorAll(`[data-live="${key}"]`).forEach(el => {
+    if (el.textContent === String(val)) return;
+    el.textContent = val;
+    if (animate && !REDUCED) gsap.fromTo(el, { y: -8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'expo.out' });
+  });
+  set('lvl', L.n);
+  set('xp', `${L.xp} de ${L.need} XP`);
+  set('total', fmtN(S.total));
+  set('today', S.today);
+  set('streak', `${S.streak} dias`);
+  root.querySelectorAll('[data-live="ring"]').forEach(c => c.setAttribute('stroke-dasharray', `${(L.pct * 100).toFixed(1)} 100`));
+  root.querySelectorAll('[data-live="mini"]').forEach(m => animate && !REDUCED
+    ? gsap.to(m, { '--v': L.pct, duration: 1.2, ease: 'expo.out' })
+    : m.style.setProperty('--v', L.pct));
+  root.querySelectorAll('.avatar').forEach(a => {
+    a.setAttribute('aria-label', `Teu perfil, nível ${L.n}`);
+    a.title = `Nível ${L.n} · ${L.xp} de ${L.need} XP`;
+  });
+}
+
+function flyXP(amount, from, delay = 0) {
+  return new Promise(res => {
+    const target = document.querySelector('.a-head .avatar');
+    if (!target || REDUCED) { syncLive(document, true); return res(); }
+    const head = target.closest('.a-head');
+    head && head.classList.remove('hide');
+    const fr = (from && from.getBoundingClientRect) ? from.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    const chip = document.createElement('div');
+    chip.className = 'xp-fly';
+    chip.innerHTML = `${I.star}<span>+${amount} XP</span>`;
+    document.body.appendChild(chip);
+    const cw = chip.offsetWidth, chH = chip.offsetHeight;
+    const x0 = fr.left + fr.width - cw - 18, y0 = fr.top + fr.height / 2 - chH / 2;
+    const tr = target.getBoundingClientRect();
+    const x1 = tr.left + tr.width / 2 - cw / 2, y1 = tr.top + tr.height / 2 - chH / 2;
+    const mid = { x: (x0 + x1) / 2 - 80, y: Math.min(y0, y1) - 90 };
+    const o = { t: 0 };
+    gsap.set(chip, { x: x0, y: y0, scale: .4, autoAlpha: 0 });
+    gsap.timeline({ delay, onComplete() {
+      chip.remove();
+      /* the avatar takes the hit: ring fills, a small bounce and sparks */
+      syncLive(document, true);
+      gsap.fromTo(target, { scale: 1.18 }, { scale: 1, duration: .9, ease: 'elastic.out(1,.45)' });
+      for (let i = 0; i < 9; i++) {
+        const sp = document.createElement('i');
+        sp.className = 'spark';
+        document.body.appendChild(sp);
+        const a = (i / 9) * Math.PI * 2, d = 26 + Math.random() * 16;
+        gsap.fromTo(sp, { x: tr.left + tr.width / 2 - 3, y: tr.top + tr.height / 2 - 3, scale: 1, autoAlpha: 1 },
+          { x: `+=${Math.cos(a) * d}`, y: `+=${Math.sin(a) * d}`, scale: 0, autoAlpha: 0, duration: .7, ease: 'power3.out', onComplete: () => sp.remove() });
+      }
+      res();
+    } })
+      .to(chip, { scale: 1, autoAlpha: 1, y: y0 - 16, duration: .45, ease: 'back.out(2.4)' })
+      .to(o, { t: 1, duration: .85, ease: 'power2.inOut', onUpdate() {
+        const t = o.t, u = 1 - t;
+        const yS = y0 - 16;
+        gsap.set(chip, { x: u * u * x0 + 2 * u * t * mid.x + t * t * x1, y: u * u * yS + 2 * u * t * mid.y + t * t * y1, scale: 1 - t * .45 });
+      } }, '+=.2')
+      .to(chip, { autoAlpha: 0, duration: .15 }, '-=.12');
+  });
+}
+
+const lvlEl = document.createElement('div');
+lvlEl.className = 'lvlup';
+lvlEl.setAttribute('role', 'dialog');
+lvlEl.setAttribute('aria-modal', 'true');
+lvlEl.setAttribute('aria-labelledby', 'lvlup-t');
+document.body.appendChild(lvlEl);
+function levelUp(L) {
+  lvlEl.innerHTML = `
+    <div class="scrim" data-close></div>
+    <div class="box">
+      <div class="sky"><img src="assets/aluno-comemora.webp" alt="" width="1100" height="1100"></div>
+      <p class="eyebrow">Subiu de nível</p>
+      <h2 class="serif" id="lvlup-t">Nível ${L.n}</h2>
+      <p>Faltam ${fmtN(L.need - L.xp)} XP pro nível ${L.n + 1}. ${L.n % 10 === 0 ? `Agora tu é <em>${L.title}</em>.` : `Título: ${L.title}.`}</p>
+      <button class="btn btn-blue" data-close>Continuar</button>
+    </div>`;
+  lvlEl.classList.add('on');
+  const box = lvlEl.querySelector('.box');
+  gsap.timeline()
+    .to(lvlEl.querySelector('.scrim'), { opacity: 1, duration: .4 })
+    .fromTo(box, { y: 60, scale: .9, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .9, ease: 'expo.out' }, '-=.2')
+    .fromTo(box.querySelector('.sky img'), { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1, ease: 'expo.out' }, '-=.6')
+    .fromTo(box.querySelectorAll('.eyebrow, h2, p, .btn'), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .06, ease: 'expo.out' }, '-=.8');
+  const colors = ['#2c71ee', '#12a37c', '#8665e8', '#ef8d34', '#f06879', '#259bb8'];
+  if (!REDUCED) for (let i = 0; i < 46; i++) {
+    const c = document.createElement('i');
+    c.className = 'confetti';
+    c.style.background = colors[i % colors.length];
+    document.body.appendChild(c);
+    gsap.fromTo(c, { x: innerWidth / 2, y: innerHeight / 2 - 60, rotation: 0 },
+      { x: innerWidth / 2 + (Math.random() - .5) * 760, y: innerHeight / 2 - 60 + (Math.random() - .7) * 520, rotation: Math.random() * 720,
+        duration: 1.4 + Math.random() * .6, ease: 'expo.out', onComplete() { gsap.to(c, { y: '+=200', autoAlpha: 0, duration: 1, ease: 'power1.in', onComplete: () => c.remove() }); } });
+  }
+  lenis && lenis.stop();
+  const close = () => {
+    lvlEl.removeEventListener('click', onClick);
+    removeEventListener('keydown', onKey);
+    gsap.to(box, { y: 30, autoAlpha: 0, duration: .35, ease: 'power2.in' });
+    gsap.to(lvlEl.querySelector('.scrim'), { opacity: 0, duration: .4, delay: .1, onComplete() { lvlEl.classList.remove('on'); lenis && lenis.start(); } });
+  };
+  const onClick = e => { if (e.target.closest('[data-close]')) close(); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  lvlEl.addEventListener('click', onClick);
+  addEventListener('keydown', onKey);
+  setTimeout(() => lvlEl.querySelector('.btn').focus({ preventScroll: true }), 400);
+}
+
+async function reward(events, from) {
+  for (let i = 0; i < events.length; i++) {
+    const ev = events[i];
+    if (!ev || ev.type !== 'xp') continue;
+    if (ev.reason && ev.reason.startsWith('Missão')) toast(`${ev.reason} · +${ev.amount} XP`);
+    await flyXP(ev.amount, from, i ? .15 : .35);
+    if (ev.leveled) { await wait(250); levelUp(ev.after); }
+  }
+}
+Store.on(ev => { if (ev.type === 'reset') syncLive(document, true); });
 
 /* ═════════════ Router ═════════════ */
 let current = null;
@@ -418,16 +596,17 @@ async function navigate() {
   if (current && name === current.name) return;
   if (busy) { pending = name; return; }
   busy = true;
+  const tr = transition(current ? current.name : '', name);
   await closeMenu(true);
   lenis && lenis.stop();
-  await veil.cover(theme());
+  await veil.cover(theme(), tr.out);
   unmount();
   scrollTop();
   mount(name);
   await Promise.race([Promise.all([...app.querySelectorAll('img')].map(im => im.decode().catch(() => {}))), wait(700)]);
   ScrollTrigger.refresh();
   lenis && lenis.start();
-  const rev = veil.reveal();
+  const rev = veil.reveal(tr.in);
   setTimeout(() => {
     enter(app, current.ctx);
     current.ctx.enterHome && setTimeout(current.ctx.enterHome, 250);
@@ -476,7 +655,7 @@ async function boot() {
   if (veil.ok) veil.cover0(theme());
   await new Promise(r => gsap.to(mark, { autoAlpha: 0, y: -14, duration: .45, ease: 'power2.in', onComplete: r }));
   ScrollTrigger.refresh();
-  const rev = veil.reveal();
+  const rev = veil.reveal(ENTER[name](1));
   setTimeout(() => {
     enter(app, current.ctx);
     current.ctx.enterHome && current.ctx.enterHome();

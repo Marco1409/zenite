@@ -25,14 +25,20 @@ elegante são bem-vindos.
   calculam tudo, então os números sempre fecham.
 - [x] `assets/`: `ceu-noite.webp`, `atena-noite.webp` (modo escuro) e
   `aluno-comemora.webp` (personagem comemorando, aparece no acerto).
-- [ ] `js/store.js`: XP, nível, sequência, respostas, missões (localStorage `zenite-v2`).
-- [ ] `css/app.css`: novo visual (tokens abaixo).
-- [ ] `js/pages.js`: reescrever as telas.
-- [ ] `js/tear.js`: estilos de véu por transição (`uStyle`, `uDir`, `uOrigin`) e
+- [x] `js/store.js`: XP, nível, sequência, respostas, missões (localStorage `zenite-v2`).
+- [x] `css/app.css`: novo visual (tokens abaixo).
+- [x] `js/pages.js`: reescrever as telas.
+- [x] `js/tear.js`: estilos de véu por transição (`uStyle`, `uDir`, `uOrigin`) e
   texturas por tema.
-- [ ] `js/app.js`: mapa de transições, troca de tema remontando a página,
+- [x] `js/app.js`: mapa de transições, troca de tema remontando a página,
   animação "+5 XP" voando até o avatar, tela de subida de nível.
-- [ ] Testar claro/escuro, todas as rotas, celular.
+- [x] Testar claro/escuro, todas as rotas, celular.
+
+## Testado (13/12/2026)
+
+Todas as rotas em claro e escuro (1440×900), celular (iPhone 13), os 9 estilos de rasgo,
+acerto com "+5 XP" voando até o avatar, subida de nível (24 → 25) com o cartão, troca de
+tema mantendo as respostas. Nenhum erro no console, sem rolagem horizontal no celular.
 
 ## Tokens (medidos no PDF, página 1440 de largura)
 
