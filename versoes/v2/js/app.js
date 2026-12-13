@@ -1,0 +1,489 @@
+/* ═══════════════════════════════════════════════════════════
+   Zênite — router, motion and theme
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const { TearScene, Veil, REDUCED } = window.Tear;
+const Pages = window.Pages;
+const { NAV, CHECK, GLYPH, THEME_ICONS } = window.ZIcons;
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+const app = document.getElementById('app');
+const veilEl = document.getElementById('veil');
+const veil = new Veil(veilEl, { light: 'assets/ceu.webp', dark: 'assets/noite.webp' });
+const ROUTES = ['', 'inicio', 'questoes', 'provas', 'simulados', 'desempenho', 'revisao', 'perfil'];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const html = document.documentElement;
+
+/* ── smooth scroll ── */
+let lenis = null;
+if (!REDUCED && window.Lenis) {
+  lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: 1 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+const scrollTop = () => { if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); };
+
+/* ── theme ── */
+const theme = () => html.dataset.theme === 'dark' ? 'dark' : 'light';
+function setTheme(t, persist) {
+  html.dataset.theme = t;
+  if (persist) { try { localStorage.setItem('zenite-theme', t); } catch (e) {} }
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#060c18' : '#ffffff');
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro'));
+  document.querySelectorAll('.menu .tlabel').forEach(l => (l.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro'));
+}
+let busy = false, pending = null;
+async function toggleTheme() {
+  if (busy) return;
+  busy = true;
+  const next = theme() === 'dark' ? 'light' : 'dark';
+  lenis && lenis.stop();
+  await veil.cover(next);
+  setTheme(next, true);
+  await wait(80);
+  await veil.reveal();
+  lenis && lenis.start();
+  busy = false;
+  if (pending !== null) { const p = pending; pending = null; if (p !== current.name) navigate(); }
+}
+
+/* ── toast ── */
+const toastEl = document.getElementById('toast');
+let toastT = 0;
+function toast(msg) {
+  toastEl.innerHTML = CHECK + `<span>${msg}</span>`;
+  toastEl.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toastEl.classList.remove('on'), 2400);
+}
+
+/* ── menu overlay ── */
+const menu = document.getElementById('menu');
+menu.innerHTML = `
+  <div class="menu-bg"></div>
+  <div class="menu-in">
+    <button class="menu-close" data-menu-close>Fechar <i></i></button>
+    <nav class="menu-list" aria-label="Menu">
+      ${[['', 'Página inicial']].concat(NAV, [['perfil', 'Perfil']]).map(([id, l], i) => `<a href="#/${id}" data-r="${id}"><span class="n">0${i + 1}</span><span>${l}</span></a>`).join('')}
+    </nav>
+    <div class="menu-foot">
+      <span>Banco de questões / UFRGS e PUC-RS</span>
+      <button class="theme-btn" data-theme-toggle>${THEME_ICONS}<span class="tlabel">Modo escuro</span></button>
+    </div>
+  </div>`;
+let menuTl = null;
+function openMenu() {
+  if (document.body.classList.contains('menu-open')) return closeMenu();
+  document.body.classList.add('menu-open');
+  menu.classList.add('on');
+  menu.querySelectorAll('.menu-list a').forEach(a => a.classList.toggle('on', a.dataset.r === (current && current.name)));
+  document.querySelectorAll('[data-menu]').forEach(b => b.setAttribute('aria-expanded', 'true'));
+  lenis && lenis.stop();
+  menuTl && menuTl.kill();
+  menuTl = gsap.timeline()
+    .fromTo(menu.querySelector('.menu-bg'), { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: REDUCED ? 0 : .8, ease: 'expo.inOut' })
+    .fromTo(menu.querySelectorAll('.menu-list a span:last-child'), { yPercent: 110 }, { yPercent: 0, duration: REDUCED ? 0 : .9, stagger: .045, ease: 'expo.out' }, '-=.35')
+    .fromTo(menu.querySelectorAll('.menu-list .n, .menu-foot, .menu-close'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .5, stagger: .02 }, '-=.7');
+  setTimeout(() => menu.querySelector('.menu-list a').focus({ preventScroll: true }), 300);
+}
+function closeMenu(instant) {
+  if (!document.body.classList.contains('menu-open')) return Promise.resolve();
+  document.body.classList.remove('menu-open');
+  document.querySelectorAll('[data-menu]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  menuTl && menuTl.kill();
+  return new Promise(res => {
+    if (instant) { menu.classList.remove('on'); lenis && lenis.start(); return res(); }
+    gsap.timeline({ onComplete() { menu.classList.remove('on'); lenis && lenis.start(); res(); } })
+      .to(menu.querySelectorAll('.menu-list a span:last-child, .menu-list .n, .menu-foot, .menu-close'), { autoAlpha: 0, duration: .25 })
+      .to(menu.querySelector('.menu-bg'), { clipPath: 'inset(0 0 100% 0)', duration: .6, ease: 'expo.inOut' }, '-=.1');
+  });
+}
+menu.addEventListener('click', e => {
+  if (e.target.closest('[data-menu-close]')) closeMenu();
+  const a = e.target.closest('.menu-list a');
+  if (a && a.dataset.r === (current && current.name)) { e.preventDefault(); closeMenu(); }
+  if (e.target.closest('[data-theme-toggle]')) { closeMenu(true); toggleTheme(); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ═════════════ Page context handed to each page ═════════════ */
+function makeCtx(name) {
+  const ctx = {
+    name, cleanup: [], scenes: [], splits: [], enterQueue: [], triggers: [],
+    scene(host, opts) {
+      if (!host) return null;
+      const s = new TearScene(host, opts);
+      ctx.scenes.push(s);
+      return s;
+    },
+    on(el, ev, fn, opt) {
+      if (!el) return;
+      el.addEventListener(ev, fn, opt);
+      ctx.cleanup.push(() => el.removeEventListener(ev, fn, opt));
+    },
+    quick(el, prop, dur) { return gsap.quickTo(el, prop, { duration: dur, ease: 'power3.out' }); },
+    onEnter(el, fn) { ctx.enterQueue.push([el, fn]); },
+    toast, go: h => { location.hash = h; },
+    scrollTo(el, offset) { lenis ? lenis.scrollTo(el, { offset, duration: 1 }) : el.scrollIntoView({ behavior: 'smooth' }); },
+    refresh() { ScrollTrigger.refresh(); },
+    swapText(el, text) {
+      if (!el || el.innerHTML === text) return;
+      gsap.killTweensOf(el);
+      gsap.to(el, { autoAlpha: 0, y: 10, filter: 'blur(5px)', duration: .22, ease: 'power2.in', onComplete() {
+        el.innerHTML = text;
+        gsap.fromTo(el, { autoAlpha: 0, y: -10, filter: 'blur(5px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .6, ease: 'expo.out', clearProps: 'filter' });
+      } });
+    },
+    countFromTo(el, to, suffix) {
+      if (!el) return;
+      const from = parseFloat(el.textContent.replace(/[^\d.-]/g, '')) || 0;
+      const o = { v: from };
+      gsap.to(o, { v: to, duration: 1.1, ease: 'expo.out', onUpdate() { el.textContent = Math.round(o.v) + (suffix || ''); } });
+    },
+    drawChart(box) {
+      const line = box.querySelector('.line');
+      gsap.fromTo(line, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power3.inOut' });
+      gsap.from(box.querySelector('.area'), { autoAlpha: 0, duration: 1.4, delay: .6 });
+      gsap.from(box.querySelectorAll('.pt'), { scale: 0, transformOrigin: 'center', transformBox: 'fill-box', duration: .5, stagger: .1, ease: 'back.out(3)', delay: .2 });
+      gsap.from(box.querySelectorAll('.end, .endlab'), { scale: 0, autoAlpha: 0, transformOrigin: 'center', transformBox: 'fill-box', duration: .8, ease: 'back.out(2.4)', delay: 1.5 });
+    },
+    morphChart(box, svgHTML) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = svgHTML;
+      const nsvg = tmp.querySelector('svg'), osvg = box.querySelector('svg');
+      const dur = { duration: 1.1, ease: 'expo.inOut' };
+      gsap.to(osvg.querySelector('.line'), { attr: { d: nsvg.querySelector('.line').getAttribute('d') }, ...dur });
+      gsap.to(osvg.querySelector('.area'), { attr: { d: nsvg.querySelector('.area').getAttribute('d') }, ...dur });
+      const op = osvg.querySelectorAll('.pt'), np = nsvg.querySelectorAll('.pt');
+      op.forEach((c, i) => gsap.to(c, { attr: { cy: np[i].getAttribute('cy') }, ...dur, delay: i * .015 }));
+      gsap.to(osvg.querySelector('.end'), { attr: { cy: nsvg.querySelector('.end').getAttribute('cy') }, ...dur });
+      const ol = osvg.querySelector('.endlab'), nl = nsvg.querySelector('.endlab');
+      gsap.to(ol, { attr: { y: nl.getAttribute('y') }, ...dur });
+      ctx.countFromTo(ol, parseInt(nl.textContent, 10), '%');
+      const ox = osvg.querySelectorAll('.xlab'), nx = nsvg.querySelectorAll('.xlab');
+      ox.forEach((t, i) => { if (t.textContent !== nx[i].textContent) gsap.to(t, { autoAlpha: 0, duration: .2, onComplete() { t.textContent = nx[i].textContent; gsap.to(t, { autoAlpha: 1, duration: .4 }); } }); });
+      osvg.setAttribute('aria-label', nsvg.getAttribute('aria-label'));
+    },
+    chartHover(box, getData) {
+      const tip = box.querySelector('.chart-tip');
+      const move = e => {
+        const svg = box.querySelector('svg');
+        const r = svg.getBoundingClientRect();
+        const vx = (e.clientX - r.left) / r.width * 560;
+        const d = getData();
+        const n = d.series.length;
+        const i = Math.max(0, Math.min(n - 1, Math.round((vx - 52) / (548 - 52) * (n - 1))));
+        const pts = svg.querySelectorAll('.pt, .end');
+        const p = pts[i];
+        const cx = +p.getAttribute('cx'), cy = +p.getAttribute('cy');
+        const hl = svg.querySelector('.hover-line');
+        hl.setAttribute('x1', cx); hl.setAttribute('x2', cx); hl.style.opacity = 1;
+        tip.textContent = `${d.series[i]}% de acerto`;
+        tip.style.left = (cx / 560 * r.width) + 'px';
+        tip.style.top = (cy / 236 * r.height) + 'px';
+        tip.style.opacity = 1;
+        pts.forEach((c, j) => gsap.to(c, { attr: { r: j === i ? 6.5 : (j === n - 1 ? 5.5 : 3) }, duration: .3, ease: 'power3.out' }));
+      };
+      const leave = () => {
+        const svg = box.querySelector('svg');
+        svg.querySelector('.hover-line').style.opacity = 0;
+        tip.style.opacity = 0;
+        svg.querySelectorAll('.pt, .end').forEach((c, j, all) => gsap.to(c, { attr: { r: j === all.length - 1 ? 5.5 : 3 }, duration: .3 }));
+      };
+      ctx.on(box, 'pointermove', move);
+      ctx.on(box, 'pointerleave', leave);
+    },
+    tabs(list, panels) {
+      const tabs = [...list.querySelectorAll('.tab')];
+      const barEl = list.querySelector('.tabs-bar');
+      const place = (t, anim) => {
+        const r = t.getBoundingClientRect(), lr = list.getBoundingClientRect();
+        gsap.to(barEl, { x: r.left - lr.left, width: r.width, duration: anim ? .6 : 0, ease: 'expo.out' });
+      };
+      requestAnimationFrame(() => place(tabs.find(t => t.classList.contains('on')), false));
+      ctx.on(window, 'resize', () => place(tabs.find(t => t.classList.contains('on')), false));
+      ctx.on(list, 'click', e => {
+        const t = e.target.closest('.tab');
+        if (!t || t.classList.contains('on')) return;
+        tabs.forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', String(x === t)); });
+        place(t, true);
+        const i = +t.dataset.tab;
+        const show = panels[i];
+        const hide = [...panels].find(p => !p.hidden);
+        gsap.to(hide, { autoAlpha: 0, y: 12, duration: .25, ease: 'power2.in', onComplete() {
+          hide.hidden = true; gsap.set(hide, { clearProps: 'all' });
+          show.hidden = false;
+          gsap.fromTo(show, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'expo.out' });
+          gsap.from(show.querySelectorAll('.area-row, .mission, .topics li, .league li, .h2, .sec-head'), { autoAlpha: 0, y: 14, duration: .7, stagger: .04, ease: 'expo.out' });
+          animateBars(show, .15);
+          ScrollTrigger.refresh();
+        } });
+      });
+    },
+  };
+  return ctx;
+}
+
+/* ═════════════ Motion: prepare (under the veil) and play ═════════════ */
+const REVEAL_SEL = '[data-drop],[data-kid],[data-chars],[data-split],[data-a],[data-frame],[data-pop]';
+
+function animateBars(scope, delay = 0) {
+  scope.querySelectorAll('.bar>i').forEach((b, i) => {
+    const v = b.dataset.v !== undefined ? +b.dataset.v : parseFloat(b.style.getPropertyValue('--v')) || 0;
+    b.dataset.v = v;
+    gsap.fromTo(b, { '--v': 0 }, { '--v': v, duration: 1.5, ease: 'expo.out', delay: delay + i * .05 });
+  });
+}
+
+function countUp(el, delay = 0) {
+  const end = parseFloat(el.dataset.count);
+  const suf = el.dataset.suffix || '';
+  const o = { v: 0 };
+  el.textContent = '0' + suf;
+  gsap.to(o, { v: end, duration: 1.8, ease: 'expo.out', delay, onUpdate() { el.textContent = Math.round(o.v) + suf; } });
+}
+
+function prepare(root, ctx) {
+  if (REDUCED) return;
+  root.querySelectorAll('[data-split]').forEach(el => {
+    const s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: false });
+    ctx.splits.push(s);
+    el._lines = s.lines;
+    gsap.set(s.lines, { yPercent: 112 });
+  });
+  root.querySelectorAll('[data-chars]').forEach(el => {
+    const s = SplitText.create(el, { type: 'chars,words' });
+    ctx.splits.push(s);
+    el._chars = s.chars;
+    gsap.set(s.chars, { autoAlpha: 0, y: 6, filter: 'blur(6px)' });
+  });
+  const set = (sel, v) => { const l = root.querySelectorAll(sel); if (l.length) gsap.set(l, v); };
+  set('[data-a]', { autoAlpha: 0, y: 26 });
+  set('[data-drop]', { autoAlpha: 0, y: -18 });
+  set('[data-kid] img', { yPercent: 16, autoAlpha: 0 });
+  set('[data-frame]', { clipPath: 'inset(7% 4% 7% 4%)' });
+  set('[data-pop]', { scale: .7, autoAlpha: 0 });
+  root.querySelectorAll('.bar>i').forEach(b => { b.dataset.v = parseFloat(b.style.getPropertyValue('--v')) || 0; b.style.setProperty('--v', 0); });
+}
+
+function play(el, delay) {
+  if (el.hasAttribute('data-split') && el._lines) {
+    gsap.to(el._lines, { yPercent: 0, duration: 1.25, ease: 'expo.out', stagger: .1, delay });
+  } else if (el.hasAttribute('data-chars') && el._chars) {
+    gsap.to(el._chars, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .7, ease: 'power3.out', stagger: .028, delay: delay + .5 });
+  } else if (el.hasAttribute('data-kid')) {
+    const img = el.querySelector('img');
+    gsap.to(img, { yPercent: 0, autoAlpha: 1, duration: 1.6, ease: 'expo.out', delay: delay + .1 });
+    gsap.to(img, { y: -9, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: delay + 1.7 });
+  } else if (el.hasAttribute('data-frame')) {
+    gsap.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.out', delay, clearProps: 'clipPath' });
+  } else if (el.hasAttribute('data-pop')) {
+    gsap.to(el, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'elastic.out(1,.6)', delay });
+  } else if (el.hasAttribute('data-drop')) {
+    gsap.to(el, { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', delay });
+  } else {
+    gsap.to(el, { autoAlpha: 1, y: 0, duration: 1.05, ease: 'expo.out', delay });
+  }
+}
+
+function enter(root, ctx) {
+  if (REDUCED) {
+    ctx.enterQueue.forEach(([, fn]) => fn());
+    return;
+  }
+  const els = [...root.querySelectorAll(REVEAL_SEL)].filter(el => !el.parentElement.closest('[data-a]') || el.hasAttribute('data-split'));
+  let i = 0;
+  const vh = innerHeight;
+  /* reveal-on-view uses IntersectionObserver, so it keeps working when the page changes height */
+  const jobs = new Map();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const list = jobs.get(e.target) || [];
+      jobs.delete(e.target);
+      io.unobserve(e.target);
+      list.forEach(fn => fn());
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  ctx.cleanup.push(() => io.disconnect());
+  const watch = (el, fn) => {
+    if (!jobs.has(el)) { jobs.set(el, []); io.observe(el); }
+    jobs.get(el).push(fn);
+  };
+  els.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < vh * .96) play(el, Math.min(i++ * .065, .9));
+    else watch(el, () => play(el, 0));
+  });
+  // bars and counters start when they come into view
+  root.querySelectorAll('.bar').forEach(b => {
+    if (b.closest('.tab-panel[hidden]')) return;
+    watch(b, () => animateBars(b, .25));
+  });
+  root.querySelectorAll('[data-count]').forEach(c => {
+    if (c.closest('.tab-panel[hidden]')) return;
+    watch(c, () => countUp(c, .15));
+  });
+  ctx.enterQueue.forEach(([el, fn]) => watch(el, fn));
+  // gentle parallax on the big prints
+  root.querySelectorAll('.banner .kid img, .rev-img .kid img').forEach(img => {
+    ctx.triggers.push(gsap.to(img.parentElement, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.tear-host'), start: 'top top', end: 'bottom top', scrub: true } }).scrollTrigger);
+  });
+  const lk = root.querySelector('.l-kid');
+  if (lk) ctx.triggers.push(gsap.to(lk, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.l-hero', start: 'top top', end: 'bottom top', scrub: true } }).scrollTrigger);
+}
+
+/* ═════════════ Shared chrome: header, theme buttons, menu ═════════════ */
+let lastBar = null;
+function wireChrome(root, ctx) {
+  root.querySelectorAll('[data-theme-toggle]').forEach(b => ctx.on(b, 'click', toggleTheme));
+  root.querySelectorAll('[data-menu]').forEach(b => ctx.on(b, 'click', openMenu));
+  setTheme(theme());
+
+  const nav = root.querySelector('.a-nav');
+  if (nav) {
+    const barEl = nav.querySelector('.a-nav-bar');
+    const active = nav.querySelector('a.on');
+    const pos = a => { const r = a.getBoundingClientRect(), nr = nav.getBoundingClientRect(); return { x: r.left - nr.left, w: r.width }; };
+    const moveTo = (p, d) => gsap.to(barEl, { x: p.x, width: p.w, autoAlpha: 1, duration: d, ease: 'expo.out' });
+    const home = () => active ? moveTo(pos(active), .7) : gsap.to(barEl, { autoAlpha: 0, width: 0, duration: .4 });
+    if (lastBar) gsap.set(barEl, { x: lastBar.x, width: lastBar.w, autoAlpha: 1 });
+    else if (active) gsap.set(barEl, { x: pos(active).x, width: pos(active).w });
+    ctx.enterHome = home;
+    nav.querySelectorAll('a').forEach(a => ctx.on(a, 'mouseenter', () => moveTo(pos(a), .55)));
+    ctx.on(nav, 'mouseleave', home);
+    ctx.on(window, 'resize', () => { if (active) gsap.set(barEl, { x: pos(active).x, width: pos(active).w }); });
+    ctx.cleanup.push(() => { lastBar = active ? pos(active) : null; });
+  } else {
+    ctx.cleanup.push(() => { lastBar = null; });
+  }
+
+  const head = root.querySelector('[data-head]');
+  if (head) {
+    let last = 0;
+    const onScroll = y => {
+      if (y > 160 && y > last + 4) head.classList.add('hide');
+      else if (y < last - 4 || y < 160) head.classList.remove('hide');
+      last = y;
+    };
+    if (lenis) {
+      const fn = l => onScroll(l.scroll);
+      lenis.on('scroll', fn);
+      ctx.cleanup.push(() => lenis.off('scroll', fn));
+    } else ctx.on(window, 'scroll', () => onScroll(scrollY), { passive: true });
+  }
+
+  // magnetic primary buttons
+  if (!REDUCED && matchMedia('(pointer: fine)').matches) {
+    root.querySelectorAll('.btn-blue, .btn-white, .btn-dark').forEach(b => {
+      const qx = gsap.quickTo(b, 'x', { duration: .6, ease: 'power3.out' }), qy = gsap.quickTo(b, 'y', { duration: .6, ease: 'power3.out' });
+      ctx.on(b, 'pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .12); qy((e.clientY - r.top - r.height / 2) * .22); });
+      ctx.on(b, 'pointerleave', () => { qx(0); qy(0); });
+    });
+  }
+}
+
+/* ═════════════ Router ═════════════ */
+let current = null;
+const parse = () => { const h = location.hash.replace(/^#\/?/, '').split(/[?#]/)[0]; return ROUTES.includes(h) ? h : ''; };
+
+function mount(name) {
+  const P = Pages[name || 'landing'];
+  app.innerHTML = P.html();
+  document.title = P.title;
+  const ctx = makeCtx(name);
+  P.mount && P.mount(app, ctx);
+  wireChrome(app, ctx);
+  prepare(app, ctx);
+  current = { name, ctx };
+}
+
+function unmount() {
+  if (!current) return;
+  const { ctx } = current;
+  ctx.cleanup.forEach(f => { try { f(); } catch (e) {} });
+  ctx.scenes.forEach(s => s.destroy());
+  ctx.triggers.forEach(t => t && t.kill());
+  ScrollTrigger.getAll().forEach(t => t.kill());
+  ctx.splits.forEach(s => s.revert());
+  gsap.killTweensOf(app.querySelectorAll('*'));
+  app.innerHTML = '';
+}
+
+async function navigate() {
+  const name = parse();
+  if (current && name === current.name) return;
+  if (busy) { pending = name; return; }
+  busy = true;
+  await closeMenu(true);
+  lenis && lenis.stop();
+  await veil.cover(theme());
+  unmount();
+  scrollTop();
+  mount(name);
+  await Promise.race([Promise.all([...app.querySelectorAll('img')].map(im => im.decode().catch(() => {}))), wait(700)]);
+  ScrollTrigger.refresh();
+  lenis && lenis.start();
+  const rev = veil.reveal();
+  setTimeout(() => {
+    enter(app, current.ctx);
+    current.ctx.enterHome && setTimeout(current.ctx.enterHome, 250);
+  }, REDUCED ? 0 : 300);
+  await rev;
+  busy = false;
+  if (pending !== null) { const p = pending; pending = null; if (p !== current.name) navigate(); }
+  const focusEl = app.querySelector('h1');
+  if (focusEl) { focusEl.setAttribute('tabindex', '-1'); focusEl.focus({ preventScroll: true }); }
+}
+addEventListener('hashchange', navigate);
+
+/* same-page links just scroll to the top */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const target = a.getAttribute('href').replace(/^#\/?/, '');
+  if (current && target === current.name && !a.closest('.menu')) {
+    e.preventDefault();
+    lenis ? lenis.scrollTo(0, { duration: 1.2 }) : window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+/* ═════════════ Boot: the sky sheet tears open ═════════════ */
+async function boot() {
+  setTheme(theme());
+  const name = parse();
+  history.scrollRestoration = 'manual';
+  scrollTop();
+  mount(name);
+  const mark = veilEl.querySelector('.veil-mark');
+  const ld = mark.querySelector('.ld i');
+  const t0 = performance.now();
+  const tasks = [
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    veil.ready,
+    ...current.ctx.scenes.map(s => s.loading || Promise.resolve()),
+    ...[...app.querySelectorAll('img')].map(im => im.decode()),
+  ].map(p => Promise.resolve(p).catch(() => {}));
+  let done = 0;
+  tasks.forEach(p => p.then(() => { done++; ld.style.transform = `scaleX(${done / tasks.length})`; }));
+  gsap.from(mark.children, { autoAlpha: 0, y: 14, duration: .9, stagger: .1, ease: 'expo.out' });
+  await Promise.race([Promise.all(tasks), wait(4000)]);
+  const elapsed = performance.now() - t0;
+  if (elapsed < 900 && !REDUCED) await wait(900 - elapsed);
+  if (veil.ok) veil.cover0(theme());
+  await new Promise(r => gsap.to(mark, { autoAlpha: 0, y: -14, duration: .45, ease: 'power2.in', onComplete: r }));
+  ScrollTrigger.refresh();
+  const rev = veil.reveal();
+  setTimeout(() => {
+    enter(app, current.ctx);
+    current.ctx.enterHome && current.ctx.enterHome();
+  }, REDUCED ? 0 : 320);
+  await rev;
+  mark.remove();
+}
+boot();
+
+})();
