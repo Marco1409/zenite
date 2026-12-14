@@ -81,6 +81,7 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
   - Comparação com a entrega anterior.
   - Teste `simulados.js`, com 23 verificações.
   - Duração oficial por prova: campo `duracao` (minutos) no JSON, que fica vazio até ser confirmada no edital.
+- 2026-12-14 · **Alemão retirado** a pedido do Marco: UFRGS 2027 2º dia fica com 45 questões. As questões 16–30 estão em `pendente` até a prova de Inglês ser transcrita (falta o PDF). A Store limpa as sessões, simulados, salvas e revisão que apontavam para as questões retiradas; as tentativas ficam.
 - Próxima: **C1 (contas, Supabase)**.
 
 ## Mudanças compartilhadas

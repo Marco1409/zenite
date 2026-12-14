@@ -2,6 +2,7 @@
    Store.ext, extra nas tentativas, rotas registradas com rota: true e persistência. */
 const { page, U, chromium } = require('./lib.js');
 const res = [];
+const go = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(1200); };
 const ok = (n, c, i = '') => { res.push(c); console.log(c ? 'PASSOU' : 'FALHOU', '|', n, i ? '| ' + JSON.stringify(i) : ''); };
 (async () => {
   const b = await chromium.launch();
@@ -37,10 +38,28 @@ const ok = (n, c, i = '') => { res.push(c); console.log(c ? 'PASSOU' : 'FALHOU',
   await p.reload(); await p.waitForTimeout(1500);
   const depois = await p.evaluate(id => { const a = Store.data.attempts.find(x => x.id === id); return { ok: a.ok, gab: a.gab, antes: a.regrade && a.regrade.ok, srs: Store.data.srs['ufrgs-2027-d2-14'] }; }, rg);
   ok('tentativa com gabarito antigo é recorrigida pelo atual', depois.ok === false && depois.gab === 2 && depois.antes === true && depois.srs && depois.srs.box === 0, depois);
+  /* questão retirada do banco (Alemão): sessões, salvas e revisão deixam de apontar para ela; a tentativa fica */
+  await p.context().addInitScript(() => {
+    if (sessionStorage.getItem('poda-feita')) return;
+    sessionStorage.setItem('poda-feita', '1');
+    const d = JSON.parse(localStorage.getItem('zenite:v3:local'));
+    const s = Object.values(d.sessions)[0];
+    s.qids = (s.qids || []).concat('ufrgs-2027-d2-16'); s.curId = 'ufrgs-2027-d2-16';
+    d.saved['ufrgs-2027-d2-16'] = 1; d.srs['ufrgs-2027-d2-16'] = { box: 0, due: '2026-12-14', erros: 1 };
+    d.attempts.push(Object.assign({}, d.attempts[0], { id: 'a-alemao', qid: 'ufrgs-2027-d2-16', mat: 'Alemão' }));
+    localStorage.setItem('zenite:v3:local', JSON.stringify(d));
+  });
+  await p.reload(); await p.waitForTimeout(1500);
+  const poda = await p.evaluate(() => { const D = Store.data, q = 'ufrgs-2027-d2-16'; return { sess: Object.values(D.sessions).some(s => (s.qids || []).includes(q) || s.curId === q), saved: q in D.saved, srs: q in D.srs, att: D.attempts.some(a => a.id === 'a-alemao') }; });
+  ok('questão retirada sai das sessões, salvas e revisão; a tentativa fica', !poda.sess && !poda.saved && !poda.srs && poda.att, poda);
+  await go(p, '#/questoes'); await go(p, '#/revisao'); await go(p, '#/desempenho');
   await p.evaluate(() => Store.setSim('ufrgs-2027-d2'));
   await p.evaluate(() => { location.hash = '#/caderno'; }); await p.waitForTimeout(1800);
   const cab = await p.$eval('.cad-head-r', e => e.textContent).catch(() => '');
-  ok('caderno da UFRGS 2º dia mostra gabarito oficial parcial', /gabarito oficial em 38 de 60/.test(cab), cab);
+  ok('caderno da UFRGS 2º dia mostra gabarito oficial parcial', /gabarito oficial em 38 de 45/.test(cab), cab);
+  const pend = await p.$eval('.cad-pend', e => e.textContent).catch(() => '');
+  const nums = await p.$$eval('.cad-q .cad-n', l => l.map(x => x.textContent));
+  ok('caderno avisa das questões 16 a 30 pendentes e pula de 15 para 31', /Questões 16 a 30: ainda não estão no banco/.test(pend) && nums[14] === '15.' && nums[15] === '31.', [pend, nums[14], nums[15]]);
   const errs = p.errs.filter(e => !/fonts\.g/.test(e));
   ok('sem erros de console', !errs.length, errs);
   await b.close();

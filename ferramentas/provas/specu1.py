@@ -6,7 +6,7 @@ EXAM = dict(
     id='ufrgs-2027-d1', src=D + 'ou27d1.txt', imgdir='provas/ufrgs-2027-d1/',
     vestibular='UFRGS', ano=2027, edicao='1º dia', curso='Todos os cursos', data='2026-11-28',
     titulo='UFRGS 2027 · 1º dia', pdf='provas/pdf/ufrgs-2027-1o-dia.pdf',
-    gabarito='zenite',     # resolvido pelo Zênite; trocar pelo oficial quando sair
+    gabarito='oficial',    # gabarito oficial da UFRGS (gabaritos/ufrgs-2027-d1.txt)
 )
 
 MAT = 'Matemática'; FIS = 'Física'; QUI = 'Química'; BIO = 'Biologia'; HIS = 'História'

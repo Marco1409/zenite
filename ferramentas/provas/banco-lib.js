@@ -89,6 +89,9 @@ function validarProva(d, arquivo = '') {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data || '')) err(eid, `data de aplicação inválida: ${p.data}`);
   ['edicao', 'curso', 'titulo'].forEach(k => typeof p[k] === 'string' && p[k] || err(eid, `campo "${k}" vazio`));
   if (!['oficial', 'zenite'].includes(p.gabarito)) err(eid, `gabarito deve ser "oficial" ou "zenite": ${p.gabarito}`);
+  /* questões que a prova tem no papel mas que ainda não estão no banco (ex.: língua estrangeira por transcrever) */
+  const pend = new Set(p.pendente ? p.pendente.questoes || [] : []);
+  if (p.pendente && (!Array.isArray(p.pendente.questoes) || !p.pendente.questoes.length || !p.pendente.motivo)) err(eid, 'pendente precisa de { questoes: [números], motivo }');
   if (p.duracao !== undefined && !(Number.isInteger(p.duracao) && p.duracao >= 30 && p.duracao <= 600)) err(eid, `duracao deve ser em minutos (30 a 600): ${p.duracao}`);
   if (p.gabarito === 'zenite') av(eid, 'gabarito ainda é do Zênite: troque pelo oficial quando sair (gabarito.js)');
   const pdf = p.pdf || `provas/pdf/${eid}.pdf`;
@@ -141,7 +144,8 @@ function validarProva(d, arquivo = '') {
   const comuns = porLingua['-'] || [], ls = Object.keys(porLingua).filter(k => k !== '-');
   (ls.length ? ls : ['-']).forEach(l => {
     const ns = (l === '-' ? comuns : comuns.concat(porLingua[l])).slice().sort((a, b) => a - b);
-    const falta = []; for (let i = 1; i <= ns[ns.length - 1]; i++) if (!ns.includes(i)) falta.push(i);
+    const falta = []; for (let i = 1; i <= ns[ns.length - 1]; i++) if (!ns.includes(i) && !pend.has(i)) falta.push(i);
+    ns.filter(n => pend.has(n)).forEach(n => err(eid, `questão ${n} está no banco e também em "pendente"`));
     const rep = ns.filter((n, i) => ns.indexOf(n) !== i);
     if (falta.length) err(eid, `caderno ${l === '-' ? '' : l + ' '}sem as questões ${falta.join(', ')}`);
     if (rep.length) err(eid, `caderno ${l === '-' ? '' : l + ' '}com números repetidos ${[...new Set(rep)].join(', ')}`);

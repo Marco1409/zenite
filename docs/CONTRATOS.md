@@ -35,7 +35,8 @@ ZBank = {
     total: 70,                       // questões por caderno (cada aluno faz uma língua)
     linguas: ['en', 'es'],           // opcional
     pdf: 'provas/pdf/<id>.pdf',
-    duracao: 270                     // opcional: duração oficial em minutos (só quando confirmada no edital)
+    duracao: 270,                    // opcional: duração oficial em minutos (só quando confirmada no edital)
+    pendente: { questoes: [16, …], motivo }   // opcional: números que a prova tem no papel e o banco ainda não
   }],
   textos: { '<prova>/<id-texto>': { label, title, author, lines | img, src, lang, numbered, heads, intro, nota, verse } },
   questoes: [{

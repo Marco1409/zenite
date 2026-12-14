@@ -608,6 +608,27 @@ function regrade() {
 }
 regrade();
 
+/* questões que saíram do banco (por decisão do Marco): as sessões deixam de apontar para elas.
+   As tentativas ficam, porque o histórico só cresce. */
+function podar() {
+  let n = 0;
+  Object.values(D.sessions).forEach(s => {
+    if (!Array.isArray(s.qids)) return;
+    const k = s.qids.filter(id => byId(id));
+    if (k.length === s.qids.length) return;
+    n += s.qids.length - k.length;
+    s.qids = k;
+    if (s.curId && !byId(s.curId)) s.curId = k[0] || null;
+    if (s.kind !== 'livre' && s.status === 'aberta' && k.length && k.every(id => s.picks[id])) s.status = 'concluida';
+  });
+  Object.values(D.sims).forEach(m => { Object.keys(m.marks || {}).forEach(id => { if (!byId(id)) { delete m.marks[id]; n++; } }); if (m.montado) { const k = m.montado.qids.filter(id => byId(id)); if (k.length !== m.montado.qids.length) { n += m.montado.qids.length - k.length; m.montado.qids = k; } } });
+  Object.keys(D.saved).forEach(id => { if (!byId(id)) { delete D.saved[id]; n++; } });
+  Object.keys(D.srs).forEach(id => { if (!byId(id)) { delete D.srs[id]; n++; } });
+  if (n) { touch(); persist(); }
+  return n;
+}
+if (B().questoes.length) podar();
+
 window.Store = {
   XP_RULES, XP, MISSIONS, WEEK_GOALS, WEEK_DAYS, need, base, title, TITLES, TZ,
   get state() { return state; },

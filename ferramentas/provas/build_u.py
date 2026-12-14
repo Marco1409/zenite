@@ -6,6 +6,7 @@ import sys, re, json, runpy
 
 spec = runpy.run_path(sys.argv[1])
 EX, TX, QS = spec['EXAM'], spec.get('TEXTS', {}), spec['Q']
+PULAR = set(spec.get('PULAR', ()))  # números que ficam fora do banco (ex.: língua estrangeira retirada)
 SUBS = spec.get('SUBS', {})
 lines = [''] + open(EX['src'], encoding='utf-8').read().split('\n')
 N = len(lines)
@@ -198,6 +199,8 @@ close()
 out_q, problems = [], []
 for q in qs:
     n = q['n']
+    if n in PULAR:
+        continue  # fora do banco de propósito (ver EXAM['pendente'])
     sp = QS.get(n)
     if sp is None:
         problems.append(f'no spec for {n}'); continue
@@ -248,6 +251,10 @@ for k in QS:
     if k not in seen:
         problems.append(f'spec key never parsed: {k}')
 
+# textos usados só por questões puladas também ficam fora
+if PULAR:
+    usados = {t for q in out_q for t in q['texto']}
+    texts = {k: v for k, v in texts.items() if k in usados}
 exam = {k: v for k, v in EX.items() if k not in ('src', 'imgdir')}
 exam['gabarito'] = EX.get('gabarito', 'zenite')
 json.dump({'prova': exam, 'textos': texts, 'questoes': out_q}, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

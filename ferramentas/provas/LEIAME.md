@@ -49,7 +49,13 @@ Nos alunos, as tentativas antigas da questão corrigida são recorrigidas sozinh
 Gabaritos guardados hoje:
 - PUCRS Verão 2026 e 2027: oficiais, completos.
 - UFRGS 2027 1º dia: oficial, completo. A questão 05 foi anulada.
-- UFRGS 2027 2º dia: oficial **parcial**, 38 de 60. Faltam Alemão (16–30) e Literatura 38–44. A questão 14 passou de A para C e a 32 foi anulada.
+- UFRGS 2027 2º dia: oficial **parcial**, 38 de 45. Faltam Literatura 38–44. A questão 14 passou de A para C e a 32 foi anulada.
+
+## Questões fora do banco de propósito
+
+A prova pode declarar números que existem no papel mas não estão no banco: `"pendente": { "questoes": [16, …, 30], "motivo": "…" }` no JSON (no spec: `pendente=` no `EXAM` e `PULAR = range(16, 31)`; o `build_u.py` pula essas questões e os textos usados só por elas). O validador aceita esse buraco na numeração e o caderno mostra o motivo.
+
+Hoje: UFRGS 2027 2º dia, questões 16–30. A prova de Alemão foi retirada a pedido do Marco (2026-12-14) e a de Inglês ainda não foi transcrita. Para tirar questões que já estavam no banco, `importar.js` exige `--aceitar-remocao`.
 
 ## Arquivos
 

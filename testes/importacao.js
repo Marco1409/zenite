@@ -91,17 +91,24 @@ const dep = L.lerJSON(path.join(T, 'app', 'provas', NID + '.json'));
 ok('gabarito.js --aplicar grava respostas, anulada e "oficial"', r.status === 0 && dep.prova.gabarito === 'oficial' && dep.questoes[26].anulada === true && dep.questoes[26].resposta === null);
 ok('… guarda gabaritos/<id>.txt e o banco continua válido', fs.existsSync(path.join(T, 'ferramentas', 'provas', 'gabaritos', NID + '.txt')) && run('validar.js').status === 0 && run('empacotar.js', '--conferir').status === 0);
 
-/* 8. gabarito parcial: sem --parcial é recusado; com ele soma ao já guardado */
+/* 8. gabarito parcial: sem --parcial é recusado; com ele soma ao já guardado; completo vira "oficial" */
 const d2 = L.lerJSON(path.join(T, 'app', 'provas', 'ufrgs-2027-d2.json'));
 const ofAntes = d2.questoes.filter(q => q.gabarito === 'oficial').length;
-const alemao = d2.questoes.filter(q => q.lingua === 'de').map(q => `${q.n} ${'ABCDE'[q.resposta]}`).join('\n');
-fs.writeFileSync(path.join(T, 'de.txt'), alemao);
-r = run('gabarito.js', 'ufrgs-2027-d2', path.join(T, 'de.txt'), '--aplicar');
+const faltam = d2.questoes.filter(q => q.gabarito !== 'oficial').map(q => `${q.n} ${'ABCDE'[q.resposta]}`).join('\n');
+fs.writeFileSync(path.join(T, 'lit.txt'), faltam);
+r = run('gabarito.js', 'ufrgs-2027-d2', path.join(T, 'lit.txt'), '--aplicar');
 ok('gabarito incompleto sem --parcial é recusado', r.status === 1 && /--parcial/.test(r.stdout));
-r = run('gabarito.js', 'ufrgs-2027-d2', path.join(T, 'de.txt'), '--parcial', '--aplicar');
+r = run('gabarito.js', 'ufrgs-2027-d2', path.join(T, 'lit.txt'), '--parcial', '--aplicar');
 const d2b = L.lerJSON(path.join(T, 'app', 'provas', 'ufrgs-2027-d2.json'));
-ok('gabarito parcial soma ao guardado (38 + 15 de Alemão = 53)', r.status === 0 && ofAntes === 38 && d2b.questoes.filter(q => q.gabarito === 'oficial').length === 53 && d2b.prova.gabarito === 'zenite');
-ok('… e o banco continua válido', run('validar.js').status === 0);
+ok('gabarito parcial soma ao guardado e, completo, a prova vira "oficial" sem marcas por questão', r.status === 0 && ofAntes === 38 && d2b.prova.gabarito === 'oficial' && d2b.questoes.every(q => q.gabarito === undefined), { ofAntes, gab: d2b.prova.gabarito });
+ok('… o gabarito guardado deixa de ser parcial e o banco continua válido', !/parcial/.test(fs.readFileSync(path.join(T, 'ferramentas', 'provas', 'gabaritos', 'ufrgs-2027-d2.txt'), 'utf8')) && run('validar.js').status === 0);
+
+/* 9. questões pendentes declaradas na prova */
+const pd = L.lerJSON(path.join(T, 'app', 'provas', 'ufrgs-2027-d2.json'));
+const semPend = JSON.parse(JSON.stringify(pd)); delete semPend.prova.pendente;
+ok('sem "pendente", o buraco 16–30 é erro', L.validarProva(semPend, path.join(T, 'app', 'provas', 'ufrgs-2027-d2.json')).erros.some(e => /sem as questões 16/.test(e)));
+const dupla = JSON.parse(JSON.stringify(pd)); dupla.prova.pendente.questoes.push(31);
+ok('questão que existe não pode estar em "pendente"', L.validarProva(dupla, path.join(T, 'app', 'provas', 'ufrgs-2027-d2.json')).erros.some(e => /31 está no banco e também/.test(e)));
 
 fs.rmSync(T, { recursive: true, force: true });
 const f = res.filter(x => !x).length;

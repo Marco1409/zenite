@@ -5,7 +5,9 @@
    O que faz, nesta ordem, e sem mexer em nada se algo falhar:
      1. valida o JSON contra o contrato (com as figuras e o PDF informados);
      2. se a prova já existe, exige --substituir e confere que nenhum id de questão sumiu
-        (os ids guardam o histórico dos alunos: nunca podem desaparecer);
+        (os ids guardam o histórico dos alunos). Tirar questões de propósito, só com decisão
+        do Marco: --aceitar-remocao (as tentativas antigas ficam no histórico; a Store
+        limpa as sessões que apontavam para elas);
      3. copia figuras para app/provas/<id>/, o PDF para app/provas/pdf/<id>.pdf e o JSON para app/provas/<id>.json;
      4. refaz o banco.js e valida o banco inteiro. */
 const fs = require('fs'), path = require('path');
@@ -25,7 +27,8 @@ if (fs.existsSync(destJSON)) {
   if (!argv.includes('--substituir')) pare(`a prova ${eid} já existe. Use --substituir para trocar.`);
   const antes = L.lerJSON(destJSON).questoes.map(q => q.id), agora = new Set(d.questoes.map(q => q.id));
   const sumiram = antes.filter(id => !agora.has(id));
-  if (sumiram.length) pare(`estas questões sumiriam e o histórico dos alunos perderia a referência: ${sumiram.join(', ')}`);
+  if (sumiram.length && argv.includes('--aceitar-remocao')) console.log(`  aviso: ${sumiram.length} questão(ões) saem do banco (--aceitar-remocao): ${sumiram.join(', ')}`);
+  else if (sumiram.length) pare(`estas questões sumiriam e o histórico dos alunos perderia a referência: ${sumiram.join(', ')}`);
 }
 /* 1. validação numa cópia temporária das figuras e do PDF */
 const backup = [];

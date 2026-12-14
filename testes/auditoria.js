@@ -18,7 +18,11 @@ const faltando = [...srcs].filter(s => !fs.existsSync(path.join(APP, s)));
 const lacunas = [];
 B.provas.forEach(e => {
   const ns = [...new Set(B.questoes.filter(q => q.prova === e.id).map(q => q.n))].sort((a, b) => a - b);
-  for (let i = 1; i < ns.length; i++) if (ns[i] !== ns[i - 1] + 1) lacunas.push(`${e.id}: ${ns[i - 1]} → ${ns[i]}`);
+  const pend = new Set(e.pendente ? e.pendente.questoes : []);
+  for (let i = 1; i < ns.length; i++) {
+    const buraco = []; for (let k = ns[i - 1] + 1; k < ns[i]; k++) buraco.push(k);
+    if (buraco.some(k => !pend.has(k))) lacunas.push(`${e.id}: ${ns[i - 1]} → ${ns[i]}`);
+  }
 });
 
 console.log(`Questões: ${info.total} (${info.unique} ids únicos) · textos de apoio: ${Object.keys(B.textos).length} · provas: ${B.provas.length}`);

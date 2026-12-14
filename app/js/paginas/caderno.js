@@ -32,6 +32,8 @@ function cadUnits(qs, num = q => q.n, orig = false) {
   const seen = new Set();
   let mat = null;
   qs.forEach(q => {
+    const e = examOf(q.prova), pend = !orig && e && e.pendente ? e.pendente.questoes : [];
+    if (pend.length && q.n === pend[pend.length - 1] + 1) put(`<p class="cad-pend">Questões ${ranges(pend)}: ainda não estão no banco. ${esc(e.pendente.motivo)}.</p>`);
     if (q.materia !== mat) { mat = q.materia; put(`<h3 class="cad-sec">${mat}</h3>`, 1); }
     q.texto.forEach(id => {
       const t = BANK.textos[id];

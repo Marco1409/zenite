@@ -6,7 +6,7 @@ EXAM = dict(
     id='pucrs-2027-verao', src=D + 'o2027.txt',
     vestibular='PUCRS', ano=2027, edicao='Verão', curso='Medicina', data='2026-12-05',
     titulo='PUCRS Verão 2027 · Medicina',
-    gabarito='oficial',     # answers worked out by Zênite; swap for the official key when it comes out
+    gabarito='oficial',     # gabarito oficial da PUCRS (gabaritos/pucrs-2027-verao.txt)
 )
 IMG = 'provas/pucrs-2027-verao/'
 
