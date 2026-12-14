@@ -33,10 +33,11 @@ const MISSIONS = [
 
 const fresh = () => ({
   v: 2,
-  total: base(24) + 530,          /* level 24, 530 of 690 */
-  today: 60, dailyGoal: 225,
-  streak: 27, best: 27,
-  run: 1,                         /* correct answers in a row */
+  real: 1,                        /* everything below counts real use only */
+  total: 0,                       /* XP earned since the start */
+  today: 0, dailyGoal: 225, todayKey: null,
+  streak: 0, best: 0, lastDay: null, /* days in a row with at least one answer */
+  run: 0, bestRun: 0,             /* correct answers in a row */
   answers: {},                    /* question id -> option index */
   lang: 'es',                     /* foreign language: 'es' | 'en' | 'de' */
   focus: null,                    /* exam being solved from the Provas page */
@@ -46,9 +47,8 @@ const fresh = () => ({
   days: {},                       /* 'YYYY-MM-DD' -> { ufrgs: [done, right], pucrs: [...] } */
   sims: {},                       /* exam id -> simulado in the caderno: marks, time, result */
   simId: null,                    /* caderno open on the Simulados page */
-  missions: { ufrgs: 8, pucrs: 3, foco: 70, erros: 0 },
-  done: {},                       /* missions already paid */
-  badges: ['primeira', 'dez', 'cem-bio'],
+  missions: { ufrgs: 0, pucrs: 0, foco: 0, erros: 0 },
+  done: {},                       /* missions already paid today */
 });
 
 let S;
@@ -58,9 +58,26 @@ if (S && S.v === 1) {             /* keep XP and streak from the demo bank, drop
   S = Object.assign(f, { total: S.total, today: S.today, streak: S.streak, best: S.best, missions: S.missions, done: S.done, badges: S.badges });
 }
 if (!S || S.v !== 2) S = fresh();
+/* the demo numbers (level 24, 27-day streak, missions, badges) go; answers, exams and simulados stay */
+if (!S.real) {
+  const f = fresh();
+  ['real', 'total', 'today', 'todayKey', 'streak', 'best', 'lastDay', 'run', 'bestRun', 'missions', 'done'].forEach(k => (S[k] = f[k]));
+  delete S.badges;
+}
 if (!S.sims) S.sims = {};
 if (!S.days) S.days = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const dk = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dk(d); };
+/* a new day: XP of the day and the missions start over; a missed day breaks the streak */
+function rollDay() {
+  const k = dk();
+  if (S.todayKey !== k) { S.todayKey = k; S.today = 0; S.missions = { ufrgs: 0, pucrs: 0, foco: 0, erros: 0 }; S.done = {}; }
+  if (S.lastDay && S.lastDay !== k && S.lastDay !== yesterday()) S.streak = 0;
+  save();
+}
+rollDay();
 
 const subs = new Set();
 const emit = ev => subs.forEach(fn => { try { fn(ev); } catch (e) { console.error(e); } });
@@ -72,6 +89,7 @@ function level(total = S.total) {
 }
 
 function gain(amount, reason) {
+  rollDay();
   const before = level();
   S.total += amount;
   S.today += amount;
@@ -120,9 +138,13 @@ function answer(q, i) {
   const wasWrong = S.answers[q.id] !== undefined && !isRight(q, S.answers[q.id]);
   S.answers[q.id] = i;
   S.run = ok ? S.run + 1 : 0;
+  S.bestRun = Math.max(S.bestRun || 0, S.run);
   save();
   logDay(q.vest, 1, ok ? 1 : 0);
   const events = [];
+  const sq = studied();
+  if (sq) events.push(sq);
+  if (ok && wasWrong) { const me = bumpMission('erros'); if (me) events.push(me); }
   if (ok) events.push(gain(wasWrong ? XP.revisao : XP.acerto, wasWrong ? 'Acerto numa questão que tu tinha errado' : 'Acerto'));
   const m = bumpMission(q.vest === 'UFRGS' ? 'ufrgs' : 'pucrs');
   if (m) events.push(m);
@@ -161,6 +183,7 @@ function finishSim(eid) {
   save();
   if (answered) logDay(e ? e.vestibular : 'PUCRS', answered, right);
   const events = [];
+  if (answered) { const sq = studied(); if (sq) events.push(sq); }
   /* XP only for questions that were not right in the bank already */
   if (fresh) events.push(gain(fresh * XP.acerto, `Simulado: ${fresh} ${fresh === 1 ? 'acerto' : 'acertos'}`));
   if (answered) { const mi = bumpMission(e && e.vestibular === 'UFRGS' ? 'ufrgs' : 'pucrs', answered); if (mi) events.push(mi); }
@@ -174,7 +197,20 @@ function finishSim(eid) {
 }
 function resetSim(eid) { S.sims[eid] = { marks: {}, time: 0, done: false }; save(); return S.sims[eid]; }
 
-const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dayKey = dk;
+/* studying today keeps (or starts) the streak; returns the XP event of a new day in a row */
+function studied() {
+  rollDay();
+  const k = dk();
+  if (S.lastDay === k) return null;
+  const cont = S.lastDay === yesterday();
+  S.streak = cont ? S.streak + 1 : 1;
+  S.best = Math.max(S.best, S.streak);
+  S.lastDay = k;
+  save();
+  emit({ type: 'streak' });
+  return cont ? gain(XP.sequencia, `Sequência de ${S.streak} dias`) : null;
+}
 function logDay(vest, n, right) {
   const k = dayKey(), v = vest === 'UFRGS' ? 'ufrgs' : 'pucrs';
   const d = S.days[k] || (S.days[k] = { ufrgs: [0, 0], pucrs: [0, 0] });

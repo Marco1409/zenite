@@ -49,6 +49,7 @@ const SEP = '<span class="sep">/</span>';
 const NAV = [['inicio', 'Início'], ['questoes', 'Questões'], ['provas', 'Provas'], ['simulados', 'Simulados'], ['desempenho', 'Desempenho'], ['revisao', 'Revisão']];
 const pct = x => Math.round(x * 100);
 const fmt = n => n.toLocaleString('pt-BR');
+const dias = n => `${n} ${n === 1 ? 'dia' : 'dias'}`;
 
 const themeBtn = () => `<button class="theme-btn" data-theme-toggle aria-label="${dark() ? 'Mudar para o modo claro' : 'Mudar para o modo escuro'}"><span class="ic">${MOON}${SUN}</span><span class="tlabel">${dark() ? 'Modo claro' : 'Modo escuro'}</span></button>`;
 
@@ -71,7 +72,7 @@ function appHeader(active) {
       <div class="a-right">
         ${themeBtn()}
         <span class="divider" aria-hidden="true"></span>
-        <span class="streak" title="Dias seguidos estudando"><i class="dot"></i><span data-live="streak">${Store.state.streak} dias</span></span>
+        <span class="streak" title="Dias seguidos estudando"><i class="dot"></i><span data-live="streak">${dias(Store.state.streak)}</span></span>
         ${avatar(active === 'perfil')}
         <button class="menu-btn a-menu-btn" data-menu aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
       </div>
@@ -194,7 +195,7 @@ Pages.inicio = {
         ${statCard('blue', 'Nível', 'bars', L.n, `${L.xp} de ${L.need} XP`, { count: L.n, live: 'lvl', lives: 'xp', mini: L.pct })}
         ${(p => statCard('green', 'Taxa de acerto', 'check', pct(p.rate) + '%', perfSub(p), { count: pct(p.rate), suffix: '%' })
           + statCard('purple', 'Questões feitas', 'list', p.done, `${p.ufrgsDone} UFRGS&nbsp; / &nbsp;${p.pucrsDone} PUCRS`, { count: p.done }))(Perf.perf('all'))}
-        ${statCard('orange', 'Sequência', 'flame', `${S.streak} dias`, `Recorde pessoal · estuda hoje pra manter`, { count: S.streak, suffix: ' dias' })}
+        ${statCard('orange', 'Sequência', 'flame', dias(S.streak), S.lastDay === Store.dayKey() ? `Recorde: ${dias(S.best)}` : 'Responde uma questão hoje pra contar', { count: S.streak, suffix: S.streak === 1 ? ' dia' : ' dias' })}
       </section>
 
       <section class="card continue">
@@ -230,13 +231,14 @@ Pages.inicio = {
 };
 
 /* ═════════════════════════ Perfil ═════════════════════════ */
+/* badges are worked out from what was really done */
 const BADGES = [
-  { id: 'primeira', t: 'Primeira prova completa', s: 'PUCRS 2021 · Verão', icon: 'medal', tone: 'orange' },
-  { id: 'dez', t: 'Dez acertos seguidos', s: 'Citologia, sem errar', icon: 'flame', tone: 'red' },
-  { id: 'cem-bio', t: '100 questões de Biologia', s: '215 feitas', icon: 'book', tone: 'green' },
-  { id: 'seq30', t: 'Um mês sem parar', s: '30 dias de sequência', icon: 'sun', tone: 'blue', goal: 30, key: 'streak' },
-  { id: 'todas', t: 'Passou por tudo', s: 'Uma prova de cada ano', icon: 'target', tone: 'purple', goal: 32, have: 6 },
-  { id: 'n30', t: 'Chegou ao Zênite', s: 'Nível 30', icon: 'apex', tone: 'blue', goal: 30, key: 'level' },
+  { id: 'primeira', t: 'Primeira prova completa', s: 'Uma prova inteira respondida', icon: 'medal', tone: 'orange', goal: 1, have: S => Object.keys(S.examsDone).length },
+  { id: 'dez', t: 'Dez acertos seguidos', s: 'Sem errar no meio', icon: 'flame', tone: 'red', goal: 10, have: S => S.bestRun || 0 },
+  { id: 'cem', t: '100 questões', s: 'Respondidas no banco ou em simulado', icon: 'book', tone: 'green', goal: 100, have: S => Object.keys(S.answers).length },
+  { id: 'seq30', t: 'Um mês sem parar', s: '30 dias de sequência', icon: 'sun', tone: 'blue', goal: 30, have: S => S.best },
+  { id: 'todas', t: 'Passou por tudo', s: 'Todas as provas do banco', icon: 'target', tone: 'purple', goal: () => BANK.provas.length, have: S => Object.keys(S.examsDone).length },
+  { id: 'n30', t: 'Chegou ao Zênite', s: 'Nível 30', icon: 'apex', tone: 'blue', goal: 30, have: () => Store.level().n },
 ];
 const LADDER = [['Aurora', '1 a 9', 'sun', 'orange'], ['Cometa', '10 a 19', 'comet', 'purple'], ['Constelação', '20 a 29', 'const', 'blue'], ['Zênite', '30 em diante', 'apex', 'green']];
 
@@ -245,11 +247,8 @@ Pages.perfil = {
   html: () => {
     const L = Store.level(), S = Store.state, PF = Perf.perf('all');
     const badge = b => {
-      const unlocked = S.badges.includes(b.id);
-      let have = b.have || 0;
-      if (b.key === 'streak') have = S.streak;
-      if (b.key === 'level') have = L.n;
-      return `<div class="badge t-${b.tone}${unlocked ? '' : ' locked'}"><span class="ic">${unlocked ? I[b.icon] : I.lock}</span><div><b>${b.t}</b><span>${unlocked ? b.s : `${have} de ${b.goal} · ${b.s}`}</span>${unlocked ? '' : bar(have / b.goal, 't-' + b.tone)}</div></div>`;
+      const goal = typeof b.goal === 'function' ? b.goal() : b.goal, have = Math.min(goal, b.have(S)), unlocked = have >= goal;
+      return `<div class="badge t-${b.tone}${unlocked ? '' : ' locked'}"><span class="ic">${unlocked ? I[b.icon] : I.lock}</span><div><b>${b.t}</b><span>${unlocked ? b.s : `${have} de ${goal} · ${b.s}`}</span>${unlocked ? '' : bar(have / goal, 't-' + b.tone)}</div></div>`;
     };
     return `
   <div class="page">
@@ -265,7 +264,7 @@ Pages.perfil = {
         <div class="prof-stats">
           ${statCard('blue', 'Nível', 'bars', L.n, `${L.xp} de ${L.need} XP`, { count: L.n, live: 'lvl', lives: 'xp' })}
           ${statCard('purple', 'XP total', 'star', fmt(S.total), `+<span data-live="today">${S.today}</span> hoje`, { live: 'total' })}
-          ${statCard('orange', 'Sequência', 'flame', `${S.streak} dias`, 'Recorde pessoal', { count: S.streak, suffix: ' dias' })}
+          ${statCard('orange', 'Sequência', 'flame', dias(S.streak), `Recorde: ${dias(S.best)}`, { count: S.streak, suffix: S.streak === 1 ? ' dia' : ' dias' })}
         </div>
       </section>
 
@@ -326,7 +325,7 @@ Pages.perfil = {
 
         <section class="tab-panel" data-panel="2" hidden>
           <div class="card">
-            <div class="card-h"><h2 class="h2 serif">Conquistas</h2><span class="xp-goal">${S.badges.length} de ${BADGES.length}</span></div>
+            <div class="card-h"><h2 class="h2 serif">Conquistas</h2><span class="xp-goal">${BADGES.filter(b => b.have(S) >= (typeof b.goal === 'function' ? b.goal() : b.goal)).length} de ${BADGES.length}</span></div>
             <div class="badges">${BADGES.map(badge).join('')}</div>
           </div>
         </section>
@@ -1412,6 +1411,7 @@ Pages.caderno = {
       clockEl.textContent = clock(m.time);
       $('[data-fab-c]').textContent = clock(m.time);
       if (++tick % 15 === 0) Store.save();
+      if (m.time % 60 === 0) { const ev = Store.bumpMission('foco'); if (ev) ctx.reward([ev], clockEl); }
     }, 1000);
     ctx.cleanup.push(() => { clearInterval(iv); Store.save(); });
     clockEl.textContent = clock(m.time);

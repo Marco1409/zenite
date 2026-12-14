@@ -422,7 +422,7 @@ function syncLive(root = document, animate) {
   set('xp', `${L.xp} de ${L.need} XP`);
   set('total', fmtN(S.total));
   set('today', S.today);
-  set('streak', `${S.streak} dias`);
+  set('streak', `${S.streak} ${S.streak === 1 ? 'dia' : 'dias'}`);
   root.querySelectorAll('[data-live="ring"]').forEach(c => c.setAttribute('stroke-dasharray', `${(L.pct * 100).toFixed(1)} 100`));
   root.querySelectorAll('[data-live="mini"]').forEach(m => animate && !REDUCED
     ? gsap.to(m, { '--v': L.pct, duration: 1.2, ease: 'expo.out' })
@@ -532,7 +532,7 @@ async function reward(events, from) {
     if (ev.leveled) { await wait(250); levelUp(ev.after); }
   }
 }
-Store.on(ev => { if (ev.type === 'reset') syncLive(document, true); });
+Store.on(ev => { if (ev.type === 'reset' || ev.type === 'streak') syncLive(document, true); });
 
 /* ═════════════ Router ═════════════ */
 let current = null;
