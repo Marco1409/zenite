@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  ARR, CHEV, CadernoErros, IMG, MAT_ORDER, NE, Pages, SEP, Sess, Store, appFoot,
+  ARR, Agenda, CHEV, CadernoErros, IMG, MAT_ORDER, NE, Pages, SEP, Sess, Store, appFoot,
   appHeader, bar, dateLong, dm, esc, nn, reviewGroups, startSession
 } = Z;
 
@@ -18,6 +18,7 @@ Pages.revisao = {
   html: () => {
     const items = Store.reviewItems(), st = Pages.revisao.st;
     const done = Store.state.missions.erros, nSaved = Object.keys(Store.state.saved).filter(id => Store.byId(id)).length;
+    const fila = Agenda.fila();
     const head = `
       <section class="p-head">
         <div>
@@ -33,9 +34,9 @@ Pages.revisao = {
       ${head}
       <section class="rev-banner" data-frame>
         <div class="navy-panel">
-          <p class="eyebrow">Revisão${SEP}nada pendente</p>
-          <h2 class="serif">Tudo em dia!</h2>
-          <p>Quando tu errar uma questão, ela vai aparecer aqui para revisar.</p>
+          <p class="eyebrow">Revisão${SEP}sem erros pendentes</p>
+          <h2 class="serif">${fila.vencidas.length ? 'Hora de relembrar' : 'Tudo em dia!'}</h2>
+          <p>${fila.vencidas.length ? 'Tem questões na fila de revisão espaçada logo abaixo.' : 'Quando tu errar uma questão, ela vai aparecer aqui para revisar.'}</p>
           <div class="acts"><button class="btn btn-navy" data-free>Resolver questões ${ARR}</button>${nSaved ? `<button class="btn btn-ghost-navy" data-saved>Questões salvas (${nSaved})</button>` : ''}</div>
         </div>
         <div class="tear-host rev-img" data-tearable>
@@ -43,6 +44,7 @@ Pages.revisao = {
           <div class="kid" data-kid><img src="${IMG.comemora}" alt="Estudante comemorando" width="1100" height="1100"></div>
         </div>
       </section>
+      ${Agenda.html(fila)}
       ${CadernoErros.html()}
     </main>
     ${appFoot()}
@@ -84,6 +86,7 @@ Pages.revisao = {
         </div>
         <p class="note">Uma questão sai daqui quando tu acerta ela de novo. A primeira tentativa continua no histórico e na taxa principal.</p>
       </section>
+      ${Agenda.html(fila)}
       ${CadernoErros.html()}
     </main>
     ${appFoot()}
@@ -91,6 +94,7 @@ Pages.revisao = {
   },
   mount(root, ctx) {
     ctx.scene(root.querySelector('.rev-img'), { mode: 1, paper: IMG.sky(), under: IMG.stars, zoom: 1.04, anchor: [.62, .5], fallbackBg: IMG.sky() });
+    Agenda.mount(root, ctx);
     CadernoErros.mount(root, ctx);
     const st = Pages.revisao.st, listEl = root.querySelector('[data-list]');
     const repaint = () => { listEl.innerHTML = revRows(st); gsap.from(listEl.children, { autoAlpha: 0, y: 8, duration: .45, stagger: .03, ease: 'expo.out' }); ctx.refresh(); };
