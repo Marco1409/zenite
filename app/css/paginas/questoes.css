@@ -136,6 +136,16 @@
 .ed-e i{font-style:normal;margin:0 .6em;color:var(--muted)}
 .ed-empty{padding:30px 0 10px;display:grid;gap:6px}
 .ed-empty span{color:var(--muted)}
+.q-confianca{border:0;padding:0;margin:24px 0 0;min-width:0}
+.q-confianca legend{padding:0;margin-bottom:10px;font-weight:500}
+.q-confianca legend span{font-size:14px;color:var(--muted);font-weight:400}
+.q-confianca .chips{gap:8px}
+.q-confianca .chip{height:44px;border-radius:22px}
+@media (max-width:480px){
+  .q-confianca .chips{gap:5px}
+  .q-confianca .chip{font-size:14px;padding:0 8px;flex:auto}
+}
+.q-confianca+.q-hint{margin-top:18px}
 .q-hint{display:flex;justify-content:space-between;gap:20px;margin-top:30px;font-size:17px;color:var(--muted)}
 .q-hint span:last-child{font-size:15px;white-space:nowrap}
 .q-act{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px}

@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  ARR, BANK, CHECK, CHEV, IMG, KIND_NAME, LANGS, LANG_NAME, LETTERS,
+  ARR, BANK, CHECK, CHEV, CONFIANCA, IMG, KIND_NAME, LANGS, LANG_NAME, LETTERS,
   Pages, SEARCH, SEP, Sess, Store, YEARS, appFoot, appHeader, bankConts,
   bankMats, blockHTML, dm, esc, examName, examOf, nn, norm, qLang, qText,
   resumeSpec, runWord, sessProgress, textHTML
@@ -148,10 +148,12 @@ Pages.questoes = {
       const xpTag = xp ? `<span class="xp">+${xp.amount} XP</span>` : '';
       const done = list.filter(x => s.picks[x.id]).map(pickOf), r = done.filter(x => x.ok).length;
       const redo = !a.first ? `<p class="redo">Tentativa ${Store.history(q.id).indexOf(a) + 1} nesta questão: conta como revisão, não muda a taxa principal${ok && !xp ? '; o XP dela já tinha sido ganho' : ''}.</p>` : '';
+      const grau = CONFIANCA.find(c => c.id === a.extra?.confianca);
+      const registro = grau ? `<p class="redo">Tua escolha foi “${grau.label}”.${!ok && grau.id === 'certeza' ? ' Esse erro pode indicar um ponto cego.' : ''}</p>` : '';
       return ok
-        ? `<div class="feedback right"><div class="tx"><h3>${q.anulada ? 'Questão anulada' : res && res.run >= 2 ? runWord(res.run) : 'Acertou!'}</h3><p>${src}</p>${redo}</div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div>${xpTag}</div>
+        ? `<div class="feedback right"><div class="tx"><h3>${q.anulada ? 'Questão anulada' : res && res.run >= 2 ? runWord(res.run) : 'Acertou!'}</h3><p>${src}</p>${registro}${redo}</div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div>${xpTag}</div>
            <div class="q-act">${next}<span class="side">${r} de ${done.length} certas nesta sessão</span></div>`
-        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}. Vale rever ${q.conteudo.toLowerCase()}. Ela já está na tua revisão.</p>${redo}</div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
+        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}. Vale rever ${q.conteudo.toLowerCase()}. Ela já está na tua revisão.</p>${registro}${redo}</div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
            <div class="q-act">${next}<button class="side link" data-save-q>${Store.state.saved[q.id] ? 'Salva' : 'Salvar questão'}</button></div>`;
     };
 
@@ -183,6 +185,10 @@ Pages.questoes = {
           }).join('')}
         </div>
         <div class="q-after">${a ? feedbackHTML(q, a, lastRes && lastRes.att === a ? lastRes : null) : `
+          <fieldset class="q-confianca">
+            <legend>Grau de confiança <span>(opcional)</span></legend>
+            <div class="chips">${CONFIANCA.map(c => `<button type="button" class="chip" data-confianca="${c.id}" aria-pressed="false">${c.label}</button>`).join('')}</div>
+          </fieldset>
           <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${e && e.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
           <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
       if (!a && s.sel && s.sel.qid === q.id) select(s.sel.i, true);
@@ -242,7 +248,8 @@ Pages.questoes = {
       busy = true;
       const btn = wrapEl.querySelector('[data-confirm]');
       if (btn) btn.disabled = true;
-      const res = Store.answer(q, sel, { sid: s.id });
+      const confianca = wrapEl.querySelector('[data-confianca].on')?.dataset.confianca;
+      const res = Store.answer(q, sel, { sid: s.id, extra: confianca ? { confianca } : undefined });
       if (res.dup) return;
       lastRes = res;
       s = Store.data.sessions[s.id];
@@ -294,6 +301,15 @@ Pages.questoes = {
       ctx.refresh();
     });
     ctx.on(wrapEl, 'click', e => {
+      const grau = e.target.closest('[data-confianca]');
+      if (grau && !busy) {
+        wrapEl.querySelectorAll('[data-confianca]').forEach(b => {
+          const on = b === grau && !b.classList.contains('on');
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        return;
+      }
       const o = e.target.closest('.opt');
       if (o && !o.disabled) return select(+o.dataset.i);
       const h = e.target.closest('[data-text-toggle]');
@@ -319,7 +335,7 @@ Pages.questoes = {
       if (i >= 0 && k.length === 1) { select(i); return; }
       if (k >= '1' && k <= '5') { select(+k - 1); return; }
       const q = list[cur];
-      if (e.key === 'Enter' && sel !== null) { e.preventDefault(); confirm(); }
+      if (e.key === 'Enter' && sel !== null && !e.target.closest('[data-confianca]')) { e.preventDefault(); confirm(); }
       if (e.key === 'ArrowRight' && q && pickOf(q)) go(cur + 1);
       if (e.key === 'ArrowLeft') go(cur - 1);
     });

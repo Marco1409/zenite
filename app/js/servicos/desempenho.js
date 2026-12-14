@@ -25,6 +25,26 @@ function periodRange(p, c) {
   if (p === 'tudo') { const a = Store.data.attempts; return [a.length ? a.reduce((m, x) => x.day < m ? x.day : m, t) : t, t]; }
   return [Store.addDays(t, -(+p - 1)), t];
 }
+const CONFIANCA = [
+  { id: 'chute', label: 'Chutei' },
+  { id: 'duvida', label: 'Fiquei em dúvida' },
+  { id: 'certeza', label: 'Tenho certeza' },
+];
+
+function porConfianca(list, incluirRevisoes) {
+  const grupos = CONFIANCA.map(c => ({ ...c, n: 0, acertos: 0 }));
+  const pontosCegos = [];
+  for (const a of list) {
+    if (!a.first && !incluirRevisoes) continue;
+    const grupo = grupos.find(c => c.id === a.extra?.confianca);
+    if (!grupo) continue;
+    grupo.n++;
+    if (a.ok) grupo.acertos++;
+    else if (grupo.id === 'certeza') pontosCegos.push(a);
+  }
+  return { grupos, pontosCegos };
+}
+
 const Perf = {
   perf(o) {
     const [from, to] = o.range;
@@ -39,6 +59,7 @@ const Perf = {
     const days = []; for (let k = from; k <= to && days.length < 400; k = Store.addDays(k, 1)) days.push(k);
     return Object.assign(an, {
       from, to, subjects, days,
+      confianca: porConfianca(list, Store.ext('confianca').incluirRevisoes),
       series: days.map(k => an.byDay[k] && an.byDay[k].n ? Math.round(an.byDay[k].rate * 100) : null),
       seriesN: days.map(k => an.byDay[k] ? an.byDay[k].n : 0),
       best: sample[0] || null, worst: sample.length > 1 ? sample[sample.length - 1] : null,
@@ -49,6 +70,6 @@ const Perf = {
 };
 
 Object.assign(Z, {
-  TONES, slug, MIN_SAMPLE, rateSub, PERIODS, periodRange, Perf
+  TONES, slug, MIN_SAMPLE, rateSub, PERIODS, periodRange, CONFIANCA, Perf
 });
 })();
