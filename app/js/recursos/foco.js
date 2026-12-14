@@ -35,7 +35,10 @@ function destacar(stem, faixas) {
       const range = document.createRange();
       range.setStart(no,a); range.setEnd(no,b);
       const mark = document.createElement('mark');
-      mark.dataset.grifo = '';
+      mark.dataset.grifo = String(de);
+      mark.title = 'Desgrifar';
+      mark.tabIndex = 0;
+      mark.setAttribute('role','button');
       range.surroundContents(mark);
     }
   }
@@ -44,13 +47,12 @@ function mount(root, ctx) {
   const $ = sel => root.querySelector(sel);
   const page = $('.page'), tools = $('.q-ferramentas'), foco = $('[data-foco]');
   const limpar = $('[data-desgrifar]'), tempo = $('.q-tempo');
-  const grifar = document.createElement('button');
-  grifar.type = 'button';
-  grifar.className = 'q-grifar';
-  grifar.dataset.grifar = '';
-  grifar.textContent = 'Grifar';
-  grifar.hidden = true;
-  page.append(grifar);
+  const menu = document.createElement('div');
+  menu.className = 'q-grifar';
+  menu.hidden = true;
+  menu.innerHTML = '<button type="button" data-grifar>Grifar</button><button type="button" data-retirar-grifo>Desgrifar</button>';
+  page.append(menu);
+  const grifar = menu.querySelector('[data-grifar]'), retirar = menu.querySelector('[data-retirar-grifo]');
   let id, marcacoes, selecao;
   function salvar() {
     if (!id) return;
@@ -86,7 +88,7 @@ function mount(root, ctx) {
     });
   }
   function fechar() {
-    grifar.hidden = true;
+    menu.hidden = true;
     selecao = null;
   }
   function blocos() {
@@ -126,28 +128,84 @@ function mount(root, ctx) {
     antes.selectNodeContents(bloco);
     antes.setEnd(range.startContainer,range.startOffset);
     const de = antes.toString().length;
-    selecao = { bloco, i, de, ate: de + range.toString().length };
+    oferecer(bloco,i,de,de + range.toString().length,range,s.focusNode === range.startContainer && s.focusOffset === range.startOffset);
+  }
+  function oferecer(bloco,i,de,ate,alvo,invertida) {
+    const faixas = i ? marcacoes.apoio[i] || [] : marcacoes.grifos;
+    selecao = { bloco,i,de,ate,alvo,invertida };
+    grifar.hidden = faixas.some(([a,b]) => a <= de && ate <= b);
+    retirar.hidden = !faixas.some(([a,b]) => a < ate && b > de);
+    reposicionar();
+  }
+  function reposicionar() {
+    if (!selecao) return;
+    const { bloco, alvo, invertida } = selecao;
     const rect = bloco.getBoundingClientRect();
-    const linhas = [...range.getClientRects()].filter(r => r.width && r.height &&
+    const linhas = [...alvo.getClientRects()].filter(r => r.width && r.height &&
       r.bottom > Math.max(0,rect.top) && r.top < Math.min(innerHeight,rect.bottom));
-    if (!linhas.length) { grifar.hidden = true; return; }
-    const linha = s.focusNode === range.startContainer && s.focusOffset === range.startOffset
-      ? linhas[0] : linhas[linhas.length-1];
-    grifar.hidden = false;
-    const w = grifar.offsetWidth, h = grifar.offsetHeight;
+    if (!linhas.length) { menu.hidden = true; return; }
+    const linha = invertida ? linhas[0] : linhas[linhas.length-1];
+    menu.hidden = false;
+    const w = menu.offsetWidth, h = menu.offsetHeight;
     const x = (linha.left + linha.right - w)/2;
     const y = linha.bottom + h + 12 < innerHeight ? linha.bottom + 8 : linha.top - h - 8;
-    grifar.style.left = Math.max(8,Math.min(x,innerWidth - w - 8)) + 'px';
-    grifar.style.top = Math.max(8,Math.min(y,innerHeight - h - 8)) + 'px';
+    menu.style.left = Math.max(8,Math.min(x,innerWidth - w - 8)) + 'px';
+    menu.style.top = Math.max(8,Math.min(y,innerHeight - h - 8)) + 'px';
   }
-  ctx.on(document,'selectionchange',oferecerGrifo);
-  const reposicionar = () => { if (selecao) oferecerGrifo(); };
+  function abrirGrifo(marca) {
+    const lista = blocos();
+    const i = lista.findIndex(b => b?.contains(marca));
+    if (i < 0 || tools.inert) return;
+    const faixas = i ? marcacoes.apoio[i] : marcacoes.grifos;
+    const faixa = faixas.find(([a]) => a === +marca.dataset.grifo);
+    if (faixa) oferecer(lista[i],i,faixa[0],faixa[1],marca,false);
+  }
+  ctx.on(root,'click',e => {
+    const marca = e.target.closest('mark[data-grifo]');
+    if (marca && window.getSelection().isCollapsed) abrirGrifo(marca);
+  });
+  ctx.on(root,'keydown',e => {
+    if (e.target.matches('mark[data-grifo]') && ['Enter',' '].includes(e.key)) {
+      e.preventDefault();
+      abrirGrifo(e.target);
+      retirar.focus({preventScroll:true});
+    }
+  });
+  ctx.on(document,'pointerdown',e => {
+    if (!menu.contains(e.target)) fechar();
+  });
+  ctx.on(document,'selectionchange',() => {
+    if (selecao?.alvo instanceof HTMLElement && window.getSelection().isCollapsed) return;
+    oferecerGrifo();
+  });
   ctx.on(document,'scroll',reposicionar,true);
   ctx.on(window,'resize',reposicionar);
-  ctx.on(grifar,'pointerdown',e => e.preventDefault());
+  ctx.on(menu,'pointerdown',e => e.preventDefault());
+  function aplicar(faixas) {
+    const { bloco,i } = selecao;
+    fechar();
+    window.getSelection().removeAllRanges();
+    if (!i) marcacoes.grifos = faixas;
+    else if (faixas.length) marcacoes.apoio[i] = faixas;
+    else delete marcacoes.apoio[i];
+    destacar(bloco,faixas);
+    limpar.hidden = !marcacoes.grifos.length && !Object.keys(marcacoes.apoio).length;
+    salvar();
+  }
+  ctx.on(retirar,'click',() => {
+    if (!selecao || tools.inert) return;
+    const { i,de,ate } = selecao;
+    const faixas = i ? marcacoes.apoio[i] : marcacoes.grifos;
+    const restantes = [];
+    for (const [a,b] of faixas) {
+      if (a < de) restantes.push([a,Math.min(b,de)]);
+      if (b > ate) restantes.push([Math.max(a,ate),b]);
+    }
+    aplicar(restantes);
+  });
   ctx.on(grifar,'click',() => {
     if (!selecao || tools.inert) return;
-    const { bloco, i, de, ate } = selecao;
+    const { i, de, ate } = selecao;
     const faixas = i ? marcacoes.apoio[i] || [] : marcacoes.grifos;
     const lista = [...faixas,[de,ate]].sort((a,b) => a[0]-b[0]);
     const unidas = [];
@@ -156,14 +214,11 @@ function mount(root, ctx) {
       if (anterior && a <= anterior[1]) anterior[1] = Math.max(anterior[1],b);
       else unidas.push([a,b]);
     }
-    fechar();
-    window.getSelection().removeAllRanges();
-    if (i) marcacoes.apoio[i] = unidas;
-    else marcacoes.grifos = unidas;
-    destacar(bloco,unidas);
-    limpar.hidden = false; salvar();
+    aplicar(unidas);
   });
   ctx.on(limpar,'click',() => {
+    fechar();
+    window.getSelection().removeAllRanges();
     marcacoes.grifos = [];
     marcacoes.apoio = {};
     blocos().forEach(b => destacar(b,[]));
