@@ -1,4 +1,6 @@
 /* ───────── Revisão ───────── */
+.erro-nota{flex:1 1 270px;min-width:0;font-size:14px;color:var(--muted)}
+.erro-nota textarea{display:block;margin-top:5px;font-size:16px}
 .rev-banner{display:grid;grid-template-columns:61.7% 1fr;height:clamp(280px,25.8vw,372px);border-radius:var(--r-banner);overflow:hidden}
 .rev-banner .navy-panel{padding:clamp(30px,4vw,58px) clamp(28px,3.9vw,56px) 0}
 .rev-banner .navy-panel h2{margin-top:26px}

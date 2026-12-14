@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  ARR, CHEV, IMG, MAT_ORDER, NE, Pages, SEP, Sess, Store, appFoot,
+  ARR, CHEV, CadernoErros, IMG, MAT_ORDER, NE, Pages, SEP, Sess, Store, appFoot,
   appHeader, bar, dateLong, dm, esc, nn, reviewGroups, startSession
 } = Z;
 
@@ -43,6 +43,7 @@ Pages.revisao = {
           <div class="kid" data-kid><img src="${IMG.comemora}" alt="Estudante comemorando" width="1100" height="1100"></div>
         </div>
       </section>
+      ${CadernoErros.html()}
     </main>
     ${appFoot()}
   </div>`;
@@ -83,12 +84,14 @@ Pages.revisao = {
         </div>
         <p class="note">Uma questão sai daqui quando tu acerta ela de novo. A primeira tentativa continua no histórico e na taxa principal.</p>
       </section>
+      ${CadernoErros.html()}
     </main>
     ${appFoot()}
   </div>`;
   },
   mount(root, ctx) {
     ctx.scene(root.querySelector('.rev-img'), { mode: 1, paper: IMG.sky(), under: IMG.stars, zoom: 1.04, anchor: [.62, .5], fallbackBg: IMG.sky() });
+    CadernoErros.mount(root, ctx);
     const st = Pages.revisao.st, listEl = root.querySelector('[data-list]');
     const repaint = () => { listEl.innerHTML = revRows(st); gsap.from(listEl.children, { autoAlpha: 0, y: 8, duration: .45, stagger: .03, ease: 'expo.out' }); ctx.refresh(); };
     ctx.on(root.querySelector('[data-by]'), 'click', e => {
