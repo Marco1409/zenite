@@ -51,3 +51,7 @@
   .ct-row{grid-template-columns:1fr;gap:8px;min-height:0;padding:16px 0}
   .ct-perfil{flex-direction:column;align-items:flex-start;gap:8px}
 }
+/* "Entrar" no cabeçalho, só sem conta; nas telas menores fica no menu e no rodapé */
+.a-login{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:20px;background:var(--blue);color:var(--on-blue);font-size:15px;font-weight:500;white-space:nowrap;transition:background-color .35s var(--ease)}
+.a-login:hover{background:var(--blue-h)}
+@media (max-width:1180px){ .a-login{display:none} }
