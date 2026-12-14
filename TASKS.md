@@ -43,13 +43,13 @@ Dados próprios **só** em `Store.ext('<nome>')` (nome reservado em cada linha a
 | # | Tarefa | Branch | `Store.ext` | Entrega |
 |---|---|---|---|---|
 | X1 | [~] **Grau de confiança nas respostas** | `codex/confianca` | `confianca` (preferências) | Antes de confirmar: "chutei · fiquei em dúvida · tenho certeza", gravado em `extra.confianca`. Mostra acerto por confiança (ex.: "certeza, mas errou" = ponto cego). |
-| X2 | **Caderno de erros inteligente** | `codex/caderno-erros` | `caderno-erros` | Erradas agrupadas por causa (conteúdo, distração, chute, tempo), nota do aluno por questão, filtro por matéria e prova, "refazer só estas" via `Sess`. |
-| X3 | **Revisão espaçada** | `codex/revisao-espacada` | `revisao-espacada` | Agenda própria (ex.: SM-2) que parte de `D.srs` e das tentativas. Fila do dia na Revisão. Não substitui `D.srs` (é do Claude). |
-| X4 | **Mapa de domínio dos conteúdos** | `codex/mapa-dominio` | `mapa-dominio` | Mapa matéria → conteúdo com nível de domínio (taxa de acerto na 1ª tentativa, volume, recência). Usa `Store.analyze` e `ZBank.info.porConteudo`. |
-| X5 | **Planejamento inteligente de estudos** | `codex/plano` | `plano-estudos` | Plano semanal a partir da data da prova (`ZBank.provas[].data`), do mapa de domínio e do tempo disponível. Abre sessões com `Sess`. |
-| X6 | **Análise avançada de desempenho** | `codex/analise` | `analise` | Evolução por conteúdo, tempo por questão vs. acerto, comparação UFRGS × PUCRS por área, tendências. Na página Desempenho. |
-| X7 | **Modo foco e ferramentas de resolução** | `codex/foco` | `foco` | Modo foco (esconde cabeçalho e distrações), cronômetro por questão, riscar alternativas, marcador no enunciado, rascunho. |
-| X8 | **Melhorias de UX** | `codex/ux-<tema>` | `ux` | Atalhos de teclado, acessibilidade (foco visível, leitores de tela), estados vazios, microcopy. Uma branch por tema. |
+| X2 | [~] **Caderno de erros inteligente** | `codex/caderno-erros` | `caderno-erros` | Erradas agrupadas por causa (conteúdo, distração, chute, tempo), nota do aluno por questão, filtro por matéria e prova, "refazer só estas" via `Sess`. |
+| X3 | [~] **Revisão espaçada** | `codex/revisao-espacada` | `revisao-espacada` | Agenda própria (ex.: SM-2) que parte de `D.srs` e das tentativas. Fila do dia na Revisão. Não substitui `D.srs` (é do Claude). |
+| X4 | [~] **Mapa de domínio dos conteúdos** | `codex/mapa-dominio` | `mapa-dominio` | Mapa matéria → conteúdo com nível de domínio (taxa de acerto na 1ª tentativa, volume, recência). Usa `Store.analyze` e `ZBank.info.porConteudo`. |
+| X5 | [~] **Planejamento inteligente de estudos** | `codex/plano` | `plano-estudos` | Plano semanal a partir da data da prova (`ZBank.provas[].data`), do mapa de domínio e do tempo disponível. Abre sessões com `Sess`. |
+| X6 | [~] **Análise avançada de desempenho** | `codex/analise` | `analise` | Evolução por conteúdo, tempo por questão vs. acerto, comparação UFRGS × PUCRS por área, tendências. Na página Desempenho. |
+| X7 | [~] **Modo foco e ferramentas de resolução** | `codex/foco` | `foco` | Modo foco (esconde cabeçalho e distrações), cronômetro por questão, riscar alternativas, marcador no enunciado, rascunho. |
+| X8 | [~] **Melhorias de UX** | `codex/ux-acessibilidade` | `ux` | Atalhos de teclado, acessibilidade (foco visível, leitores de tela), estados vazios, microcopy. Uma branch por tema. |
 
 Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo. X1 vem primeiro porque X2, X4 e X6 usam a confiança.
 
@@ -74,6 +74,7 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
 - 2026-12-14 · `app/js/dados/store.js` · `Store.ext()`, `Store.CONTRATO`, `extra` em `Store.answer` · fase 0
 - 2026-12-14 · `app/js/nucleo/app.js` · rotas com `rota: true` são aceitas pelo roteador · fase 0
 - 2026-12-14 · `TASKS.md` · Início da X1 em `codex/confianca` · `codex/registro-x1`
+- 2026-12-14 · `app/index.html` e `TASKS.md` · Recursos de estudo de X2 a X8 e início das tarefas · `codex/recursos-estudo`
 
 ## Conflitos em aberto
 
