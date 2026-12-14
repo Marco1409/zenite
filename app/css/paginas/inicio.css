@@ -29,10 +29,10 @@
 .mission.done b::after{content:"";display:inline-block;width:7px;height:12px;margin-left:10px;border:solid var(--ok);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
 .xp-goal{font-size:16px;color:var(--blue)}
 .compare{margin-top:32px;display:grid;gap:22px}
-.cmp-row{display:grid;grid-template-columns:96px 1fr 60px;align-items:center}
+.cmp-row{display:grid;grid-template-columns:clamp(76px,12vw,96px) minmax(0,1fr) max-content;align-items:center}
 .cmp-row b{font-size:17px;font-weight:500}
-.cmp-row .bar{height:4px;margin-right:36px}
-.cmp-row span{text-align:right;font-size:19px}
+.cmp-row .bar{height:4px;margin-right:clamp(12px,3vw,36px)}
+.cmp-row span{text-align:right;font-size:clamp(15px,3.9vw,19px);font-variant-numeric:tabular-nums}
 .note{margin-top:22px;font-size:16px;color:var(--muted)}
 .sec-head .ne{width:20px;height:20px;color:var(--ink);transition:transform .5s var(--ease-out),color .3s}
 .sec-head a:hover .ne{transform:translate(3px,-3px);color:var(--blue)}
