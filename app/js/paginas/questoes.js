@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  ARR, BANK, CHECK, CHEV, CONFIANCA, IMG, KIND_NAME, LANGS, LANG_NAME, LETTERS,
+  ARR, BANK, CHECK, CHEV, CONFIANCA, Foco, IMG, KIND_NAME, LANGS, LANG_NAME, LETTERS,
   Pages, SEARCH, SEP, Sess, Store, YEARS, appFoot, appHeader, bankConts,
   bankMats, blockHTML, dm, esc, examName, examOf, nn, norm, qLang, qText,
   resumeSpec, runWord, sessProgress, textHTML
@@ -68,6 +68,7 @@ Pages.questoes = {
             <button class="link qs-all" data-pager-toggle aria-expanded="false">Ver todas as questões</button>
           </div>
           <div class="pager" aria-label="Questões da sessão" hidden></div>
+          ${Foco.html()}
           <div class="q-wrap"></div>
         </section>
       </div>
@@ -82,6 +83,7 @@ Pages.questoes = {
     loadF();
     let list = [], cur = 0, sel = null, busy = false, lastRes = null;
     const $ = q => root.querySelector(q);
+    const ferramentas = Foco.mount(root, ctx);
     const wrapEl = $('.q-wrap'), pager = $('.pager'), countEl = $('[data-count-ans]'), posEl = $('[data-pos]'), barEl = $('[data-progbar]');
     const sessEl = $('[data-sessbar]'), availEl = $('[data-avail]'), filters = $('.qb-filters'), ptog = $('[data-pager-toggle]');
     const free = () => s.kind === 'livre';
@@ -163,7 +165,7 @@ Pages.questoes = {
 
     const render = () => {
       sel = null; busy = false;
-      if (!list.length) { wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
+      if (!list.length) { ferramentas.render(s,null); wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
       const q = list[cur], a = pickOf(q), e = examOf(q.prova), hist = Store.history(q.id);
       const prevA = !a && hist.length ? hist[hist.length - 1] : null;
       const texts = q.texto.map(id => BANK.textos[id]).filter(Boolean);
@@ -191,6 +193,7 @@ Pages.questoes = {
           </fieldset>
           <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${e && e.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
           <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
+      ferramentas.render(s,q,a);
       if (!a && s.sel && s.sel.qid === q.id) select(s.sel.i, true);
       paintPager();
       ctx.refresh && ctx.refresh();
@@ -230,6 +233,8 @@ Pages.questoes = {
     function select(i, quiet) {
       const q = list[cur];
       if (!q || pickOf(q) || i >= q.alternativas.length) return;
+      if (!quiet && ferramentas.risco(i)) return;
+      ferramentas.restaurar(i);
       sel = i;
       wrapEl.querySelectorAll('.opt').forEach(o => {
         const on = +o.dataset.i === i;
@@ -255,6 +260,7 @@ Pages.questoes = {
       s = Store.data.sessions[s.id];
       const opts = wrapEl.querySelectorAll('.opt');
       opts.forEach(o => { o.disabled = true; o.classList.remove('sel'); o.querySelector('.msg').textContent = ''; });
+      ferramentas.confirmar();
       const right = q.anulada ? opts[sel] : opts[q.resposta], picked = opts[sel];
       if (res.ok) {
         right.classList.add('right'); right.querySelector('.msg').textContent = q.anulada ? 'Anulada' : 'Acertou!';
@@ -335,7 +341,7 @@ Pages.questoes = {
       if (i >= 0 && k.length === 1) { select(i); return; }
       if (k >= '1' && k <= '5') { select(+k - 1); return; }
       const q = list[cur];
-      if (e.key === 'Enter' && sel !== null && !e.target.closest('[data-confianca]')) { e.preventDefault(); confirm(); }
+      if (e.key === 'Enter' && sel !== null && !e.target.closest('button:not(.opt):not([data-confirm]),summary,a')) { e.preventDefault(); confirm(); }
       if (e.key === 'ArrowRight' && q && pickOf(q)) go(cur + 1);
       if (e.key === 'ArrowLeft') go(cur - 1);
     });
@@ -343,7 +349,12 @@ Pages.questoes = {
     /* time on each question: only while the clock really counts */
     Store.clock.start('questoes');
     ctx.cleanup.push(() => Store.clock.stop('questoes'));
-    ctx.cleanup.push(Store.on(ev => { if (ev.type === 'tick' && list[cur]) Store.tickQ(s.id, list[cur].id); }));
+    ctx.cleanup.push(Store.on(ev => {
+      const q = list[cur];
+      if (!q) return;
+      if (ev.type === 'tick') Store.tickQ(s.id, q.id);
+      if (ev.type === 'tick' || ev.type === 'clock') ferramentas.relogio(s.qms[q.id]);
+    }));
 
     /* filters (free bank only) */
     const changed = () => {

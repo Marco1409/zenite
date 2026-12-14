@@ -136,6 +136,19 @@
 .ed-e i{font-style:normal;margin:0 .6em;color:var(--muted)}
 .ed-empty{padding:30px 0 10px;display:grid;gap:6px}
 .ed-empty span{color:var(--muted)}
+.q-ferramentas{margin-top:18px}
+.q-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.q-tools .chip{font-size:14px;height:40px;padding:0 14px;border-radius:22px}
+.q-tools .link{color:var(--blue);font-size:14px}
+.q-ferramentas .muted,.q-notas{margin-top:12px}
+.q-tempo{font-size:16px;font-variant-numeric:tabular-nums;margin:0 8px}
+.q-tempo.pausado::after{content:' · Pausado';color:var(--muted);font-size:14px}
+.q-stem mark{background:var(--t-orange-bg);color:var(--t-orange)}
+.opt.riscada .t{text-decoration:line-through;color:var(--muted);opacity:.65}
+.opt.riscada::after{content:'';position:absolute;top:50%;left:12px;right:12px;height:2px;background:var(--muted);pointer-events:none}
+.modo-foco .a-head,.modo-foco .a-foot,.modo-foco .p-head,.modo-foco .qb .qb-filters,.modo-foco .qb-filters-toggle,.modo-foco .qs-avail,.modo-foco .qs-note,.modo-foco .qs-sess-t,.modo-foco .qs-sess-a>:not([data-pause]){display:none}
+.page.modo-foco .qb{grid-template-columns:minmax(0,1fr);max-width:940px;margin:18px auto}
+.modo-foco .qs-sess{justify-content:flex-end}
 .q-confianca{border:0;padding:0;margin:24px 0 0;min-width:0}
 .q-confianca legend{padding:0;margin-bottom:10px;font-weight:500}
 .q-confianca legend span{font-size:14px;color:var(--muted);font-weight:400}
