@@ -13,6 +13,28 @@
 .fl-head button:hover{text-decoration:underline;text-underline-offset:3px}
 .fl-group{margin-top:30px}
 .fl-group>p{font-size:16px;font-weight:500;color:var(--muted);margin-bottom:14px}
+.fl-titulo{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:500;color:var(--muted)}
+.fl-titulo button,.fl-todos{font-size:14px;color:var(--blue);font-weight:500;min-height:32px}
+.fl-titulo button{padding:0 12px;border-radius:18px;background:var(--sel)}
+.fl-titulo button[aria-pressed=true]{color:var(--on-blue);background:var(--blue)}
+.fl-multi details{background:var(--field);border-radius:14px}
+.fl-multi summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;font-weight:500;gap:8px}
+.fl-multi summary::-webkit-details-marker{display:none}
+.fl-multi summary svg{width:14px;height:14px;fill:none;stroke:var(--muted);stroke-width:1.6}
+.fl-multi details[open] summary svg{transform:rotate(180deg)}
+.fl-painel{padding:0 6px 8px}
+.fl-painel input[type=search]{width:100%;height:40px;padding:0 10px;background:var(--card);border:0;border-radius:10px}
+.fl-lista{max-height:min(300px,44vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.fl-lista fieldset{border:0;min-width:0;padding:0;margin:12px 0}
+.fl-lista legend{font-size:14px;color:var(--muted);font-weight:500;padding-left:10px}
+.fl-lista label:not([hidden]){display:flex;align-items:center;min-height:40px;gap:10px;padding:6px 10px;cursor:pointer;font-size:15px;border-radius:10px}
+.fl-lista label:hover{background:var(--field-h)}
+.fl-lista input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--blue)}
+.fl-todos{padding:0 10px;min-height:38px}
+.fl-marcados:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fl-marcados button{display:flex;align-items:center;gap:8px;border-radius:16px;background:var(--sel);color:var(--sel-ink);padding:6px 10px;max-width:100%;font-size:14px;text-align:left;overflow-wrap:anywhere}
+.fl-marcados button span{font-size:18px;line-height:1}
+.fl-multi :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .fl-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .check-chip{display:flex;align-items:center;justify-content:center;gap:10px;height:43px;border-radius:14px;background:var(--field);color:var(--ink);font-size:16px;font-weight:500;transition:background-color .35s var(--ease),color .35s var(--ease)}
 .check-chip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .4s var(--ease-out),opacity .3s}

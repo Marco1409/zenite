@@ -13,6 +13,23 @@ const {
   resumeSpec, runWord, sessProgress, textHTML
 } = Z;
 
+const natureza = ['Física', 'Química', 'Biologia'];
+const chaveConteudo = (mat, cont) => mat + '|' + cont;
+function multiFiltro(chave, titulo, todos) {
+  return `<div class="fl-group fl-multi" data-multi="${chave}">
+    <div class="fl-titulo"><p>${titulo}</p>${chave === 'mat' ? '<button type="button" data-natureza aria-pressed="false" title="Física, Química e Biologia">Natureza</button>' : ''}</div>
+    <details>
+      <summary aria-label="Selecionar ${titulo.toLowerCase()}"><span data-resumo>${todos}</span>${CHEV}</summary>
+      <div class="fl-painel">
+        ${chave === 'cont' ? '<input type="search" data-busca-cont aria-label="Buscar conteúdo" placeholder="Buscar conteúdo">' : ''}
+        <button class="fl-todos" data-todos>${todos}</button>
+        <div class="fl-lista" data-lenis-prevent role="group" aria-label="${titulo}"></div>
+      </div>
+    </details>
+    <div class="fl-marcados"></div>
+  </div>`;
+}
+
 Pages.questoes = {
   title: 'Banco de questões — Zênite',
   html: () => `
@@ -35,12 +52,8 @@ Pages.questoes = {
           <div class="fl-group"><p>Vestibular</p>
             <div class="fl-two"><button class="check-chip on" data-vest="UFRGS" aria-pressed="true">${CHECK}UFRGS</button><button class="check-chip on" data-vest="PUCRS" aria-pressed="true">${CHECK}PUCRS</button></div>
           </div>
-          <div class="fl-group"><p>Disciplina</p>
-            <div class="select"><select aria-label="Disciplina" data-disc><option value="all">Todas as disciplinas</option>${bankMats().map(m => `<option>${m}</option>`).join('')}</select>${CHEV}</div>
-          </div>
-          <div class="fl-group"><p>Conteúdo</p>
-            <div class="select"><select aria-label="Conteúdo" data-cont></select>${CHEV}</div>
-          </div>
+          ${multiFiltro('mat','Disciplinas','Todas as disciplinas')}
+          ${multiFiltro('cont','Conteúdos','Todos os conteúdos')}
           <div class="fl-group"><p>Ano do vestibular</p>
             <div class="range" data-range><span class="trk"></span><span class="fill"></span>
               <input type="range" min="${YEARS[0]}" max="${YEARS[1]}" value="${YEARS[0]}" aria-label="Ano inicial" data-min>
@@ -83,9 +96,21 @@ Pages.questoes = {
   </div>`,
   mount(root, ctx) {
     let s = Store.active();
-    const F0 = () => ({ vest: ['UFRGS', 'PUCRS'], mat: 'all', cont: 'all', y0: YEARS[0], y1: YEARS[1], dif: [], chk: [], q: '' });
+    const F0 = () => ({ vest: ['UFRGS', 'PUCRS'], mat: [], cont: [], y0: YEARS[0], y1: YEARS[1], dif: [], chk: [], q: '' });
     const F = F0();
-    const loadF = () => { Object.assign(F, F0(), s.kind === 'livre' ? (s.filt || {}) : {}, { q: '' }); F.y0 = Math.max(YEARS[0], Math.min(F.y0, YEARS[1])); F.y1 = Math.max(F.y0, Math.min(F.y1, YEARS[1])); };
+    const materias = bankMats();
+    const assuntos = materias.map(mat => ({ mat, opcoes: bankConts(mat).map(nome => [chaveConteudo(mat,nome), nome]) }));
+    const disponiveis = () => assuntos.filter(g => !F.mat.length || F.mat.includes(g.mat));
+    const loadF = () => {
+      Object.assign(F, F0(), s.kind === 'livre' ? (s.filt || {}) : {}, { q: '' });
+      // O banco livre antigo gravava uma matéria e um nome de conteúdo por vez.
+      F.mat = materias.filter(m => [F.mat].flat().includes(m));
+      const salvos = [F.cont].flat();
+      F.cont = disponiveis().flatMap(g => g.opcoes)
+        .filter(([id,nome]) => salvos.includes(id) || salvos.includes(nome)).map(([id]) => id);
+      F.y0 = Math.max(YEARS[0], Math.min(F.y0, YEARS[1]));
+      F.y1 = Math.max(F.y0, Math.min(F.y1, YEARS[1]));
+    };
     loadF();
     let list = [], cur = 0, sel = null, busy = false, lastRes = null;
     const $ = q => root.querySelector(q);
@@ -100,8 +125,8 @@ Pages.questoes = {
     const words = () => norm(F.q).split(/\s+/).filter(Boolean);
     const match = (q, skipLang) => (skipLang || qLang(q))
       && F.vest.includes(q.vest)
-      && (F.mat === 'all' || q.materia === F.mat)
-      && (F.cont === 'all' || q.conteudo === F.cont)
+      && (!F.mat.length || F.mat.includes(q.materia))
+      && (!F.cont.length || F.cont.includes(chaveConteudo(q.materia,q.conteudo)))
       && q.ano >= F.y0 && q.ano <= F.y1
       && (!F.dif.length || F.dif.includes(q.dif))
       && (!F.chk.includes('novas') || Store.state.answers[q.id] === undefined)
@@ -420,12 +445,95 @@ Pages.questoes = {
       keep(); reload();
     };
     const vestBtns = [...root.querySelectorAll('[data-vest]')];
-    const disc = $('[data-disc]'), cont = $('[data-cont]');
-    const fillCont = () => {
-      const cs = bankConts(F.mat);
-      if (!cs.includes(F.cont)) F.cont = 'all';
-      cont.innerHTML = `<option value="all">Todos os conteúdos</option>${cs.map(c => `<option${c === F.cont ? ' selected' : ''}>${c}</option>`).join('')}`;
-    };
+    const multiMat = $('[data-multi="mat"]'), multiCont = $('[data-multi="cont"]');
+    const buscaCont = $('[data-busca-cont]');
+    const opcao = (chave,id,nome) => `<label><input type="checkbox" data-${chave === 'mat' ? 'disc' : 'cont'} value="${esc(id)}"><span>${esc(nome)}</span></label>`;
+    multiMat.querySelector('.fl-lista').innerHTML = materias.map(m => opcao('mat',m,m)).join('');
+    function pesquisarCont() {
+      const filtro = norm(buscaCont.value.trim());
+      let total = 0;
+      multiCont.querySelectorAll('fieldset').forEach(grupo => {
+        let n = 0;
+        grupo.querySelectorAll('label').forEach(l => {
+          l.hidden = !norm(l.querySelector('input').value).includes(filtro);
+          if (!l.hidden) n++;
+        });
+        grupo.hidden = !n;
+        total += n;
+      });
+      $('[data-sem-conteudo]').hidden = total > 0;
+    }
+    function pintarMulti(box) {
+      const chave = box.dataset.multi, valores = F[chave];
+      const itens = box.querySelectorAll('input[type=checkbox]');
+      const ativos = [];
+      itens.forEach(item => {
+        item.checked = valores.includes(item.value);
+        if (item.checked) ativos.push(item);
+      });
+      const todos = box.querySelector('[data-todos]');
+      todos.setAttribute('aria-pressed', String(!ativos.length));
+      box.querySelector('[data-resumo]').textContent = !ativos.length ? todos.textContent :
+        chave === 'mat' ? nn(ativos.length,'disciplina','disciplinas') : nn(ativos.length,'conteúdo','conteúdos');
+      box.querySelector('.fl-marcados').innerHTML = ativos.map(item => {
+        const nome = item.value.split('|').join(' · ');
+        return `<button type="button" data-remover="${esc(item.value)}" aria-label="Remover ${esc(nome)}">${esc(nome)}<span aria-hidden="true">×</span></button>`;
+      }).join('');
+      if (box === multiMat) {
+        $('[data-natureza]').setAttribute('aria-pressed',String(natureza.every(m => F.mat.includes(m))));
+      }
+    }
+    function preencherConteudos() {
+      const grupos = disponiveis();
+      const permitidos = new Set(grupos.flatMap(g => g.opcoes.map(([id]) => id)));
+      F.cont = F.cont.filter(id => permitidos.has(id));
+      multiCont.querySelector('.fl-lista').innerHTML = grupos.map(g =>
+        `<fieldset><legend>${esc(g.mat)}</legend>${g.opcoes.map(([id,nome]) => opcao('cont',id,nome)).join('')}</fieldset>`
+      ).join('') + '<p class="fl-hint" data-sem-conteudo hidden>Nenhum conteúdo encontrado.</p>';
+      buscaCont.value = '';
+      pintarMulti(multiCont);
+    }
+    function aplicarMulti(box,valores) {
+      F[box.dataset.multi] = valores;
+      pintarMulti(box);
+      if (box === multiMat) preencherConteudos();
+      changed();
+    }
+    for (const box of [multiMat,multiCont]) {
+      const painel = box.querySelector('details');
+      ctx.on(painel,'toggle',() => {
+        if (painel.open) {
+          const outro = box === multiMat ? multiCont : multiMat;
+          outro.querySelector('details').open = false;
+        }
+        ctx.refresh();
+      });
+      ctx.on(box,'change',e => {
+        if (!e.target.matches('input[type=checkbox]')) return;
+        aplicarMulti(box,Array.from(box.querySelectorAll('input:checked'),i => i.value));
+      });
+      ctx.on(box,'click',e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.hasAttribute('data-todos')) {
+          if (box === multiCont) { buscaCont.value = ''; pesquisarCont(); }
+          aplicarMulti(box,[]);
+        } else if (b.hasAttribute('data-remover')) {
+          aplicarMulti(box,F[box.dataset.multi].filter(v => v !== b.dataset.remover));
+          box.querySelector('summary').focus({preventScroll:true});
+        } else if (b.hasAttribute('data-natureza')) {
+          const outras = F.mat.filter(m => !natureza.includes(m));
+          aplicarMulti(box,natureza.every(m => F.mat.includes(m)) ? outras : [...outras,...natureza]);
+        }
+      });
+      ctx.on(box,'keydown',e => {
+        if (e.key === 'Escape' && painel.open) {
+          painel.open = false;
+          painel.querySelector('summary').focus();
+        }
+      });
+    }
+    ctx.on(buscaCont,'input',pesquisarCont);
     const difSeg = $('[data-dif]'), langSeg = $('[data-lang]');
     const rmin = $('[data-min]'), rmax = $('[data-max]');
     const fill = root.querySelector('.range .fill');
@@ -440,7 +548,7 @@ Pages.questoes = {
     };
     function paintFilters() {
       vestBtns.forEach(c => { const on = F.vest.includes(c.dataset.vest); c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
-      disc.value = F.mat; fillCont();
+      pintarMulti(multiMat); preencherConteudos();
       rmin.value = F.y0; rmax.value = F.y1; paintRange();
       difSeg.querySelectorAll('.chip').forEach(x => { const on = F.dif.includes(x.dataset.d); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
       langSeg.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.l === Store.state.lang));
@@ -453,8 +561,6 @@ Pages.questoes = {
       F.vest = on ? [...F.vest, v] : F.vest.filter(x => x !== v);
       paintFilters(); changed();
     }));
-    ctx.on(disc, 'change', () => { F.mat = disc.value; fillCont(); changed(); });
-    ctx.on(cont, 'change', () => { F.cont = cont.value; changed(); });
     ctx.on(rmin, 'input', paintRange); ctx.on(rmax, 'input', paintRange);
     const yearsDone = () => { F.y0 = +rmin.value; F.y1 = +rmax.value; changed(); };
     ctx.on(rmin, 'change', yearsDone); ctx.on(rmax, 'change', yearsDone);

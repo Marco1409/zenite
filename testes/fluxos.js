@@ -21,7 +21,17 @@ async function answer(p, right) {
 }
 const clickR = async (p, sel) => { await p.$eval(sel, e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(1300); await p.click(sel); };
 const next = async p => { await p.click('[data-next]'); await p.waitForTimeout(800); };
-const filterTo = async (p, mat, cont) => { await p.selectOption('[data-disc]', mat); await p.waitForTimeout(500); if (cont) { await p.selectOption('[data-cont]', cont); await p.waitForTimeout(600); } };
+const filterTo = async (p, mat, cont) => {
+  await p.click('[data-clear]');
+  await p.locator('[data-multi="mat"] details').evaluate(d => d.open = true);
+  await p.locator(`[data-disc][value="${mat}"]`).check();
+  if (cont) {
+    await p.click('[data-multi="cont"] summary');
+    await p.locator(`[data-cont][value="${mat}|${cont}"]`).check();
+  }
+  await p.locator('.fl-multi details[open] summary').click();
+  await p.waitForSelector('.qs[aria-busy=false]');
+};
 
 (async () => {
   const b = await chromium.launch();
@@ -178,7 +188,7 @@ const filterTo = async (p, mat, cont) => { await p.selectOption('[data-disc]', m
     await clickR(p, '[data-resume]'); await p.waitForTimeout(1300);
     const c2 = await cur(p);
     ok('T11 "Continuar estudando" volta pra mesma questão', c2.id === c.id && (await txt(p, '.qs-nav-t')) === pos, [c.id, c2.id, pos]);
-    ok('T11 filtro de Física continua no banco livre', (await p.$eval('[data-disc]', e => e.value)) === 'Física' && filt.mat === 'Física');
+    ok('T11 filtro de Física continua no banco livre', (await p.$$eval('[data-disc]:checked', els => els.map(e => e.value).join())) === 'Física' && filt.mat.length === 1 && filt.mat[0] === 'Física');
     await p.click('[data-pager-toggle]');
     const marks = await p.$$eval('.pager button', l => l.slice(0, 3).map(b => b.className.trim()));
     ok('T11 respostas anteriores marcadas na grade', /ok/.test(marks[0]) && /bad/.test(marks[1]) && /cur/.test(marks[2]), marks);
@@ -187,7 +197,7 @@ const filterTo = async (p, mat, cont) => { await p.selectOption('[data-disc]', m
     await p.reload(); await p.waitForTimeout(3000);
     const after = await data(p), c3 = await cur(p);
     ok('T7 depois de recarregar: tentativas, XP e sessão iguais', after.attempts.length === before.attempts.length && after.xp.length === before.xp.length && c3.id === c.id, [before.attempts.length, after.attempts.length, c3.id]);
-    ok('T7 alternativa e filtro continuam depois de recarregar', (await p.$eval('[data-disc]', e => e.value)) === 'Física');
+    ok('T7 alternativa e filtro continuam depois de recarregar', (await p.$$eval('[data-disc]:checked', els => els.map(e => e.value).join())) === 'Física');
   }
 
   /* 8 — integração entre páginas */
