@@ -34,7 +34,8 @@ ZBank = {
     gabarito: 'oficial' | 'zenite',  // 'zenite' = respostas nossas até sair o oficial
     total: 70,                       // questões por caderno (cada aluno faz uma língua)
     linguas: ['en', 'es'],           // opcional
-    pdf: 'provas/pdf/<id>.pdf'
+    pdf: 'provas/pdf/<id>.pdf',
+    duracao: 270                     // opcional: duração oficial em minutos (só quando confirmada no edital)
   }],
   textos: { '<prova>/<id-texto>': { label, title, author, lines | img, src, lang, numbered, heads, intro, nota, verse } },
   questoes: [{
@@ -82,7 +83,7 @@ D = {
   xp: [{ at, day, amount, reason, ref, rule }],   // ref única: o mesmo XP nunca é pago duas vezes
   study: { 'AAAA-MM-DD': segundos },
   saved: { <qid>: <ms> },
-  sims: { <provaId>: { marks: { <qid>: índice }, time, done, started, right, answered, blank, total, at, sid, hist: [...] } },
+  sims: { <provaId | 'm:…'>: Simulado },
   simId, lang: 'es' | 'en' | 'de',
   srs: { <qid>: { box: 0..5, due: 'AAAA-MM-DD', erros } },   // caixas de [0,1,3,7,14,30] dias
   legado: { dias: [...], recorde } | null,
@@ -104,6 +105,15 @@ Quando uma resposta do banco muda (saiu o gabarito oficial, questão anulada), a
 
 ```js
 
+Simulado = {
+  marks: { <qid>: índice }, time: segundos de prova, done, started,
+  limite: segundos | null,            // limite escolhido pelo aluno; o relógio conta para trás
+  right, answered, blank, total, at, sid, estouro,   // preenchidos na entrega (estouro = segundos além do limite)
+  hist: [{ right, answered, blank, total, time, at, sid, limite, estouro }],   // entregas anteriores
+  montado: { titulo, sub, qids: [...], vest: 'UFRGS'|'PUCRS'|'Misto', criterio, criado },   // só no simulado montado (id "m:…")
+  arquivado: <ms>                     // montado excluído que já tinha entregas: some da lista, as tentativas ficam
+}
+
 Sessao = {
   id, kind: 'livre'|'rec'|'revisao'|'prova'|'salvas'|'erradas', key, title, sub, eid,
   qids: [...], filt, plan, note, curId, picks: { <qid>: <tentativa.id> }, qms: { <qid>: segundos },
@@ -119,7 +129,8 @@ Só o que está aqui é estável. O resto pode mudar sem aviso.
 
 - **Leitura:** `Store.state.*` (`answers, total, today, streak, best, run, bestRun, examsDone, missions, lang, saved, sims, simId, study, legado`), `Store.data` (somente leitura!), `Store.level()`, `Store.history(qid)`, `Store.latest(qid)`, `Store.byId(qid)`, `Store.attById(id)`, `Store.examQs(eid)`, `Store.langFor(eid)`.
 - **Análise:** `Store.query({ from, to, vest, mat })` devolve tentativas; `Store.analyze(lista)` devolve `{ attempts, unique, first, right, wrong, rate, redo, redoRight, redoRate, laterRight, avgMs, byVest, byMat, byCont, byDay, … }`; `Store.reviewItems()`, `Store.week()`, `Store.badges()`, `Store.missions()`.
-- **Escrita:** `Store.answer(q, pick, { sid, extra })` é **o único jeito de registrar uma resposta**. Também: `openSession`, `patchSession`, `closeSession`, `toggleSaved`, `setLang`, `setSim`, `mark`, `finishSim`, `resetSim`.
+- **Escrita:** `Store.answer(q, pick, { sid, extra })` é **o único jeito de registrar uma resposta**. Também: `openSession`, `patchSession`, `closeSession`, `toggleSaved`, `setLang`, `setSim`, `mark`, `finishSim`, `resetSim`, `createSim({ titulo, sub, qids, limite, criterio })`, `removeSim(id)`, `setSimLimit(id, s)`.
+- **Simulados:** `Store.simQs(id)` (questões, de prova ou montado), `Store.simInfo(id)`, `Store.simHist(id)` (todas as entregas). Montado só rende o XP de simulado com `Store.SIM_MIN_XP` (20) questões ou mais, e nunca o de prova.
 - **Eventos:** `Store.on(fn)` recebe `{ type }` com `type` em `answer`, `session`, `streak`, `award`, `tick`, `idle`, `day`, `sync`, `storage`, `clock`. Devolve a função que cancela.
 - **Regras fixas de XP:** 5 por acerto, 100 por prova concluída. A sequência (streak) é mantida. Sem ranking.
 

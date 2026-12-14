@@ -22,3 +22,44 @@
 .sum .reward{margin-top:14px;font-size:14px;color:var(--t-blue);text-align:center}
 .swap{display:inline-block}
 
+
+/* ── Simulados: provas por ano, histórico, montar (C5) ── */
+.sim-filter{margin-top:20px}
+.sim-filter .chip{height:34px;padding:0 14px;font-size:14px}
+.sim-year{margin-top:26px}
+.sim-year[hidden]{display:none}
+.sim-year-h{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sim-year .cad-rows{margin-top:10px}
+.cad-row[hidden]{display:none}
+.vest-misto{background:var(--t-purple-bg);color:var(--t-purple)}
+.sim-hist-t,.sim-del{font-size:15px;font-weight:500;color:var(--blue);white-space:nowrap}
+.sim-del{color:var(--muted)}
+.sim-del.armed{color:var(--bad)}
+.sim-hist{grid-column:1/-1;display:grid;gap:0;margin:2px 0 0;padding:0;list-style:none;border-top:1px dashed var(--line)}
+.sim-hist[hidden]{display:none}
+.sim-hist li{display:grid;grid-template-columns:110px 110px minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sim-hist li:last-child{border-bottom:0}
+.sim-hist li b{font-size:15px;font-weight:500;color:var(--ink)}
+.sim-hist li.best b{color:var(--ok)}
+.sim-hist li em{font-style:normal;color:var(--bad)}
+.sim-hist li small{font-size:13px}
+.sim-mount{margin-top:clamp(16px,1.5vw,22px)}
+.sim-mount .cfg-row .chips{padding:12px 0}
+.sim-mount .cfg-row .chip{height:34px;padding:0 14px;font-size:14px}
+.sim-mount-f{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px;flex-wrap:wrap}
+.sim-mount-f p{font-size:15px;color:var(--muted)}
+.sim-mount-f p b{color:var(--ink);font-weight:500}
+.sim-mount-f .btn{min-width:220px}
+.sim-mount-f .btn:disabled{opacity:.45;pointer-events:none}
+.sim-mine{margin-top:clamp(16px,1.5vw,22px)}
+@media (max-width:860px){
+  .sim-mount .card-h{flex-direction:column;align-items:flex-start}
+  .sim-mount .cad-list-sub{text-align:left}
+  .sim-mount .cfg-row{grid-template-columns:1fr;min-height:0;padding-top:14px}
+  .sim-mount .cfg-row .chips{padding:8px 0 14px}
+  .sim-hist li{grid-template-columns:1fr auto;row-gap:2px}
+  .sim-hist li small{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .sim-mount-f .btn{width:100%;min-width:0}
+}

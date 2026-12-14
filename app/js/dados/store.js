@@ -210,7 +210,7 @@ function X() {
   const examsDone = {};
   ((D.legado && D.legado.provas) || []).forEach(e => (examsDone[e] = 'legado'));
   Object.values(D.sessions).forEach(s => { if (s.kind === 'prova' && s.status === 'concluida') examsDone[s.eid] = s.ended || s.updated; });
-  Object.entries(D.sims).forEach(([e, m]) => { (m.hist || []).concat(m.done ? [m] : []).forEach(h => { if (h.answered && h.answered === h.total) examsDone[e] = examsDone[e] || h.at; }); });
+  Object.entries(D.sims).forEach(([e, m]) => { if (m.montado) return; (m.hist || []).concat(m.done ? [m] : []).forEach(h => { if (h.answered && h.answered === h.total) examsDone[e] = examsDone[e] || h.at; }); });
   return (cache = { byQ, latest, answers, days, streak, best, run, bestRun, refs, total, todayXP, pending, examsDone, today });
 }
 
@@ -397,6 +397,36 @@ function attById(id) {
 
 /* ── simulado in the caderno: marks are free until it is handed in ── */
 const sim = eid => D.sims[eid] || (D.sims[eid] = { marks: {}, time: 0, done: false, started: Date.now() });
+/* simulado montado: as questões ficam guardadas no próprio simulado (id "m:…").
+   O de prova usa o id da prova e as questões da prova na língua escolhida. */
+const SIM_MIN_XP = 20; /* montado só rende o XP de simulado com 20 questões ou mais */
+const simQs = id => { const m = D.sims[id]; return m && m.montado ? m.montado.qids.map(byId).filter(Boolean) : examQs(id); };
+function simInfo(id) {
+  const m = D.sims[id], e = examOf(id);
+  if (m && m.montado) return { id, montado: true, titulo: m.montado.titulo, sub: m.montado.sub || '', vestibular: m.montado.vest || 'Misto', criterio: m.montado.criterio || null, criado: m.montado.criado };
+  return e ? { id, montado: false, titulo: e.titulo, sub: e.edicao, vestibular: e.vestibular, ano: e.ano, prova: e } : null;
+}
+function createSim(spec) {
+  const qids = [...new Set((spec.qids || []).filter(id => byId(id)))];
+  if (!qids.length) throw new Error('Store.createSim: nenhuma questão');
+  const id = uid('m:');
+  const vs = [...new Set(qids.map(q => byId(q).vest))];
+  D.sims[id] = { marks: {}, time: 0, done: false, started: Date.now(), limite: spec.limite || null,
+    montado: { titulo: spec.titulo || 'Simulado montado', sub: spec.sub || '', qids, vest: vs.length === 1 ? vs[0] : 'Misto', criterio: spec.criterio || null, criado: Date.now() } };
+  D.simId = id;
+  persist();
+  return id;
+}
+function removeSim(id) {
+  const m = D.sims[id];
+  if (!m || !m.montado) return false;
+  if (m.done || (m.hist && m.hist.length)) { m.arquivado = Date.now(); } else delete D.sims[id];
+  if (D.simId === id) D.simId = null;
+  persist();
+  return true;
+}
+/* limite em segundos (null = sem limite); vale para a tentativa atual e as próximas */
+function setSimLimit(id, s) { const m = sim(id); m.limite = s > 0 ? Math.round(s) : null; persist(); return m; }
 function mark(eid, qid, i) {
   const m = sim(eid);
   if (m.done) return m;
@@ -405,7 +435,7 @@ function mark(eid, qid, i) {
   return m;
 }
 function finishSim(eid) {
-  const m = sim(eid), qs = examQs(eid), e = examOf(eid);
+  const m = sim(eid), qs = simQs(eid), e = examOf(eid), nome = m.montado ? m.montado.titulo : e ? e.titulo : eid;
   if (m.done) return { events: [], right: m.right, answered: m.answered, total: m.total };
   const wasActive = X().days.has(dk());
   const sid = `sim:${eid}:${m.started || Date.now()}`;
@@ -426,11 +456,11 @@ function finishSim(eid) {
       if (ev) gained += ev.amount;
     }
   });
-  Object.assign(m, { done: true, right, answered, blank: qs.length - answered, total: qs.length, at: Date.now(), sid });
+  Object.assign(m, { done: true, right, answered, blank: qs.length - answered, total: qs.length, at: Date.now(), sid, estouro: m.limite && m.time > m.limite ? m.time - m.limite : 0 });
   touch();
   if (gained) events.push({ type: 'xp', amount: gained, reason: 'Acertos do simulado', before, after: level(), leveled: level().n > before.n });
-  if (answered * 2 >= qs.length) give('simulado', `sim:${eid}`, `Simulado entregue: ${e ? e.titulo : eid}`, events);
-  if (answered === qs.length) give('prova', `prova:${eid}`, `Prova concluída: ${e ? e.titulo : eid}`, events);
+  if (answered * 2 >= qs.length && (!m.montado || qs.length >= SIM_MIN_XP)) give('simulado', `sim:${eid}`, `Simulado entregue: ${nome}`, events);
+  if (!m.montado && answered === qs.length) give('prova', `prova:${eid}`, `Prova concluída: ${nome}`, events);
   if (answered) after(events, wasActive, null);
   persist();
   emit({ type: 'answer' });
@@ -439,8 +469,9 @@ function finishSim(eid) {
 /* starting over keeps the earlier result in the history */
 function resetSim(eid) {
   const m = sim(eid), hist = (m.hist || []).slice();
-  if (m.done) hist.push({ right: m.right, answered: m.answered, blank: m.blank, total: m.total, time: m.time, at: m.at, sid: m.sid });
-  D.sims[eid] = { marks: {}, time: 0, done: false, started: Date.now(), hist };
+  if (m.done) hist.push({ right: m.right, answered: m.answered, blank: m.blank, total: m.total, time: m.time, at: m.at, sid: m.sid, limite: m.limite || null, estouro: m.estouro || 0 });
+  D.sims[eid] = { marks: {}, time: 0, done: false, started: Date.now(), hist, limite: m.limite || null };
+  if (m.montado) D.sims[eid].montado = m.montado;
   persist();
   return D.sims[eid];
 }
@@ -553,6 +584,9 @@ const state = {
   dailyGoal: 225,
 };
 
+/* todas as entregas de um simulado, da mais antiga para a mais nova */
+const simHist = id => { const m = D.sims[id]; return m ? (m.hist || []).concat(m.done ? [{ right: m.right, answered: m.answered, blank: m.blank, total: m.total, time: m.time, at: m.at, sid: m.sid, limite: m.limite || null, estouro: m.estouro || 0 }] : []) : []; };
+
 /* ── gabarito corrigido no banco (por exemplo, saiu o oficial): as tentativas antigas passam a
    valer pelo gabarito atual. O XP já ganho fica; a correção fica anotada em a.regrade e a revisão
    (srs) da questão é refeita a partir das tentativas. ── */
@@ -581,7 +615,7 @@ window.Store = {
   get canSave() { return canSave; },
   profile: () => P.perfis[pid],
   level, answer, byId, isRight, langFor, examQs, examProgress, examSession, openExam, dayKey: dk, addDays, weekStart,
-  sim, mark, finishSim, resetSim, missions, week, query, analyze, reviewItems, badges, attById,
+  sim, mark, finishSim, resetSim, simQs, simInfo, simHist, createSim, removeSim, setSimLimit, SIM_MIN_XP, missions, week, query, analyze, reviewItems, badges, attById,
   openSession, active, livre, openSessions, patchSession, closeSession, resumeTarget, tickQ, clock,
   history: qid => X().byQ.get(qid) || [],
   latest: qid => X().latest[qid] || null,

@@ -32,7 +32,7 @@ Arquivos principais: `app/js/dados/*`, `app/js/servicos/sessoes.js`, `app/provas
 | C2 | **Persistência e sincronização** | `claude/sincronizacao` | Backend (a decidir com o Marco: Supabase/Firebase/próprio) guardando o documento `D`. Sincronização entre aparelhos com mesclagem por tentativa (`attempts` só cresce, então a união por `id` resolve) e por `ref` de XP. Exportar e importar o backup em JSON. A API da Store não muda. | C1 |
 | C3 | **Ampliação do banco de questões** | `claude/banco-<prova>` (uma por prova) | Novas provas reais (UFRGS 2026, PUCRS Inverno, anos anteriores), cada uma com JSON, figuras, PDF e gabarito oficial. `auditoria.js` limpo. | C4 ajuda |
 | C4 [x] | **Importação e validação de provas** | `claude/importacao` (feita em `main-xuyfik`) | Ferramentas de `ferramentas/provas/` num fluxo único e documentado. Validação de esquema do JSON (campos do contrato §2), checagem de gabarito oficial contra o PDF de gabarito e relatório de diferenças. | — |
-| C5 | **Simulados e provas anteriores** | `claude/simulados` | Simulado montado (por matéria, por tamanho, misto UFRGS/PUCRS), tempo oficial por prova, folha de respostas, histórico de tentativas de cada prova, provas anteriores navegáveis por ano. | C3 para mais provas |
+| C5 [x] | **Simulados e provas anteriores** | `claude/simulados` | Simulado montado (por matéria, por tamanho, misto UFRGS/PUCRS), tempo oficial por prova, folha de respostas, histórico de tentativas de cada prova, provas anteriores navegáveis por ano. | C3 para mais provas |
 
 ## CODEX: estudo inteligente, análise e experiência
 
@@ -74,7 +74,14 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
 - 2026-12-14 · **C3 (parte)**: gabarito oficial da UFRGS 2027 aplicado. 1º dia completo (05 anulada); 2º dia parcial, 38/60 (14: A→C, 32 anulada); faltam Alemão 16–30 e Literatura 38–44. Suporte a gabarito parcial; a Store recorrige tentativas antigas quando o gabarito muda.
 - 2026-12-14 · Corrigido erro no caderno ao sair da página antes das figuras carregarem; novo teste `navegacao.js` (todas as trocas rápidas de página).
 - Decisão: **C1/C2 usam Supabase**.
-- Em andamento: **C5 (simulados)**.
+- 2026-12-14 · **C5 feita**:
+  - Simulados com as provas anteriores por ano, com filtro por vestibular e histórico de entregas (melhor nota, tempo, excesso).
+  - **Simulado montado** escolhendo vestibular, matérias, todas/novas/erradas, tamanho e ritmo de tempo. O sorteio é equilibrado entre as matérias, a numeração vai de 01 em diante e cada questão mostra a prova de origem.
+  - Limite de tempo no caderno, com contagem regressiva e o excesso anotado.
+  - Comparação com a entrega anterior.
+  - Teste `simulados.js`, com 23 verificações.
+  - Duração oficial por prova: campo `duracao` (minutos) no JSON, que fica vazio até ser confirmada no edital.
+- Próxima: **C1 (contas, Supabase)**.
 
 ## Mudanças compartilhadas
 

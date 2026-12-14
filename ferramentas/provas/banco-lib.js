@@ -89,6 +89,7 @@ function validarProva(d, arquivo = '') {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data || '')) err(eid, `data de aplicação inválida: ${p.data}`);
   ['edicao', 'curso', 'titulo'].forEach(k => typeof p[k] === 'string' && p[k] || err(eid, `campo "${k}" vazio`));
   if (!['oficial', 'zenite'].includes(p.gabarito)) err(eid, `gabarito deve ser "oficial" ou "zenite": ${p.gabarito}`);
+  if (p.duracao !== undefined && !(Number.isInteger(p.duracao) && p.duracao >= 30 && p.duracao <= 600)) err(eid, `duracao deve ser em minutos (30 a 600): ${p.duracao}`);
   if (p.gabarito === 'zenite') av(eid, 'gabarito ainda é do Zênite: troque pelo oficial quando sair (gabarito.js)');
   const pdf = p.pdf || `provas/pdf/${eid}.pdf`;
   if (!fs.existsSync(path.join(RAIZ, 'app', pdf))) (p.pdf ? err : av)(eid, `PDF não encontrado: ${pdf}`);
