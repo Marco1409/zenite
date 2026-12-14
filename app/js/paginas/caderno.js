@@ -12,6 +12,8 @@ const {
 } = Z;
 
 /* ── the caderno: the exam laid out like the printed booklet ── */
+/* oficial, do Zênite, ou oficial só em parte (questões com gabarito: 'oficial') */
+const gabTxt = (e, qs) => { if (e.gabarito === 'oficial') return 'gabarito oficial'; const n = qs.filter(q => q.gabarito === 'oficial').length; return n ? `gabarito oficial em ${n} de ${qs.length}` : 'gabarito do Zênite'; };
 const cadExam = () => examOf(Store.state.simId) || BANK.provas.find(e => Store.state.sims[e.id] && !Store.state.sims[e.id].done) || BANK.provas[0];
 
 /* every piece of the booklet, in reading order; k = keep with the next piece */
@@ -65,7 +67,7 @@ Pages.caderno = {
           <p class="eyebrow" data-a><a href="#/simulados">Simulados</a>${SEP}${e.vestibular} ${e.ano}${SEP}${e.edicao}</p>
           <h1 class="p-title serif" data-split>${e.vestibular} <em>${e.ano}</em></h1>
         </div>
-        <p class="cad-head-r" data-a>${qs.length} questões${lg ? `<i>/</i>${LANG_NAME[lg]}` : ''}<i>/</i>${e.gabarito === 'oficial' ? 'gabarito oficial' : 'gabarito do Zênite'}</p>
+        <p class="cad-head-r" data-a>${qs.length} questões${lg ? `<i>/</i>${LANG_NAME[lg]}` : ''}<i>/</i>${gabTxt(e, qs)}</p>
       </section>
       <div class="cad">
         <div class="cad-sheets" data-sheets aria-label="Caderno de questões"><p class="cad-wait">Montando o caderno…</p></div>
@@ -241,6 +243,8 @@ Pages.caderno = {
     ctx.on(fab, 'click', () => { const o = !side.classList.contains('open'); side.classList.toggle('open', o); fab.setAttribute('aria-expanded', String(o)); if (o) gsap.fromTo(side, { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'expo.out' }); });
 
     /* the clock counts only real study: tab visible, not paused, not idle (Store.clock) */
+    let vivo = true; /* root é o #app, que continua no DOM depois de trocar de página */
+    ctx.cleanup.push(() => { vivo = false; });
     if (!m.done) Store.clock.start('caderno');
     ctx.cleanup.push(() => { Store.clock.stop('caderno'); Store.save(); });
     ctx.cleanup.push(Store.on(ev => {
@@ -256,7 +260,7 @@ Pages.caderno = {
     /* wait for the figures, so the sheets are measured with them */
     const imgs = [...new Set(units.flatMap(u => [...u.h.matchAll(/src="([^"]+)"/g)].map(x => x[1])))];
     Promise.all(imgs.map(src => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }))).then(() => {
-      if (!root.isConnected) return;
+      if (!vivo) return; /* saiu da página antes das figuras carregarem */
       layout();
       gsap.from(sheets.children, { autoAlpha: 0, y: 24, duration: .8, stagger: .06, ease: 'expo.out' });
     });
@@ -266,6 +270,6 @@ Pages.caderno = {
 };
 
 Object.assign(Z, {
-  cadExam, cadUnits
+  cadExam, cadUnits, gabTxt
 });
 })();

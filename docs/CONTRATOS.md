@@ -50,7 +50,8 @@ ZBank = {
     enunciado: [{ t: 'p', x } | { t: 'html', x } | { t: 'img', src, cap } | { t: 'q', l: [...], src }],
     alternativas: ['…'],             // 4 (PUCRS) ou 5 (UFRGS); pode conter HTML
     resposta: 0,                     // índice da alternativa certa
-    anulada: true                    // opcional; anulada conta como certa para qualquer marcação
+    anulada: true,                   // opcional; anulada conta como certa para qualquer marcação
+    gabarito: 'oficial'              // opcional; só em prova com gabarito oficial PARCIAL: esta resposta já é a oficial
   }],
   info: { … }                        // criado por catalogo.js: contagens, provas, canon, problemas, anuladas
 }
@@ -60,6 +61,7 @@ Regras:
 - `questao.id` e `prova.id` não mudam nunca. Corrigir uma questão = mudar o conteúdo, mantendo o id.
 - Imagens moram em `app/provas/<id-da-prova>/` e são referenciadas como `provas/<id>/arquivo.webp`.
 - Toda mudança no banco passa por `node ferramentas/provas/validar.js` e `node testes/auditoria.js` sem erros.
+- Prova com `gabarito: 'zenite'` pode ter parte das questões com `gabarito: 'oficial'` (ex.: saiu o gabarito de uma língua e não de outra). Quando todas forem oficiais, a marca por questão some e a prova passa a `'oficial'`.
 - Gabarito oficial guardado em `ferramentas/provas/gabaritos/<id>.txt` é a referência: o validador acusa qualquer resposta do JSON que discorde dele.
 
 ## 3. Dados do aluno (localStorage)
@@ -93,8 +95,14 @@ Tentativa = {
   pick, gab, ok, first: primeira vez nesta questão?, prev: 'acerto'|'erro'|null,
   vest, prova, ano, mat, cont, sub, dif, lingua,   // cópia da questão no momento da resposta
   legado: bool,
-  extra: { … }                       // opcional, §5
+  extra: { … },                      // opcional, §5
+  regrade: { at, gab, ok }           // opcional: o gabarito da questão mudou depois; guarda como ela tinha sido corrigida
 }
+```
+
+Quando uma resposta do banco muda (saiu o gabarito oficial, questão anulada), a Store recorrige ao carregar as tentativas daquela questão: `gab` e `ok` passam a seguir o gabarito atual, o valor antigo fica em `regrade` e a revisão (`srs`) da questão é refeita. **O XP já ganho não é retirado.**
+
+```js
 
 Sessao = {
   id, kind: 'livre'|'rec'|'revisao'|'prova'|'salvas'|'erradas', key, title, sub, eid,

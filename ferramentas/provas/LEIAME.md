@@ -42,7 +42,14 @@ Enquanto as respostas forem nossas, a prova fica com `"gabarito": "zenite"` e o 
    - refaz o `banco.js`.
 4. Corrija também o `specAAAA.py` da prova, senão um novo `build.py` desfaz a correção. Se isso acontecer, o `validar.js` acusa, porque compara cada prova com o gabarito guardado em `gabaritos/`.
 
-Gabaritos guardados hoje: `pucrs-2026-verao.txt` e `pucrs-2027-verao.txt` (oficiais da PUCRS). As duas provas da UFRGS 2027 ainda estão com gabarito do Zênite.
+**Gabarito incompleto** (por exemplo, saiu só o de uma língua): `gabarito.js <id> parcial.txt --parcial --aplicar`. As questões que estão no arquivo ganham `"gabarito": "oficial"`; a prova continua `"zenite"` até o resto chegar. Um próximo gabarito parcial soma ao que já está guardado. O site mostra "gabarito oficial em X de N".
+
+Nos alunos, as tentativas antigas da questão corrigida são recorrigidas sozinhas na próxima vez que abrem o site. O XP não é retirado.
+
+Gabaritos guardados hoje:
+- PUCRS Verão 2026 e 2027: oficiais, completos.
+- UFRGS 2027 1º dia: oficial, completo. A questão 05 foi anulada.
+- UFRGS 2027 2º dia: oficial **parcial**, 38 de 60. Faltam Alemão (16–30) e Literatura 38–44. A questão 14 passou de A para C e a 32 foi anulada.
 
 ## Arquivos
 

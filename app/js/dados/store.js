@@ -553,6 +553,27 @@ const state = {
   dailyGoal: 225,
 };
 
+/* ── gabarito corrigido no banco (por exemplo, saiu o oficial): as tentativas antigas passam a
+   valer pelo gabarito atual. O XP já ganho fica; a correção fica anotada em a.regrade e a revisão
+   (srs) da questão é refeita a partir das tentativas. ── */
+function regrade() {
+  const mudou = new Set();
+  D.attempts.forEach(a => {
+    const q = byId(a.qid);
+    if (!q) return;
+    const gab = q.anulada ? null : q.resposta;
+    if (a.gab === gab) return;
+    const ok = isRight(q, a.pick);
+    a.regrade = { at: Date.now(), gab: a.gab, ok: a.ok };
+    a.gab = gab; a.ok = ok;
+    mudou.add(a.qid);
+  });
+  mudou.forEach(qid => { delete D.srs[qid]; D.attempts.filter(a => a.qid === qid).sort((x, y) => x.at - y.at).forEach(srs); });
+  if (mudou.size) { touch(); persist(); }
+  return mudou.size;
+}
+regrade();
+
 window.Store = {
   XP_RULES, XP, MISSIONS, WEEK_GOALS, WEEK_DAYS, need, base, title, TITLES, TZ,
   get state() { return state; },

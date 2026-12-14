@@ -8,7 +8,7 @@
   "data": "2026-11-28",
   "titulo": "UFRGS 2027 · 1º dia",
   "pdf": "provas/pdf/ufrgs-2027-1o-dia.pdf",
-  "gabarito": "zenite"
+  "gabarito": "oficial"
  },
  "textos": {},
  "questoes": [
@@ -131,8 +131,9 @@
     "<span class=\"fr\"><span>2</span><span>5</span></span>.",
     "<span class=\"fr\"><span>3</span><span>5</span></span>."
    ],
-   "resposta": 3,
-   "dif": "Fácil"
+   "resposta": null,
+   "dif": "Fácil",
+   "anulada": true
   },
   {
    "id": "ufrgs-2027-d1-6",

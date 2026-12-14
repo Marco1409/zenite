@@ -24,6 +24,23 @@ const ok = (n, c, i = '') => { res.push(c); console.log(c ? 'PASSOU' : 'FALHOU',
   await p.evaluate(() => { Pages.oculta = { title: 'x', html: () => '<main class="page" id="oculta">x</main>', mount() {} }; location.hash = '#/oculta'; });
   await p.waitForTimeout(1200);
   ok('página sem rota: true não vira rota', !(await p.$('#oculta')));
+  /* gabarito corrigido: uma tentativa feita com o gabarito antigo passa a valer pelo atual.
+     A tentativa "antiga" é escrita antes da Store carregar, no próximo carregamento. */
+  const rg = await p.evaluate(() => { const q = ZBank.questoes.find(q => q.id === 'ufrgs-2027-d2-14'); return Store.answer(q, 0, { sid: Store.active().id }).att.id; }); /* A: errada pelo oficial (C) */
+  await p.context().addInitScript(id => {
+    if (sessionStorage.getItem('regrade-feito')) return;
+    sessionStorage.setItem('regrade-feito', '1');
+    const d = JSON.parse(localStorage.getItem('zenite:v3:local'));
+    const a = d.attempts.find(x => x.id === id); a.gab = 0; a.ok = true; delete d.srs['ufrgs-2027-d2-14'];
+    localStorage.setItem('zenite:v3:local', JSON.stringify(d));
+  }, rg);
+  await p.reload(); await p.waitForTimeout(1500);
+  const depois = await p.evaluate(id => { const a = Store.data.attempts.find(x => x.id === id); return { ok: a.ok, gab: a.gab, antes: a.regrade && a.regrade.ok, srs: Store.data.srs['ufrgs-2027-d2-14'] }; }, rg);
+  ok('tentativa com gabarito antigo é recorrigida pelo atual', depois.ok === false && depois.gab === 2 && depois.antes === true && depois.srs && depois.srs.box === 0, depois);
+  await p.evaluate(() => Store.setSim('ufrgs-2027-d2'));
+  await p.evaluate(() => { location.hash = '#/caderno'; }); await p.waitForTimeout(1800);
+  const cab = await p.$eval('.cad-head-r', e => e.textContent).catch(() => '');
+  ok('caderno da UFRGS 2º dia mostra gabarito oficial parcial', /gabarito oficial em 38 de 60/.test(cab), cab);
   const errs = p.errs.filter(e => !/fonts\.g/.test(e));
   ok('sem erros de console', !errs.length, errs);
   await b.close();

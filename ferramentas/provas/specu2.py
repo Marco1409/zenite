@@ -70,7 +70,7 @@ Q = {
     11: dict(m=PT, c='Coesão referencial', r='E', t=['pt-t2'], d='Difícil'),
     12: dict(m=PT, c='Figuras de linguagem', r='D', t=['pt-t2'], d='Média'),
     13: dict(m=PT, c='Semântica', r='C', t=['pt-t2'], d='Difícil'),
-    14: dict(m=PT, c='Paráfrase', r='A', t=['pt-t2'], d='Difícil'),
+    14: dict(m=PT, c='Paráfrase', r='C', t=['pt-t2'], d='Difícil'),
     15: dict(m=PT, c='Tipologia textual', r='E', t=['pt-t1', 'pt-t2'], d='Fácil'),
     # ── Alemão ──
     16: dict(m=DE, c='Gramática', r='D', t=['de-t1'], d='Média', lang='de'),
@@ -90,7 +90,7 @@ Q = {
     30: dict(m=DE, c='Vocabulário', r='B', t=['de-t2'], d='Média', lang='de'),
     # ── Literatura ──
     31: dict(m=LIT, c='Barroco e canção', r='A', t=['epilogos', 'brasil'], d='Média'),
-    32: dict(m=LIT, c='Romantismo', r='B', t=['demonio', 'sangue'], d='Difícil'),
+    32: dict(m=LIT, c='Romantismo', r='ANULADA', t=['demonio', 'sangue'], d='Difícil'),
     33: dict(m=LIT, c='Canção brasileira', r='A', t=['mariarosa', 'moinho'], d='Média'),
     34: dict(m=LIT, c='Literatura gaúcha', r='C', d='Média'),
     35: dict(m=LIT, c='Literatura indígena', r='E', t=['krenak'], d='Fácil'),

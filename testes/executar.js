@@ -1,7 +1,7 @@
-/* Zênite — roda todos os testes em sequência: módulos → validação → banco → importação → contratos → fluxos → responsivo.
+/* Zênite — roda todos os testes em sequência: módulos → validação → banco → importação → contratos → navegação → fluxos → responsivo.
    Uso: npm test (na pasta testes/). Para só os rápidos, sem navegador: npm run rapido */
 const { spawnSync } = require('child_process');
-const so = process.argv.includes('--rapido') ? ['modulos.js', 'validacao.js', 'auditoria.js', 'importacao.js'] : ['modulos.js', 'validacao.js', 'auditoria.js', 'importacao.js', 'contratos.js', 'fluxos.js', 'responsivo.js'];
+const so = process.argv.includes('--rapido') ? ['modulos.js', 'validacao.js', 'auditoria.js', 'importacao.js'] : ['modulos.js', 'validacao.js', 'auditoria.js', 'importacao.js', 'contratos.js', 'navegacao.js', 'fluxos.js', 'responsivo.js'];
 let falhou = [];
 for (const f of so) {
   console.log(`\n━━━━━━━━ ${f} ━━━━━━━━`);

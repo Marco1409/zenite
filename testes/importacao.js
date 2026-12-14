@@ -91,6 +91,18 @@ const dep = L.lerJSON(path.join(T, 'app', 'provas', NID + '.json'));
 ok('gabarito.js --aplicar grava respostas, anulada e "oficial"', r.status === 0 && dep.prova.gabarito === 'oficial' && dep.questoes[26].anulada === true && dep.questoes[26].resposta === null);
 ok('… guarda gabaritos/<id>.txt e o banco continua válido', fs.existsSync(path.join(T, 'ferramentas', 'provas', 'gabaritos', NID + '.txt')) && run('validar.js').status === 0 && run('empacotar.js', '--conferir').status === 0);
 
+/* 8. gabarito parcial: sem --parcial é recusado; com ele soma ao já guardado */
+const d2 = L.lerJSON(path.join(T, 'app', 'provas', 'ufrgs-2027-d2.json'));
+const ofAntes = d2.questoes.filter(q => q.gabarito === 'oficial').length;
+const alemao = d2.questoes.filter(q => q.lingua === 'de').map(q => `${q.n} ${'ABCDE'[q.resposta]}`).join('\n');
+fs.writeFileSync(path.join(T, 'de.txt'), alemao);
+r = run('gabarito.js', 'ufrgs-2027-d2', path.join(T, 'de.txt'), '--aplicar');
+ok('gabarito incompleto sem --parcial é recusado', r.status === 1 && /--parcial/.test(r.stdout));
+r = run('gabarito.js', 'ufrgs-2027-d2', path.join(T, 'de.txt'), '--parcial', '--aplicar');
+const d2b = L.lerJSON(path.join(T, 'app', 'provas', 'ufrgs-2027-d2.json'));
+ok('gabarito parcial soma ao guardado (38 + 15 de Alemão = 53)', r.status === 0 && ofAntes === 38 && d2b.questoes.filter(q => q.gabarito === 'oficial').length === 53 && d2b.prova.gabarito === 'zenite');
+ok('… e o banco continua válido', run('validar.js').status === 0);
+
 fs.rmSync(T, { recursive: true, force: true });
 const f = res.filter(x => !x).length;
 console.log(`\n${res.length - f} passaram, ${f} falharam`);

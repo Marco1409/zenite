@@ -624,7 +624,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-2",
@@ -648,7 +649,8 @@
     "I, II e III."
    ],
    "resposta": 1,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-3",
@@ -672,7 +674,8 @@
     "Cinco."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-4",
@@ -696,7 +699,8 @@
     "F – V – F – F."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-5",
@@ -720,7 +724,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-6",
@@ -744,7 +749,8 @@
     "visa caracterizar a fala informal presente em diálogos internos ao discurso narrativo."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-7",
@@ -768,7 +774,8 @@
     "Rejeitar acessórios que expressassem fragilidade ou fofura."
    ],
    "resposta": 2,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-8",
@@ -792,7 +799,8 @@
     "provém – à – há – à."
    ],
    "resposta": 1,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-9",
@@ -816,7 +824,8 @@
     "O texto aborda o fato de que, muitas vezes, o falante, ao se corrigir no uso de palavras existentes apenas como plurais (óculos, férias, lápis, pires), comete erros não aceitos pela gramática tradicional."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-10",
@@ -840,7 +849,8 @@
     "V – V – V – F."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-11",
@@ -864,7 +874,8 @@
     "F – V – V – F."
    ],
    "resposta": 4,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-12",
@@ -888,7 +899,8 @@
     "atualidade, despojamento e usos técnicos."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-13",
@@ -912,7 +924,8 @@
     "I, II e III."
    ],
    "resposta": 2,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-14",
@@ -935,8 +948,9 @@
     "Apenas II e III.",
     "I, II e III."
    ],
-   "resposta": 0,
-   "dif": "Difícil"
+   "resposta": 2,
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-15",
@@ -961,7 +975,8 @@
     "descritivo-narrativo – explicativo"
    ],
    "resposta": 4,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-16",
@@ -1361,7 +1376,8 @@
     "V – F – F – V."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-32",
@@ -1385,8 +1401,10 @@
     "Enquanto Eduardo, ao restaurar a harmonia entre Henriqueta, Carlotinha, Alfredo e Azevedo, associa a liberdade de Pedro à submissão às normas sociais como condição para a convivência familiar; a canção defende que a conformidade com os valores coletivos constitui a única forma de alcançar autonomia e reconhecimento individual.",
     "Enquanto Eduardo, diante dos conflitos provocados por Pedro e testemunhados por D. Antônia, considera impossível qualquer transformação moral do escravizado; a canção afirma que a identidade individual depende exclusivamente da origem étnica do sujeito e da submissão total às tradições familiares."
    ],
-   "resposta": 1,
-   "dif": "Difícil"
+   "resposta": null,
+   "dif": "Difícil",
+   "anulada": true,
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-33",
@@ -1411,7 +1429,8 @@
     "V – F – F – V."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-34",
@@ -1433,7 +1452,8 @@
     "1 – 2 – 5 – 4 – 3."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-35",
@@ -1457,7 +1477,8 @@
     "I, II e III."
    ],
    "resposta": 4,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-36",
@@ -1482,7 +1503,8 @@
     "V – V – F – V."
    ],
    "resposta": 4,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-37",
@@ -1504,7 +1526,8 @@
     "1 – 3 – 2 – 5 – 4."
    ],
    "resposta": 3,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-38",
@@ -1690,7 +1713,8 @@
     "Guimarães Rosa alia duas dimensões em sua obra: recontar contos da tradição sertaneja e recuperar, qual um antropólogo, o falar regional."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-46",
@@ -1712,7 +1736,8 @@
     "I, II e III."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-47",
@@ -1753,7 +1778,8 @@
     "I, II e III."
    ],
    "resposta": 0,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-48",
@@ -1775,7 +1801,8 @@
     "I, II e III."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-49",
@@ -1797,7 +1824,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-50",
@@ -1819,7 +1847,8 @@
     "As florestas equatoriais localizam-se entre florestas tropicais e áreas de clima árido ou semiárido, em regiões quentes e com grande amplitude térmica, o que influencia diretamente sua vegetação e biodiversidade."
    ],
    "resposta": 0,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-51",
@@ -1841,7 +1870,8 @@
     "O tempo de concentração da água na bacia diminui em áreas urbanizadas, devido à impermeabilização do solo, o que contribui para a ocorrência de enchentes."
    ],
    "resposta": 4,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-52",
@@ -1875,7 +1905,8 @@
     "Os dados apresentados indicam uma estabilização recente das alterações físicas dos oceanos em escala global."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-53",
@@ -1897,7 +1928,8 @@
     "As ilhas de Cabo Verde são consideradas ilhas residuais, pois correspondem a áreas continentais isoladas pela erosão e pelo avanço do mar."
    ],
    "resposta": 2,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-54",
@@ -1927,7 +1959,8 @@
     "I, II e III."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-55",
@@ -1949,7 +1982,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-56",
@@ -1980,7 +2014,8 @@
     "F – F – V – V."
    ],
    "resposta": 4,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-57",
@@ -2011,7 +2046,8 @@
     "Os babaçuais são uma formação vegetal de clima temperado que se desenvolve naturalmente nas áreas úmidas do extremo sul do Rio Grande do Sul e nas praias litorâneas de Santa Catarina, onde o frio intenso estimula a produção industrial de seu óleo vegetal."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-58",
@@ -2033,7 +2069,8 @@
     "F – V – V – F."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-59",
@@ -2055,7 +2092,8 @@
     "I, II e III."
    ],
    "resposta": 4,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-60",
@@ -2084,7 +2122,8 @@
     "Roraima – adultos – oficial"
    ],
    "resposta": 2,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   }
  ]
 }

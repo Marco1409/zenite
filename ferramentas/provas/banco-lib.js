@@ -43,6 +43,7 @@ const corpo = js => js.slice(js.indexOf('window.ZBank'));
    (12, es3, en4…) e a letra é A–E, ou * / X / ANULADA para questão anulada. # comenta. */
 function lerGabarito(texto) {
   const out = {}, erros = [];
+  const parcial = /^#\s*parcial\b/im.test(texto);
   texto.split(/\r?\n/).forEach((l, i) => {
     l = l.replace(/#.*/, '').trim(); if (!l) return;
     const m = l.match(/^([a-z]{0,2})\s*0*(\d+)\s*[-:.)=\s]\s*([A-Ea-e]|\*|X|x|ANULADA|anulada)$/);
@@ -51,18 +52,21 @@ function lerGabarito(texto) {
     if (chave in out) erros.push(`linha ${i + 1}: questão ${chave} repetida`);
     out[chave] = /^[A-E]$/.test(v) ? LETRAS.indexOf(v) : 'anulada';
   });
-  return { gab: out, erros };
+  return { gab: out, erros, parcial };
 }
 const chaveDe = (q, eid) => q.id.slice(eid.length + 1);
-function escreverGabarito(d) {
-  const linhas = d.questoes.map(q => `${chaveDe(q, d.prova.id)} ${q.anulada ? 'ANULADA' : LETRAS[q.resposta]}`);
-  return `# Gabarito oficial · ${d.prova.titulo}\n# formato: <questão> <letra>  (ANULADA para anulada)\n` + linhas.join('\n') + '\n';
+/* parcial: só as questões com q.gabarito === 'oficial' entram no arquivo */
+function escreverGabarito(d, parcial = false) {
+  const qs = parcial ? d.questoes.filter(q => q.gabarito === 'oficial') : d.questoes;
+  const linhas = qs.map(q => `${chaveDe(q, d.prova.id)} ${q.anulada ? 'ANULADA' : LETRAS[q.resposta]}`);
+  return `# Gabarito oficial · ${d.prova.titulo}\n` + (parcial ? `# parcial: ${qs.length} de ${d.questoes.length} questões têm resposta oficial; as outras seguem com o gabarito do Zênite\n` : '')
+    + `# formato: <questão> <letra>  (ANULADA para anulada)\n` + linhas.join('\n') + '\n';
 }
-function compararGabarito(d, gab) {
+function compararGabarito(d, gab, parcial = false) {
   const eid = d.prova.id, dif = [];
   d.questoes.forEach(q => {
     const k = chaveDe(q, eid);
-    if (!(k in gab)) { dif.push({ chave: k, tipo: 'falta no gabarito' }); return; }
+    if (!(k in gab)) { if (!parcial) dif.push({ chave: k, tipo: 'falta no gabarito' }); return; }
     const atual = q.anulada ? 'anulada' : q.resposta, of = gab[k];
     if (atual !== of) dif.push({ chave: k, tipo: 'diferente', banco: atual === 'anulada' ? 'ANULADA' : LETRAS[atual], oficial: of === 'anulada' ? 'ANULADA' : LETRAS[of] });
   });
@@ -127,6 +131,7 @@ function validarProva(d, arquivo = '') {
       alts.forEach(a => String(a).replace(/src="([^"]+)"/g, (m, s) => (existe(s) || err(id, `imagem não encontrada: ${s}`), m)));
       if (new Set(alts.map(a => String(a).trim())).size !== alts.length) av(id, 'alternativas repetidas');
     }
+    if (q.gabarito !== undefined && q.gabarito !== 'oficial') err(id, `"gabarito" da questão só pode ser "oficial": ${q.gabarito}`);
     if (q.anulada) { if (q.anulada !== true) err(id, '"anulada" deve ser true'); }
     else if (!(Number.isInteger(q.resposta) && alts && q.resposta >= 0 && q.resposta < alts.length)) err(id, `resposta inválida: ${q.resposta}`);
     const L = q.lingua || '-'; (porLingua[L] = porLingua[L] || []).push(q.n);
@@ -146,11 +151,22 @@ function validarProva(d, arquivo = '') {
   /* gabarito oficial guardado */
   const gf = path.join(GABARITOS, eid + '.txt');
   if (fs.existsSync(gf)) {
-    const { gab, erros } = lerGabarito(fs.readFileSync(gf, 'utf8'));
+    const { gab, erros, parcial } = lerGabarito(fs.readFileSync(gf, 'utf8'));
     erros.forEach(e => err(eid, `gabarito ${path.basename(gf)}, ${e}`));
-    compararGabarito(d, gab).forEach(x => err(eid, `gabarito oficial: questão ${x.chave} ${x.tipo}${x.banco ? ` (banco ${x.banco}, oficial ${x.oficial})` : ''}`));
-    if (p.gabarito !== 'oficial') err(eid, 'há gabarito oficial guardado, mas a prova diz gabarito "zenite"');
-  } else if (p.gabarito === 'oficial') av(eid, `gabarito "oficial" sem o arquivo gabaritos/${eid}.txt para conferir`);
+    compararGabarito(d, gab, parcial).forEach(x => err(eid, `gabarito oficial: questão ${x.chave} ${x.tipo}${x.banco ? ` (banco ${x.banco}, oficial ${x.oficial})` : ''}`));
+    if (parcial) {
+      if (p.gabarito !== 'zenite') err(eid, 'gabarito oficial guardado é parcial: a prova deve dizer gabarito "zenite" até ficar completo');
+      d.questoes.forEach(q => { const tem = chaveDe(q, eid) in gab; if (tem !== (q.gabarito === 'oficial')) err(q.id, tem ? 'resposta oficial sem a marca gabarito: "oficial"' : 'marcada como oficial, mas não está no gabarito guardado'); });
+      const falta = d.questoes.filter(q => q.gabarito !== 'oficial').length;
+      av(eid, `gabarito oficial parcial: ${falta} questão(ões) ainda com o gabarito do Zênite`);
+    } else {
+      if (p.gabarito !== 'oficial') err(eid, 'há gabarito oficial guardado, mas a prova diz gabarito "zenite"');
+      d.questoes.filter(q => q.gabarito !== undefined).forEach(q => err(q.id, 'gabarito completo: a marca por questão não é mais necessária'));
+    }
+  } else {
+    if (p.gabarito === 'oficial') av(eid, `gabarito "oficial" sem o arquivo gabaritos/${eid}.txt para conferir`);
+    d.questoes.filter(q => q.gabarito !== undefined).forEach(q => err(q.id, `marcada como oficial, mas não há gabaritos/${eid}.txt`));
+  }
   return { erros: E, avisos: A };
 }
 

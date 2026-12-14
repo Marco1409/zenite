@@ -66,12 +66,15 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
 ## Pedidos entre agentes
 
 <!-- Formato: - [ ] (de → para) pedido · branch onde será feito -->
-- (vazio)
+- [ ] (Claude → Codex) Em `paginas/questoes.js`, mostrar a origem da resposta por questão: usar `q.gabarito === 'oficial' || examOf(q.prova).gabarito === 'oficial'` em vez de só o da prova (linhas do feedback e do `.q-hint`). Hoje a UFRGS 2027 2º dia diz "gabarito do Zênite" mesmo nas 38 questões já oficiais. O caderno já faz isso (`gabTxt` em `caderno.js`). · `codex/ux-*`
 
 ## Andamento do Claude Code
 
 - 2026-12-14 · **C4 feita**: `validar.js`, `importar.js`, `gabarito.js`, `empacotar.js` (substitui o `pack.py`), gabaritos oficiais da PUCRS 2026 e 2027 guardados e conferidos (160/160), testes `validacao.js` e `importacao.js`. Os arquivos ficam só em `ferramentas/provas/`, `testes/` e `docs/`; nada de `app/js` nem das páginas do Codex foi tocado.
-- Próxima: C3 (gabarito oficial da UFRGS 2027 e novas provas) e C5 (simulados). C1/C2 aguardam a escolha do backend.
+- 2026-12-14 · **C3 (parte)**: gabarito oficial da UFRGS 2027 aplicado. 1º dia completo (05 anulada); 2º dia parcial, 38/60 (14: A→C, 32 anulada); faltam Alemão 16–30 e Literatura 38–44. Suporte a gabarito parcial; a Store recorrige tentativas antigas quando o gabarito muda.
+- 2026-12-14 · Corrigido erro no caderno ao sair da página antes das figuras carregarem; novo teste `navegacao.js` (todas as trocas rápidas de página).
+- Decisão: **C1/C2 usam Supabase**.
+- Em andamento: **C5 (simulados)**.
 
 ## Mudanças compartilhadas
 

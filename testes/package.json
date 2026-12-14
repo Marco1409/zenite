@@ -11,6 +11,7 @@
     "validacao": "node validacao.js",
     "importacao": "node importacao.js",
     "contratos": "node contratos.js",
+    "navegacao": "node navegacao.js",
     "fluxos": "node fluxos.js",
     "responsivo": "node responsivo.js",
     "instalar-navegador": "playwright install chromium"
