@@ -15,8 +15,8 @@
 .estudo b{font-weight:500}
 .estudo small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .estudo .pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;font-size:14px}
-.estudo textarea,.estudo input:not([type=checkbox]),.q-notas{background:var(--field);color:var(--ink);border:0;border-radius:12px;padding:12px;font:inherit;max-width:100%;min-width:0}
-.estudo textarea,.q-notas{width:100%;resize:vertical}
+.estudo textarea,.estudo input:not([type=checkbox]){background:var(--field);color:var(--ink);border:0;border-radius:12px;padding:12px;font:inherit;max-width:100%;min-width:0}
+.estudo textarea{width:100%;resize:vertical}
 .estudo :is(button,a,input,select,summary,textarea):focus-visible,.qs :is(button,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:620px){
   .estudo-acoes>.select,.estudo-acoes>.btn{width:100%}

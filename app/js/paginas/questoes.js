@@ -72,8 +72,8 @@ Pages.questoes = {
           ${Foco.html()}
           <details class="q-atalhos">
             <summary>Atalhos de teclado</summary>
-            <p><kbd>A</kbd> a <kbd>E</kbd> ou <kbd>1</kbd> a <kbd>5</kbd> para marcar ou riscar. Usa ↑ e ↓ nas alternativas. <kbd>Enter</kbd> confirma a alternativa em foco.</p>
-            <p><kbd>F</kbd> alterna o foco, <kbd>R</kbd> abre o rascunho e <kbd>Esc</kbd> fecha a ferramenta ativa. Depois de responder, usa ← e → para navegar.</p>
+            <p><kbd>A</kbd> a <kbd>E</kbd> ou <kbd>1</kbd> a <kbd>5</kbd> para marcar uma alternativa. Usa ↑ e ↓ nas alternativas. <kbd>Enter</kbd> confirma a alternativa em foco.</p>
+            <p><kbd>F</kbd> alterna o foco e <kbd>Esc</kbd> fecha a ferramenta ativa. Depois de responder, usa ← e → para navegar.</p>
           </details>
           <div class="q-wrap"></div>
         </section>
@@ -197,7 +197,7 @@ Pages.questoes = {
               else if (i === q.resposta) { cls = ' right'; msg = a.pick === q.resposta ? 'Acertou!' : 'Correta'; }
               else if (i === a.pick) { cls = ' wrong'; msg = 'Tua resposta'; }
             }
-            return `<button class="opt${cls}${t.startsWith('<img') ? ' opt-img' : ''}" data-i="${i}" role="radio" aria-checked="${!!a && i === a.pick}"${a ? ' disabled' : ''}><span class="l">${LETTERS[i]}</span><span class="t">${t}</span><span class="msg">${msg}</span></button>`;
+            return `<div class="opt-linha"><button class="opt${cls}${t.startsWith('<img') ? ' opt-img' : ''}" data-i="${i}" role="radio" aria-checked="${!!a && i === a.pick}"${a ? ' disabled' : ''}><span class="l">${LETTERS[i]}</span><span class="t">${t}</span><span class="msg">${msg}</span></button>${a ? '' : Foco.botaoRisco(i)}</div>`;
           }).join('')}
         </div>
         <div class="q-after">${a ? feedbackHTML(q, a, lastRes && lastRes.att === a ? lastRes : null) : `
@@ -207,7 +207,7 @@ Pages.questoes = {
           </fieldset>
           <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${e && e.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
           <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
-      ferramentas.render(s,q,a);
+      ferramentas.render(s,q);
       if (!a && s.sel && s.sel.qid === q.id) select(s.sel.i, true);
       paintPager();
       ctx.refresh && ctx.refresh();
@@ -241,7 +241,7 @@ Pages.questoes = {
       gsap.to(wrapEl, { autoAlpha: 0, x: -24 * dir, filter: 'blur(4px)', duration: .26, ease: 'power2.in', onComplete() {
         cur = n; Store.patchSession(s.id, { curId: list[n].id }); lastRes = null; render();
         gsap.fromTo(wrapEl, { autoAlpha: 0, x: 24 * dir, filter: 'blur(4px)' }, { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: .7, ease: 'expo.out', clearProps: 'filter' });
-        gsap.from(wrapEl.querySelectorAll('.opt'), { y: 10, autoAlpha: 0, duration: .6, stagger: .04, ease: 'expo.out', delay: .1 });
+        gsap.from(wrapEl.querySelectorAll('.opt-linha'), { y: 10, autoAlpha: 0, duration: .6, stagger: .04, ease: 'expo.out', delay: .1 });
         wrapEl.querySelector('.q-title').focus({ preventScroll: true });
         const top = root.querySelector('.qs').getBoundingClientRect().top;
         if (top < 0) ctx.scrollTo(root.querySelector('.qs'), -110);
@@ -252,7 +252,6 @@ Pages.questoes = {
     function select(i, quiet) {
       const q = list[cur];
       if (!q || pickOf(q) || i >= q.alternativas.length) return;
-      if (!quiet && ferramentas.risco(i)) return;
       ferramentas.restaurar(i);
       sel = i;
       wrapEl.querySelectorAll('.opt').forEach(o => {
@@ -334,6 +333,21 @@ Pages.questoes = {
     });
     ctx.on(wrapEl, 'click', e => {
       if (wrapEl.inert) return;
+      const risco = e.target.closest('[data-riscar]');
+      if (risco && !busy) {
+        const i = +risco.dataset.riscar;
+        if (sel === i) {
+          sel = null;
+          const o = wrapEl.querySelector('.opt.sel');
+          o.classList.remove('sel');
+          o.setAttribute('aria-checked','false');
+          o.querySelector('.msg').textContent = '';
+          $('[data-confirm]').disabled = true;
+          Store.patchSession(s.id, { sel: null });
+        }
+        ferramentas.risco(i);
+        return;
+      }
       const grau = e.target.closest('[data-confianca]');
       if (grau && !busy) {
         wrapEl.querySelectorAll('[data-confianca]').forEach(b => {
@@ -363,10 +377,9 @@ Pages.questoes = {
     });
     ctx.on(document, 'keydown', e => {
       if (wrapEl.inert || e.target.closest('input, select, textarea, [contenteditable], .menu, .idle') || e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.defaultPrevented) return;
-      if (e.repeat && ['Enter','f','r'].includes(e.key)) return;
+      if (e.repeat && ['Enter','f'].includes(e.key)) return;
       const k = e.key.toUpperCase();
       if (list[cur] && k === 'F') return $('[data-foco]').click();
-      if (list[cur] && k === 'R') return $('[data-rascunho]').click();
       const opt = e.target.closest('.opt');
       if (opt && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -374,7 +387,7 @@ Pages.questoes = {
         const dir = ['ArrowUp','ArrowLeft'].includes(e.key) ? -1 : 1;
         const pos = (+opt.dataset.i + dir + n) % n;
         wrapEl.querySelectorAll('.opt')[pos].focus();
-        if (!$('[data-riscar]').classList.contains('on')) select(pos);
+        select(pos);
         return;
       }
       const i = LETTERS.indexOf(k);
@@ -385,7 +398,7 @@ Pages.questoes = {
         return;
       }
       const q = list[cur];
-      if (e.key === 'Enter' && opt && ($('[data-riscar]').classList.contains('on') || sel !== +opt.dataset.i)) return;
+      if (e.key === 'Enter' && opt && sel !== +opt.dataset.i) return;
       if (e.key === 'Enter' && sel !== null && !e.target.closest('button:not(.opt):not([data-confirm]),summary,a')) { e.preventDefault(); confirm(); }
       if (e.key === 'ArrowRight' && q && pickOf(q)) go(cur + 1);
       if (e.key === 'ArrowLeft' && q && pickOf(q)) go(cur - 1);

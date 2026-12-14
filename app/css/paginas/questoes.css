@@ -146,7 +146,17 @@
 .q-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .q-tools .chip{font-size:14px;height:40px;padding:0 14px;border-radius:22px}
 .q-tools .link{color:var(--blue);font-size:14px}
-.q-ferramentas .muted,.q-notas{margin-top:12px}
+.opt-linha{position:relative;min-width:0}
+.opt-linha .opt:not(:disabled){padding-right:54px}
+.opt-linha .t{min-width:0;overflow-wrap:anywhere}
+.opt-linha .msg:empty{display:none}
+.opt-linha .opt.riscada::after{right:56px}
+.opt-riscar{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;color:var(--muted);display:grid;place-items:center}
+.opt-riscar[hidden]{display:none}
+.opt-riscar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.opt-riscar:hover,.opt-riscar[aria-pressed=true]{background:var(--field-h);color:var(--sel-ink)}
+.q-grifar{position:fixed;z-index:90;font-size:15px;font-weight:500;min-height:44px;padding:0 19px;border-radius:24px;background:var(--dark-btn);color:var(--on-dark-btn);box-shadow:var(--shadow);user-select:none;touch-action:manipulation}
+.q-grifar:hover{background:var(--blue);color:var(--on-blue)}
 .q-tempo{font-size:16px;font-variant-numeric:tabular-nums;margin:0 8px}
 @media(max-width:520px){
   .q-tools .chip{flex:auto;min-height:44px}
@@ -155,7 +165,7 @@
   .q-tools [data-desgrifar]{order:2}
 }
 .q-tempo.pausado::after{content:' · Pausado';color:var(--muted);font-size:14px}
-.q-stem mark{background:var(--t-orange-bg);color:var(--t-orange)}
+.qs mark[data-grifo]{background:var(--t-orange-bg);color:var(--t-orange)}
 .opt.riscada .t{text-decoration:line-through;color:var(--muted);opacity:.65}
 .opt.riscada::after{content:'';position:absolute;top:50%;left:12px;right:12px;height:2px;background:var(--muted);pointer-events:none}
 .modo-foco .a-head,.modo-foco .a-foot,.modo-foco .p-head,.modo-foco .qb .qb-filters,.modo-foco .qb-filters-toggle,.modo-foco .qs-avail,.modo-foco .qs-note,.modo-foco .qs-sess-t,.modo-foco .qs-sess-a>:not([data-pause]){display:none}
