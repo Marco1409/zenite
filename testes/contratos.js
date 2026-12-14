@@ -56,10 +56,10 @@ const ok = (n, c, i = '') => { res.push(c); console.log(c ? 'PASSOU' : 'FALHOU',
   await p.evaluate(() => Store.setSim('ufrgs-2027-d2'));
   await p.evaluate(() => { location.hash = '#/caderno'; }); await p.waitForTimeout(1800);
   const cab = await p.$eval('.cad-head-r', e => e.textContent).catch(() => '');
-  ok('caderno da UFRGS 2º dia mostra gabarito oficial parcial', /gabarito oficial em 38 de 45/.test(cab), cab);
+  ok('caderno da UFRGS 2º dia mostra gabarito oficial parcial', /gabarito oficial em 38 de 60/.test(cab), cab);
   const pend = await p.$eval('.cad-pend', e => e.textContent).catch(() => '');
   const nums = await p.$$eval('.cad-q .cad-n', l => l.map(x => x.textContent));
-  ok('caderno avisa das questões 16 a 30 pendentes e pula de 15 para 31', /Questões 16 a 30: ainda não estão no banco/.test(pend) && nums[14] === '15.' && nums[15] === '31.', [pend, nums[14], nums[15]]);
+  ok('caderno de Inglês contínuo, sem reaproveitar IDs de Alemão', !pend && nums[14] === '15.' && nums[15] === '16.' && nums[30] === '31.' && nums.length === 60 && await p.locator('.cad-q a[href*="Prova_Ingles"]').count() === 15, nums.length);
   const errs = p.errs.filter(e => !/fonts\.g/.test(e));
   ok('sem erros de console', !errs.length, errs);
   await b.close();
