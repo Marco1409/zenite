@@ -4,7 +4,6 @@
 (function () {
 'use strict';
 
-const D = window.ZData;
 const Store = window.Store;
 
 const dark = () => document.documentElement.dataset.theme === 'dark';
@@ -133,7 +132,7 @@ Pages.landing = {
     </header>
 
     <main class="l-intro wrap">
-      <p class="eyebrow l-eyebrow" data-a>Banco de questões${SEP}2011 – 2026</p>
+      <p class="eyebrow l-eyebrow" data-a>Banco de questões${SEP}Vestibulares ${YEARS[0]}${YEARS[1] !== YEARS[0] ? ` e ${YEARS[1]}` : ''}</p>
       <h1 class="l-title serif" data-split>UFRGS e PUCRS,<br><em>num céu só.</em></h1>
       <p class="l-sub" data-a>Treina com provas anteriores, acompanha teus acertos e descobre o que revisar.</p>
       <a href="#/inicio" class="btn btn-blue l-cta" data-a>Começar a estudar ${ARR}</a>
@@ -168,11 +167,103 @@ Pages.landing = {
   },
 };
 
+/* ═════════════════════════ Sessions ═════════════════════════
+   Every button that sends the student to study opens a session with
+   exactly its questions. Filters of the free bank never leak into them. */
+const qLang = q => !q.lingua || q.lingua === Store.langFor(q.prova);
+const usable = () => BANK.questoes.filter(qLang);
+const dm = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const dayNum = k => Math.round(Date.UTC(...k.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5);
+const Sess = {
+  /* one content (or a whole discipline): new questions first, then the missed ones */
+  topic(mat, cont, plan = 10) {
+    const A = Store.state.answers;
+    const rank = q => A[q.id] === undefined ? 0 : !Store.isRight(q, A[q.id]) ? 1 : 2;
+    const qs = usable().filter(q => q.materia === mat && (!cont || q.conteudo === cont)).sort((a, b) => rank(a) - rank(b));
+    const qids = qs.slice(0, plan).map(q => q.id);
+    return Store.openSession({ kind: 'rec', key: `rec:${mat}:${cont || '*'}`, title: cont ? `${mat} · ${cont}` : mat, sub: 'Sessão recomendada', qids, plan,
+      note: qids.length < plan ? `A sessão ia ter ${plan} questões, mas o banco só tem ${qids.length} de ${cont || mat}.` : '' });
+  },
+  /* the topics with the most errors, together */
+  topics(list) {
+    const A = Store.state.answers, set = new Set(list.map(t => t.mat + '|' + t.cont));
+    const rank = q => A[q.id] !== undefined && !Store.isRight(q, A[q.id]) ? 0 : A[q.id] === undefined ? 1 : 2;
+    const qids = usable().filter(q => set.has(q.materia + '|' + q.conteudo)).sort((a, b) => rank(a) - rank(b)).slice(0, 15).map(q => q.id);
+    return Store.openSession({ kind: 'rec', key: `rec:topicos:${[...set].sort().join(',')}`, title: list.map(t => t.cont).join(', '), sub: 'Tópicos com mais erros', qids, plan: 15 });
+  },
+  /* questions whose last attempt was wrong */
+  review(mat, cont, plan = 5) {
+    const items = Store.reviewItems().filter(i => (!mat || i.mat === mat) && (!cont || i.cont === cont)).sort((a, b) => b.erros - a.erros || b.last - a.last);
+    if (!items.length) return null;
+    const qids = items.slice(0, plan).map(i => i.qid);
+    return Store.openSession({ kind: 'revisao', key: `rev:${mat || '*'}:${cont || '*'}`, title: `Revisão · ${cont || mat || 'todas as erradas'}`, sub: cont ? mat : 'Questões erradas', qids, plan,
+      note: qids.length < plan ? `Eram ${plan} questões planejadas; só ${qids.length === 1 ? 'uma está' : qids.length + ' estão'} esperando revisão aqui, então a sessão ficou com ${qids.length}.` : '' });
+  },
+  saved() {
+    const qids = Object.keys(Store.state.saved).filter(id => Store.byId(id));
+    if (!qids.length) return null;
+    return Store.openSession({ kind: 'salvas', key: 'salvas', title: 'Questões salvas', sub: `${qids.length} ${qids.length === 1 ? 'questão' : 'questões'}`, qids });
+  },
+  wrong() {
+    const qids = Store.reviewItems().map(i => i.qid);
+    if (!qids.length) return null;
+    return Store.openSession({ kind: 'erradas', key: 'erradas', title: 'Questões erradas', sub: `${qids.length} ${qids.length === 1 ? 'questão' : 'questões'} com a última tentativa errada`, qids });
+  },
+  free(reset) { return Store.openSession({ kind: 'livre', reset }); },
+};
+function startSession(ctx, r, empty) {
+  if (!r) { ctx.toast(empty || 'Nenhuma questão pra essa sessão'); return; }
+  if (r.s.kind !== 'livre' && r.resumed) ctx.toast('Retomando de onde tu parou');
+  else if (r.s.note) ctx.toast(r.s.note);
+  if (location.hash === '#/questoes') { ctx.go('#/questoes?' + Date.now()); return; }
+  ctx.go('#/questoes');
+}
+/* what to study now, from the history */
+function recommend() {
+  const an = Store.analyze(Store.query());
+  const weak = Object.entries(an.byCont).map(([k, v]) => Object.assign({ mat: k.split('|')[0], cont: k.split('|')[1] }, v))
+    .filter(c => c.n >= 3 && c.rate < .6).sort((a, b) => a.rate - b.rate || b.n - a.n)[0];
+  if (weak) return { kind: 'weak', mat: weak.mat, cont: weak.cont, text: `Teu ponto mais fraco agora é ${weak.cont}, de ${weak.mat}: ${weak.right} de ${weak.n} na primeira tentativa. Vamos reforçar?`, cta: 'Começar sessão' };
+  const pend = Store.reviewItems();
+  if (pend.length >= 3) return { kind: 'review', text: `Tem ${pend.length} questões erradas esperando revisão. Que tal começar por elas?`, cta: 'Revisar agora' };
+  const A = Store.state.answers;
+  const mats = bankMats().map(m => { const t = usable().filter(q => q.materia === m), d = t.filter(q => A[q.id] !== undefined).length; return { m, left: t.length - d, p: t.length ? d / t.length : 1 }; }).filter(x => x.left > 0);
+  if (!mats.length) return { kind: 'free', text: 'Tu já passou por todas as questões do banco. Dá pra refazer as que errou na revisão.', cta: 'Abrir o banco' };
+  const lo = Math.min(...mats.map(x => x.p)), ties = mats.filter(x => x.p === lo);
+  const pick = ties[dayNum(Store.dayKey()) % ties.length];
+  return { kind: 'new', mat: pick.m, text: an.first ? `Que tal ${pick.m} hoje? Tem ${pick.left} questões que tu ainda não fez.` : `Começa por ${pick.m}: são ${pick.left} questões da UFRGS e da PUCRS esperando.`, cta: 'Começar sessão' };
+}
+function runRecommend(ctx, r) {
+  if (r.kind === 'weak') return startSession(ctx, Sess.topic(r.mat, r.cont));
+  if (r.kind === 'review') return startSession(ctx, Sess.review(null, null, 10));
+  if (r.kind === 'new') return startSession(ctx, Sess.topic(r.mat, null));
+  return startSession(ctx, Sess.free(true));
+}
+const KIND_NAME = { livre: 'Banco livre', rec: 'Recomendada', revisao: 'Revisão', prova: 'Prova', salvas: 'Salvas', erradas: 'Erradas' };
+function sessProgress(s) {
+  if (s.kind === 'livre') { const n = Object.keys(s.picks).length; return { n, total: null, p: null, text: `${n} ${n === 1 ? 'questão respondida' : 'questões respondidas'} no banco livre` }; }
+  const n = s.qids.filter(id => s.picks[id]).length;
+  return { n, total: s.qids.length, p: s.qids.length ? n / s.qids.length : 0, text: `${n} de ${s.qids.length} questões` };
+}
+const resumeSpec = s => s.kind === 'livre' ? { kind: 'livre' } : { kind: s.kind, key: s.key };
+const nn = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const rateTxt = (s, o = {}) => s && s.n ? `${pct(s.rate)}%${o.count === false ? '' : ` (${s.right}/${s.n})`}` : (o.empty || 'Sem dados');
+
 /* ═════════════════════════ Início ═════════════════════════ */
 Pages.inicio = {
   title: 'Início — Zênite',
   html: () => {
-    const L = Store.level(), S = Store.state;
+    const L = Store.level(), S = Store.state, an = Store.analyze(Store.query()), rec = recommend(), cont = Store.resumeTarget();
+    const cp = cont && sessProgress(cont);
+    const v = k => an.byVest[k];
+    const weakIn = k => {
+      const l = Object.entries(an.byCont).map(([key, x]) => Object.assign({ mat: key.split('|')[0], cont: key.split('|')[1] }, x))
+        .filter(c => c.n >= 3 && Store.query({ vest: k, mat: c.mat }).some(a => a.cont === c.cont));
+      const byV = l.map(c => { const s = Store.analyze(Store.query({ vest: k, mat: c.mat }).filter(a => a.cont === c.cont)); return Object.assign(c, { vr: s.rate, vn: s.first }); })
+        .filter(c => c.vn >= 3 && c.vr < .7).sort((a, b) => a.vr - b.vr)[0];
+      return byV;
+    };
+    const wk = ['UFRGS', 'PUCRS'].map(k => [k, weakIn(k)]).find(([, w]) => w);
     return `
   <div class="page home">
     ${appHeader('inicio')}
@@ -182,10 +273,10 @@ Pages.inicio = {
         <div class="kid" data-kid><img src="${IMG.lendo}" alt="Estudante lendo um livro" width="1100" height="1100"></div>
         <div class="b-copy">
           <p class="eyebrow" data-a>${dateLong}</p>
-          <h1 class="b-title serif" data-split>${greet}, <em>Marco.</em></h1>
-          <p class="b-sub" data-a>Hoje tem Biologia. Vamos começar pelas questões de Citologia?</p>
+          <h1 class="b-title serif" data-split>${greet}, <em>${esc(Store.profile().nome.split(' ')[0])}.</em></h1>
+          <p class="b-sub" data-a>${rec.text}</p>
           <div class="b-actions" data-a>
-            <a href="#/questoes" class="btn btn-white">Começar sessão ${ARR}</a>
+            <button class="btn btn-white" data-rec>${rec.cta} ${ARR}</button>
             <a href="#/simulados" class="btn btn-ghost"><span>Fazer simulado</span>${NE}</a>
           </div>
         </div>
@@ -193,32 +284,36 @@ Pages.inicio = {
 
       <section class="stats" aria-label="Resumo">
         ${statCard('blue', 'Nível', 'bars', L.n, `${L.xp} de ${L.need} XP`, { count: L.n, live: 'lvl', lives: 'xp', mini: L.pct })}
-        ${(p => statCard('green', 'Taxa de acerto', 'check', pct(p.rate) + '%', perfSub(p), { count: pct(p.rate), suffix: '%' })
-          + statCard('purple', 'Questões feitas', 'list', p.done, `${p.ufrgsDone} UFRGS&nbsp; / &nbsp;${p.pucrsDone} PUCRS`, { count: p.done }))(Perf.perf('all'))}
-        ${statCard('orange', 'Sequência', 'flame', dias(S.streak), S.lastDay === Store.dayKey() ? `Recorde: ${dias(S.best)}` : 'Responde uma questão hoje pra contar', { count: S.streak, suffix: S.streak === 1 ? ' dia' : ' dias' })}
+        ${statCard('green', 'Taxa de acerto', 'check', an.first ? pct(an.rate) + '%' : '—', rateSub(an), an.first ? { count: pct(an.rate), suffix: '%' } : {})}
+        ${statCard('purple', 'Questões feitas', 'list', an.unique, an.unique ? `${v('UFRGS') ? v('UFRGS').n : 0} UFRGS&nbsp; / &nbsp;${v('PUCRS') ? v('PUCRS').n : 0} PUCRS` : 'Nenhuma ainda', { count: an.unique })}
+        ${statCard('orange', 'Sequência', 'flame', dias(S.streak), S.lastDay ? `Recorde: ${dias(S.best)}` : S.streak ? 'Responde uma questão hoje pra manter' : 'Responde uma questão pra começar', { count: S.streak, suffix: S.streak === 1 ? ' dia' : ' dias' })}
       </section>
 
       <section class="card continue">
-        <div>
-          <p class="eyebrow" data-a>Continuar de onde parou${SEP}UFRGS 2024</p>
-          <h2 class="serif" data-split>Biologia · Citologia</h2>
-          <div class="prog-row" data-a>${bar(.48)}<span>12 de 25 questões</span></div>
+        ${cont ? `<div>
+          <p class="eyebrow" data-a>Continuar de onde parou${SEP}${KIND_NAME[cont.kind]}</p>
+          <h2 class="serif" data-split>${esc(cont.title)}</h2>
+          <div class="prog-row" data-a>${cp.total ? bar(cp.p) : ''}<span>${cp.text}</span></div>
         </div>
-        <a href="#/questoes" class="btn btn-blue" data-a>Continuar estudando ${ARR}</a>
+        <button class="btn btn-blue" data-a data-resume>Continuar estudando ${ARR}</button>` : `<div>
+          <p class="eyebrow" data-a>Continuar de onde parou</p>
+          <h2 class="serif" data-split>Nenhuma sessão em andamento</h2>
+          <div class="prog-row" data-a><span>Quando tu começar uma sessão, ela fica guardada aqui.</span></div>
+        </div>
+        <button class="btn btn-blue" data-a data-rec>Começar sessão ${ARR}</button>`}
       </section>
 
       <section class="grid2 stack">
         <div class="card">
-          <div class="card-h" data-a><h2 class="h2 serif">Missões de hoje</h2><span class="xp-goal"><span data-live="today">${S.today}</span> de ${S.dailyGoal} XP</span></div>
+          <div class="card-h" data-a><h2 class="h2 serif">Missões de hoje</h2><span class="xp-goal"><span data-live="today">${S.today}</span> XP hoje</span></div>
           <div class="missions">${missionsHTML()}</div>
         </div>
         <div class="card">
           <div class="card-h sec-head" data-a><h2 class="h2 serif">UFRGS e PUCRS</h2><a href="#/desempenho" aria-label="Ver desempenho por vestibular">${NE}</a></div>
           <div class="compare">
-            <div class="cmp-row" data-a><b>UFRGS</b>${bar(.87, 'u')}<span>87%</span></div>
-            <div class="cmp-row" data-a><b>PUCRS</b>${bar(.81, 'p')}<span>81%</span></div>
+            ${['UFRGS', 'PUCRS'].map(k => `<div class="cmp-row" data-a><b>${k}</b>${bar(v(k) && v(k).n ? v(k).rate : 0, k === 'UFRGS' ? 'u' : 'p')}<span>${rateTxt(v(k), { empty: '—' })}</span></div>`).join('')}
           </div>
-          <p class="note" data-a>Na PUCRS, vale revisar Química Inorgânica.</p>
+          <p class="note" data-a>${wk ? `Na ${wk[0]}, vale revisar ${wk[1].cont} (${wk[1].mat}).` : an.first ? 'Responde mais questões das duas provas pra ver onde revisar.' : 'Ainda sem respostas. A comparação aparece quando tu responder questões das duas provas.'}</p>
         </div>
       </section>
     </main>
@@ -227,38 +322,42 @@ Pages.inicio = {
   },
   mount(root, ctx) {
     ctx.scene(root.querySelector('.home-banner'), { mode: 0, paper: IMG.sky(), under: IMG.stars, zoom: 1.52, anchor: [.97, .98], fallbackBg: IMG.sky() });
+    root.querySelectorAll('[data-rec]').forEach(b => ctx.on(b, 'click', () => runRecommend(ctx, recommend())));
+    ctx.on(root.querySelector('[data-resume]'), 'click', () => { const s = Store.resumeTarget(); if (s) startSession(ctx, Store.openSession(resumeSpec(s))); });
   },
 };
 
 /* ═════════════════════════ Perfil ═════════════════════════ */
-/* badges are worked out from what was really done */
-const BADGES = [
-  { id: 'primeira', t: 'Primeira prova completa', s: 'Uma prova inteira respondida', icon: 'medal', tone: 'orange', goal: 1, have: S => Object.keys(S.examsDone).length },
-  { id: 'dez', t: 'Dez acertos seguidos', s: 'Sem errar no meio', icon: 'flame', tone: 'red', goal: 10, have: S => S.bestRun || 0 },
-  { id: 'cem', t: '100 questões', s: 'Respondidas no banco ou em simulado', icon: 'book', tone: 'green', goal: 100, have: S => Object.keys(S.answers).length },
-  { id: 'seq30', t: 'Um mês sem parar', s: '30 dias de sequência', icon: 'sun', tone: 'blue', goal: 30, have: S => S.best },
-  { id: 'todas', t: 'Passou por tudo', s: 'Todas as provas do banco', icon: 'target', tone: 'purple', goal: () => BANK.provas.length, have: S => Object.keys(S.examsDone).length },
-  { id: 'n30', t: 'Chegou ao Zênite', s: 'Nível 30', icon: 'apex', tone: 'blue', goal: 30, have: () => Store.level().n },
-];
 const LADDER = [['Aurora', '1 a 9', 'sun', 'orange'], ['Cometa', '10 a 19', 'comet', 'purple'], ['Constelação', '20 a 29', 'const', 'blue'], ['Zênite', '30 em diante', 'apex', 'green']];
+const hm = min => `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
+function reviewGroups(by = 'cont') {
+  const g = {};
+  Store.reviewItems().forEach(i => {
+    const k = by === 'mat' ? i.mat : i.mat + '|' + i.cont;
+    const x = g[k] || (g[k] = { key: k, mat: i.mat, cont: by === 'mat' ? null : i.cont, n: 0, erros: 0, tries: 0, last: 0 });
+    x.n++; x.erros += i.erros; x.tries += i.tries; x.last = Math.max(x.last, i.last);
+  });
+  return Object.values(g);
+}
 
 Pages.perfil = {
-  title: 'Marco Antonio — Zênite',
+  title: 'Perfil — Zênite',
   html: () => {
-    const L = Store.level(), S = Store.state, PF = Perf.perf('all');
-    const badge = b => {
-      const goal = typeof b.goal === 'function' ? b.goal() : b.goal, have = Math.min(goal, b.have(S)), unlocked = have >= goal;
-      return `<div class="badge t-${b.tone}${unlocked ? '' : ' locked'}"><span class="ic">${unlocked ? I[b.icon] : I.lock}</span><div><b>${b.t}</b><span>${unlocked ? b.s : `${have} de ${goal} · ${b.s}`}</span>${unlocked ? '' : bar(have / goal, 't-' + b.tone)}</div></div>`;
-    };
+    const L = Store.level(), S = Store.state, an = Store.analyze(Store.query()), pr = Store.profile();
+    const BG = Store.badges(), cont = Store.resumeTarget(), cp = cont && sessProgress(cont);
+    const badge = b => `<div class="badge t-${b.tone}${b.unlocked ? '' : ' locked'}"><span class="ic">${b.unlocked ? I[b.icon] : I.lock}</span><div><b>${b.t}</b><span>${b.unlocked ? b.s : `${b.have} de ${b.goal} · ${b.s}`}</span>${b.unlocked ? '' : bar(b.have / b.goal, 't-' + b.tone)}</div></div>`;
+    const W = Store.week(), past = [1, 2, 3].map(i => Store.week(i));
+    const wrow = (l, v, g, t, txt) => `<div class="mission${v >= g ? ' done' : ''}"><div class="row"><b>${l}</b><span>${txt || `${v} / ${g}`}</span></div>${bar(Math.min(1, v / g), 't-' + t)}</div>`;
+    const groups = reviewGroups().sort((a, b) => b.erros - a.erros || b.last - a.last).slice(0, 4);
     return `
   <div class="page">
     ${appHeader('perfil')}
     <main class="wrap">
       <section class="prof-head">
-        <div class="prof-ava" data-pop><img src="${IMG.avatar}" alt="Avatar do Marco" width="240" height="240"></div>
+        <div class="prof-ava" data-pop><img src="${IMG.avatar}" alt="Avatar" width="240" height="240"></div>
         <div>
-          <p class="eyebrow" data-a>Medicina${SEP}UFRGS e PUCRS</p>
-          <h1 class="prof-name serif" data-split>Marco Antonio</h1>
+          <p class="eyebrow" data-a>${esc(pr.curso || 'Medicina')}${SEP}UFRGS e PUCRS</p>
+          <h1 class="prof-name serif" data-split>${esc(pr.nome)}</h1>
           <p class="prof-title" data-a><span class="pill tone t-purple">${L.title} · nível ${L.n}</span></p>
         </div>
         <div class="prof-stats">
@@ -277,10 +376,12 @@ Pages.perfil = {
         <section class="tab-panel" data-panel="0">
           <div class="prof-banner" data-frame>
             <div class="navy-panel">
-              <p class="eyebrow">Em andamento${SEP}PUCRS 2023${SEP}Verão</p>
-              <h2 class="serif">Química Inorgânica</h2>
-              <p class="q">Questão 7 de 12</p>
-              <div class="row">${bar(.58)}<span>58%</span><a href="#/questoes" class="btn btn-navy">Continuar ${ARR}</a></div>
+              ${cont ? `<p class="eyebrow">Em andamento${SEP}${KIND_NAME[cont.kind]}</p>
+              <h2 class="serif">${esc(cont.title)}</h2>
+              <p class="q">${cp.text}</p>
+              <div class="row">${cp.total ? `${bar(cp.p)}<span>${pct(cp.p)}%</span>` : ''}<button class="btn btn-navy" data-resume>Continuar ${ARR}</button></div>`
+              : `<p class="eyebrow">Em andamento</p><h2 class="serif">Nenhuma sessão aberta</h2><p class="q">Começa pelo banco ou por uma prova inteira.</p>
+              <div class="row"><a href="#/provas" class="btn btn-navy">Ver provas ${ARR}</a></div>`}
             </div>
             <div class="tear-host prof-img" data-tearable><canvas class="tear" aria-hidden="true"></canvas></div>
           </div>
@@ -289,19 +390,21 @@ Pages.perfil = {
               <h2 class="h2 serif" data-a>Questões feitas</h2>
               <div class="donut-wrap" data-a>
                 <div class="donut">
-                  <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bad" cx="100" cy="100" r="86"${PF.done ? '' : ' style="stroke:var(--field)"'}/><circle class="val" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="${pct(PF.rate)} 100" data-donut/></svg>
-                  <b><span data-count="${PF.done}">${PF.done}</span><small>${PF.done === 1 ? 'questão' : 'questões'}</small></b>
+                  <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bad" cx="100" cy="100" r="86"${an.first ? '' : ' style="stroke:var(--field)"'}/><circle class="val" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="${an.first ? pct(an.rate) : 0} 100" data-donut/></svg>
+                  <b><span data-count="${an.unique}">${an.unique}</span><small>${an.unique === 1 ? 'questão' : 'questões'}</small></b>
                 </div>
                 <ul class="legend">
-                  <li><i class="d"></i><span>Acertos</span><em>${PF.right}    /    ${pct(PF.rate)}%</em></li>
-                  <li><i class="d b"></i><span>Erros</span><em>${PF.wrong}    /    ${PF.done ? 100 - pct(PF.rate) : 0}%</em></li>
+                  <li><i class="d"></i><span>Acertos na 1ª</span><em>${an.first ? `${an.right}    /    ${pct(an.rate)}%` : '—'}</em></li>
+                  <li><i class="d b"></i><span>Erros na 1ª</span><em>${an.first ? `${an.wrong}    /    ${100 - pct(an.rate)}%` : '—'}</em></li>
+                  <li><i class="d" style="background:var(--purple)"></i><span>Refeitas</span><em>${an.redo ? `${an.redoRight}/${an.redo} certas` : '—'}</em></li>
                 </ul>
               </div>
             </div>
             <div class="card">
               <h2 class="h2 serif" data-a>Revisar hoje</h2>
               <ul class="rev-list">
-                ${D.REVIEW.map(r => `<li data-a><a href="#/revisao">${r.t}<em>${r.e} erros</em>${NE}</a></li>`).join('')}
+                ${groups.length ? groups.map(g => `<li data-a><button data-rev-mat="${esc(g.mat)}" data-rev-cont="${esc(g.cont)}">${esc(g.cont)}<em>${nn(g.n, 'questão', 'questões')} · ${nn(g.erros, 'erro', 'erros')}</em>${NE}</button></li>`).join('')
+                  : `<li class="rev-none" data-a>Nada pra revisar. As questões que tu errar aparecem aqui.</li>`}
               </ul>
             </div>
           </div>
@@ -310,23 +413,30 @@ Pages.perfil = {
         <section class="tab-panel" data-panel="1" hidden>
           <div class="grid2">
             <div class="card">
-              <div class="card-h"><h2 class="h2 serif">Missões de hoje</h2><span class="xp-goal">+25 XP cada</span></div>
+              <div class="card-h"><h2 class="h2 serif">Missões de hoje</h2><span class="xp-goal">+${Store.XP.missao} XP cada · zeram à meia-noite</span></div>
               <div class="missions">${missionsHTML(false)}</div>
             </div>
             <div class="card">
-              <div class="card-h"><h2 class="h2 serif">Meta da semana</h2><span class="xp-goal">4 de 6 dias</span></div>
+              <div class="card-h"><h2 class="h2 serif">Meta da semana</h2><span class="xp-goal">${W.dias} de ${Store.WEEK_DAYS} dias</span></div>
               <div class="missions">
-                ${[['Questões resolvidas', '138 / 200', .69, 'blue'], ['Simulados', '1 / 2', .5, 'orange'], ['Provas completas', '0 / 1', 0, 'purple'], ['Horas de foco', '9h / 15h', .6, 'green']]
-                  .map(([l, v, p, t]) => `<div class="mission"><div class="row"><b>${l}</b><span>${v}</span></div>${bar(p, 't-' + t)}</div>`).join('')}
+                ${wrow('Questões resolvidas', W.questoes, 200, 'blue')}
+                ${wrow('Simulados entregues', W.simulados, 2, 'orange')}
+                ${wrow('Provas completas', W.provas, 1, 'purple')}
+                ${wrow('Horas de foco', W.foco, 900, 'green', `${hm(W.foco)} / 15h`)}
               </div>
+              <p class="lvl-note">Semana de ${dm(Store.addDays(W.from, 0) + 'T12:00')} a ${dm(W.to + 'T12:00')}. A meta recomeça toda segunda-feira.</p>
             </div>
+          </div>
+          <div class="card" style="margin-top:clamp(16px,1.5vw,22px)">
+            <h2 class="h2 serif">Semanas anteriores</h2>
+            <ul class="xp-table week-hist">${past.map(w => `<li><span>${dm(w.from + 'T12:00')} a ${dm(w.to + 'T12:00')}</span><b>${w.questoes ? `${nn(w.questoes, 'questão', 'questões')} · ${nn(w.dias, 'dia', 'dias')} · ${hm(w.foco)}` : 'Sem estudo'}</b></li>`).join('')}</ul>
           </div>
         </section>
 
         <section class="tab-panel" data-panel="2" hidden>
           <div class="card">
-            <div class="card-h"><h2 class="h2 serif">Conquistas</h2><span class="xp-goal">${BADGES.filter(b => b.have(S) >= (typeof b.goal === 'function' ? b.goal() : b.goal)).length} de ${BADGES.length}</span></div>
-            <div class="badges">${BADGES.map(badge).join('')}</div>
+            <div class="card-h"><h2 class="h2 serif">Conquistas</h2><span class="xp-goal">${BG.filter(b => b.unlocked).length} de ${BG.length}</span></div>
+            <div class="badges">${BG.map(badge).join('')}</div>
           </div>
         </section>
 
@@ -335,6 +445,7 @@ Pages.perfil = {
             <div class="card">
               <h2 class="h2 serif">Como ganhar XP</h2>
               <ul class="xp-table">${Store.XP_RULES.map(r => `<li><span>${r.label}</span><b>+${r.xp} XP</b></li>`).join('')}</ul>
+              <p class="lvl-note">Cada questão rende XP uma vez só. Refazer uma que tu já acertou não soma de novo.</p>
             </div>
             <div class="card">
               <div class="card-h"><h2 class="h2 serif">Níveis</h2><span class="xp-goal">faltam ${L.need - L.xp} XP pro ${L.n + 1}</span></div>
@@ -355,78 +466,72 @@ Pages.perfil = {
     ctx.tabs(root.querySelector('.tabs'), root.querySelectorAll('.tab-panel'));
     const donut = root.querySelector('[data-donut]');
     ctx.onEnter(donut, () => gsap.fromTo(donut, { strokeDasharray: '0 100' }, { strokeDasharray: donut.getAttribute('stroke-dasharray'), duration: 1.8, ease: 'expo.out' }));
+    ctx.on(root.querySelector('[data-resume]'), 'click', () => { const s = Store.resumeTarget(); if (s) startSession(ctx, Store.openSession(resumeSpec(s))); });
+    ctx.on(root.querySelector('.rev-list'), 'click', e => { const b = e.target.closest('[data-rev-mat]'); if (b) startSession(ctx, Sess.review(b.dataset.revMat, b.dataset.revCont), 'Essa revisão já está em dia'); });
   },
 };
 
-/* ── real performance, from the answers saved in Store ── */
+/* ── performance: everything from the attempts, through Store.analyze ── */
 const TONES = ['blue', 'green', 'purple', 'teal', 'orange', 'red'];
 const slug = s => norm(s).replace(/[^a-z]/g, '');
+const MIN_SAMPLE = 5;
+const rateSub = an => !an.first ? 'Nenhuma questão respondida ainda'
+  : `${an.right} de ${an.first} na primeira tentativa${an.first < 10 ? ' · amostra pequena' : ''}`;
+const PERIODS = [['hoje', 'Hoje'], ['7', '7 dias'], ['30', '30 dias'], ['90', '90 dias'], ['ano', 'Este ano'], ['tudo', 'Todo o histórico'], ['custom', 'Personalizado']];
+function periodRange(p, c) {
+  const t = Store.dayKey();
+  if (p === 'hoje') return [t, t];
+  if (p === 'ano') return [t.slice(0, 4) + '-01-01', t];
+  if (p === 'custom') return [c.from || t, c.to || t].sort();
+  if (p === 'tudo') { const a = Store.data.attempts; return [a.length ? a.reduce((m, x) => x.day < m ? x.day : m, t) : t, t]; }
+  return [Store.addDays(t, -(+p - 1)), t];
+}
 const Perf = {
-  perf(v) {                       /* v: 'all' | 'ufrgs' | 'pucrs' */
-    const A = Store.state.answers;
-    const qs = BANK.questoes.filter(q => A[q.id] !== undefined && (v === 'all' || q.vest.toLowerCase() === v));
-    const rate = (r, d) => d ? r / d : 0;
-    const subjects = MAT_ORDER.filter(m => BANK.questoes.some(q => q.materia === m)).map((m, i) => {
-      const mq = qs.filter(q => q.materia === m);
-      const topics = [...new Set(mq.map(q => q.conteudo))].map(c => {
-        const tq = mq.filter(q => q.conteudo === c), right = tq.filter(q => Store.isRight(q, A[q.id])).length;
-        return { name: c, subject: m, done: tq.length, right, wrong: tq.length - right, rate: rate(right, tq.length) };
-      });
-      const right = topics.reduce((a, t) => a + t.right, 0);
-      return { id: slug(m), name: m, tone: TONES[i % TONES.length], topics, done: mq.length, right, wrong: mq.length - right, rate: rate(right, mq.length) };
+  perf(o) {
+    const [from, to] = o.range;
+    const list = Store.query({ from, to, vest: o.vest === 'all' ? null : o.vest });
+    const an = Store.analyze(list);
+    const subjects = bankMats().map((m, i) => {
+      const s = an.byMat[m] || { n: 0, right: 0, wrong: 0, rate: null, tries: 0, wrongTries: 0 };
+      const topics = Object.entries(an.byCont).filter(([k]) => k.startsWith(m + '|')).map(([k, v]) => Object.assign({ name: k.split('|')[1], subject: m }, v));
+      return Object.assign({ id: slug(m), name: m, tone: TONES[i % TONES.length], topics }, s);
     });
-    const done = qs.length, right = qs.filter(q => Store.isRight(q, A[q.id])).length;
-    const seen = subjects.filter(s => s.done);
-    const byRate = seen.slice().sort((a, b) => b.rate - a.rate || b.done - a.done);
-    return {
-      v, subjects, done, right, wrong: done - right, rate: rate(right, done),
-      ufrgsDone: qs.filter(q => q.vest === 'UFRGS').length, pucrsDone: qs.filter(q => q.vest === 'PUCRS').length,
-      best: byRate[0] || null, worst: byRate.length > 1 ? byRate[byRate.length - 1] : null,
-      worstTopics: subjects.flatMap(s => s.topics).filter(t => t.wrong > 0).sort((a, b) => b.wrong - a.wrong || a.rate - b.rate),
-    };
-  },
-  pairs() {
-    const a = Perf.perf('ufrgs'), b = Perf.perf('pucrs');
-    return a.subjects.map((s, i) => ({ name: s.name, tone: s.tone, u: s.rate, p: b.subjects[i].rate, du: s.done, dp: b.subjects[i].done })).filter(x => x.du || x.dp);
-  },
-  /* accuracy of everything answered up to each of the last 13 days; null before the first answer */
-  series(v) {
-    const D = Store.state.days || {}, keys = Object.keys(D).sort();
-    const pick = d => v === 'all' ? [d.ufrgs[0] + d.pucrs[0], d.ufrgs[1] + d.pucrs[1]] : d[v];
-    return lastKeys.map(k => {
-      let n = 0, r = 0;
-      keys.forEach(x => { if (x <= k) { const [a, b] = pick(D[x]); n += a; r += b; } });
-      return n ? Math.round(r / n * 100) : null;
+    const sample = subjects.filter(s => s.n >= MIN_SAMPLE).sort((a, b) => b.rate - a.rate || b.n - a.n);
+    const days = []; for (let k = from; k <= to && days.length < 400; k = Store.addDays(k, 1)) days.push(k);
+    return Object.assign(an, {
+      from, to, subjects, days,
+      series: days.map(k => an.byDay[k] && an.byDay[k].n ? Math.round(an.byDay[k].rate * 100) : null),
+      seriesN: days.map(k => an.byDay[k] ? an.byDay[k].n : 0),
+      best: sample[0] || null, worst: sample.length > 1 ? sample[sample.length - 1] : null,
+      worstTopics: subjects.flatMap(s => s.topics).filter(t => t.wrongTries > 0).sort((a, b) => b.wrongTries - a.wrongTries || a.rate - b.rate),
+      pending: Store.reviewItems().length,
     });
   },
 };
-const lastKeys = (() => { const out = []; for (let i = 12; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); out.push(Store.dayKey(d)); } return out; })();
-const perfSub = p => p.done ? `${p.right} acertos em ${p.done} ${p.done === 1 ? 'questão' : 'questões'}` : 'Nenhuma questão respondida ainda';
 
 /* ═════════════════════════ Desempenho ═════════════════════════ */
-const lastDays = (() => { const out = []; for (let i = 12; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); out.push(d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })); } return out; })();
 const CH = { W: 600, H: 250, x0: 46, x1: 590, yTop: 14, yBot: 212, lo: 0, hi: 100 };
+const dayLab = k => `${k.slice(8, 10)}/${k.slice(5, 7)}`;
 
-function lineChart(series) {
-  const { W, H, x0, x1, yTop, yBot, lo, hi } = CH;
+function lineChart(p) {
+  const series = p.series, { W, H, x0, x1, yTop, yBot, lo, hi } = CH, n = series.length;
   const ys = v => yBot - (v - lo) / (hi - lo) * (yBot - yTop);
-  const xs = i => x0 + (x1 - x0) * i / (series.length - 1);
-  const f = series.findIndex(v => v !== null);
-  const pts = series.map((v, i) => [xs(i), ys(v === null ? (f < 0 ? 0 : series[f]) : v)]);
-  const live = f < 0 ? [] : pts.slice(f);
-  const path = live.length ? 'M' + live.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') : '';
-  const area = path ? path + ` L${x1} ${yBot} L${live[0][0].toFixed(1)} ${yBot} Z` : '';
+  const xs = i => n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1);
+  const pts = series.map((v, i) => v === null ? null : [xs(i), ys(v)]);
+  const live = pts.filter(Boolean);
+  const path = live.length > 1 ? 'M' + live.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L') : '';
+  const area = path ? path + ` L${live[live.length - 1][0].toFixed(1)} ${yBot} L${live[0][0].toFixed(1)} ${yBot} Z` : '';
+  const step = Math.max(1, Math.ceil(n / 7));
+  const last = live.length ? series.filter(v => v !== null).pop() : null;
   return `
-  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${f < 0 ? 'Ainda sem respostas no período' : `Taxa de acerto: ${series[series.length - 1]}% agora`}">
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${!live.length ? 'Sem respostas no período' : `Taxa de acerto por dia no período; último dia com respostas: ${last}%`}">
     <defs><linearGradient id="perfFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".16"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>
     <g class="grid">${[100, 75, 50, 25, 0].map(v => `<line x1="${x0}" x2="${x1}" y1="${ys(v)}" y2="${ys(v)}"/><text class="ylab" x="0" y="${ys(v) + 4}">${v}%</text>`).join('')}</g>
-    ${lastDays.map((l, i) => i % 2 ? '' : `<text class="xlab" x="${xs(i)}" y="${H - 4}" text-anchor="middle">${l}</text>`).join('')}
-    <line class="goal" x1="${x0}" x2="${x1}" y1="${ys(85)}" y2="${ys(85)}"/>
-    <text class="goal-lab" x="${x1}" y="${ys(85) - 14}">Meta 85%</text>
+    ${p.days.map((k, i) => (n - 1 - i) % step ? '' : `<text class="xlab" x="${xs(i)}" y="${H - 4}" text-anchor="middle">${dayLab(k)}</text>`).join('')}
     <path class="area" d="${area}"/>
     <path class="line" d="${path}" pathLength="1"/>
-    ${pts.map((p, i) => `<circle class="${i === pts.length - 1 ? 'end' : 'pt'}"${series[i] === null ? ' style="display:none"' : ''} cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 5.5 : 3}"/>`).join('')}
-    ${f < 0 ? `<text class="empty-lab" x="${(x0 + x1) / 2}" y="${(yTop + yBot) / 2}" text-anchor="middle">Responde algumas questões pra ver a evolução</text>` : ''}
+    ${pts.map((q, i) => q ? `<circle class="pt" data-i="${i}" cx="${q[0]}" cy="${q[1]}" r="${n > 60 ? 2.2 : 3.4}"/>` : '').join('')}
+    ${!live.length ? `<text class="empty-lab" x="${(x0 + x1) / 2}" y="${(yTop + yBot) / 2}" text-anchor="middle">Sem respostas nesse período</text>` : ''}
     <line class="hover-line" x1="0" x2="0" y1="${yTop}" y2="${yBot}"/>
   </svg>`;
 }
@@ -434,34 +539,60 @@ function lineChart(series) {
 function subjTable(p) {
   const row = (s, cls) => `
     <span class="nm">${cls === 'main' ? '<i class="dot"></i>' : ''}${s.name}</span>
-    <span class="num r">${s.done}</span><span class="num r">${s.right}</span><span class="num r${s.wrong ? ' bad' : ''}">${s.wrong}</span>
-    <span class="st-rate">${bar(s.rate, 't-' + s.tone)}<span>${pct(s.rate)}%</span></span>`;
+    <span class="num r">${s.n}</span><span class="num r">${s.right}</span><span class="num r${s.wrong ? ' bad' : ''}">${s.wrong}</span>
+    <span class="st-rate">${bar(s.n ? s.rate : 0, 't-' + s.tone)}<span>${s.n ? `${pct(s.rate)}%` : '—'}</span></span>`;
   return p.subjects.map(s => `
-    <div class="st-subj t-${s.tone}${s.done ? '' : ' empty'}" data-subj="${s.id}">
+    <div class="st-subj t-${s.tone}${s.n ? '' : ' empty'}" data-subj="${s.id}">
       <button class="st-main st-row" aria-expanded="false">${row(s, 'main')}<span class="st-chev">${CHEV}</span></button>
       <div class="st-topics" hidden><div class="st-topics-in">
-        ${s.topics.slice().sort((a, b) => b.done - a.done).map(t => `<div class="st-topic st-row">${row(t, 'sub')}<span></span></div>`).join('')}
+        ${s.topics.slice().sort((a, b) => b.n - a.n).map(t => `<div class="st-topic st-row">${row(Object.assign({ tone: s.tone }, t), 'sub')}<span>${t.n >= 2 ? `<button class="link st-go" data-topic="${esc(s.name)}|${esc(t.name)}">Treinar</button>` : ''}</span></div>`).join('')}
       </div></div>
     </div>`).join('');
 }
 
 function topicsList(p) {
   const tones = ['red', 'orange', 'purple', 'blue', 'teal', 'green'];
-  if (!p.worstTopics.length) return `<li class="topics-empty">${p.done ? 'Nenhum erro até agora.' : 'Os tópicos aparecem quando tu errar alguma questão.'}</li>`;
-  return p.worstTopics.slice(0, 6).map((t, i) => `<li class="t-${tones[i]}"><span class="n">0${i + 1}</span><b>${t.name}<small>${t.subject}</small></b><em>${t.wrong} erros<small>de ${t.done} feitas</small></em></li>`).join('');
+  if (!p.worstTopics.length) return `<li class="topics-empty">${p.attempts ? 'Nenhum erro nesse período.' : 'Os tópicos aparecem quando tu errar alguma questão.'}</li>`;
+  return p.worstTopics.slice(0, 6).map((t, i) => `<li class="t-${tones[i]}"><span class="n">0${i + 1}</span><b>${t.name}<small>${t.subject}</small></b><em>${nn(t.wrongTries, 'erro', 'erros')}<small>em ${nn(t.tries, 'tentativa', 'tentativas')}</small></em></li>`).join('');
 }
 
-function pairsHTML(list) {
-  return list.map(x => `<div class="pair" data-a title="${x.name}: UFRGS ${pct(x.u)}%, PUCRS ${pct(x.p)}%"><b>${x.name}</b><div class="bars">${bar(x.u, 'u')}${bar(x.p, 'p')}</div><span class="v u">${pct(x.u)}%</span><span class="v p">${pct(x.p)}%</span></div>`).join('');
+function pairsHTML(p) {
+  const list = p.subjects.map(s => {
+    const u = Store.analyze(Store.query({ from: p.from, to: p.to, vest: 'UFRGS', mat: s.name })), q = Store.analyze(Store.query({ from: p.from, to: p.to, vest: 'PUCRS', mat: s.name }));
+    return { name: s.name, u, q };
+  }).filter(x => x.u.first || x.q.first);
+  if (!list.length) return { html: '', note: 'Responde questões das duas provas pra comparar as matérias.' };
+  const both = list.filter(x => x.u.first >= MIN_SAMPLE && x.q.first >= MIN_SAMPLE);
+  const gap = both.sort((a, b) => Math.abs(b.u.rate - b.q.rate) - Math.abs(a.u.rate - a.q.rate))[0];
+  const cell = (a, k) => `<span class="v ${k}">${a.first ? `${pct(a.rate)}%<small> ${a.right}/${a.first}</small>` : '—'}</span>`;
+  return {
+    html: list.map(x => `<div class="pair" title="${x.name}"><b>${x.name}</b><div class="bars">${bar(x.u.rate || 0, 'u')}${bar(x.q.rate || 0, 'p')}</div>${cell(x.u, 'u')}${cell(x.q, 'p')}</div>`).join(''),
+    note: gap && pct(gap.u.rate) !== pct(gap.q.rate) ? `A maior diferença está em ${gap.name}: ${pct(gap.u.rate)}% na UFRGS (${gap.u.right}/${gap.u.first}) e ${pct(gap.q.rate)}% na PUCRS (${gap.q.right}/${gap.q.first}).` : `A comparação por matéria só aparece com pelo menos ${MIN_SAMPLE} questões de cada prova.`,
+  };
+}
+const fmtMs = ms => ms === null ? '—' : ms < 60000 ? `${Math.round(ms / 1000)} s` : `${Math.floor(ms / 60000)} min ${String(Math.round(ms % 60000 / 1000)).padStart(2, '0')} s`;
+const areaRow = s => `<div class="area-row" data-id="${s.id}"><b>${s.name}</b>${bar(s.n ? s.rate : 0, 't-' + s.tone)}<span>${s.n ? `${pct(s.rate)}% <small>(${s.right}/${s.n})</small>` : '<small>Sem dados</small>'}</span></div>`;
+
+function perfCards(p) {
+  const ins = s => s && `${pct(s.rate)}% de acerto (${s.right}/${s.n})`;
+  return [
+    statCard('green', 'Taxa de acerto', 'check', p.first ? pct(p.rate) + '%' : '—', rateSub(p)),
+    statCard('blue', 'Questões no período', 'bars', p.unique, p.attempts ? `${nn(p.attempts, 'tentativa', 'tentativas')} · ${p.redo} refeitas` : 'Nenhuma no período'),
+    statCard('purple', 'Melhor área', 'list', p.best ? p.best.name : '—', p.best ? ins(p.best) : `Amostra insuficiente: precisa de ${MIN_SAMPLE} questões numa matéria`, { word: 1 }),
+    statCard('orange', 'Ponto de atenção', 'medal', p.worst ? p.worst.name : '—', p.worst ? ins(p.worst) : `Amostra insuficiente: precisa de duas matérias com ${MIN_SAMPLE} questões`, { word: 1 }),
+    statCard('teal', 'Revisões', 'star', p.redo ? `${pct(p.redoRate)}%` : '—', p.redo ? `${p.redoRight} de ${p.redo} refeitas certas · ${nn(p.laterRight, 'erro corrigido', 'erros corrigidos')}` : 'Nenhuma questão refeita no período'),
+    statCard('red', 'Erros pendentes', 'target', p.pending, p.pending ? 'Esperando revisão, de todo o histórico' : 'Nada pra revisar'),
+    statCard('blue', 'Tempo médio', 'clock', fmtMs(p.avgMs), p.timed ? `Por questão, em ${nn(p.timed, 'resposta cronometrada', 'respostas cronometradas')}` : 'Sem tempo registrado no período', { word: 1 }),
+    statCard('green', 'UFRGS / PUCRS', 'bars', `${p.byVest.UFRGS ? pct(p.byVest.UFRGS.rate) + '%' : '—'} / ${p.byVest.PUCRS ? pct(p.byVest.PUCRS.rate) + '%' : '—'}`, `${p.byVest.UFRGS ? p.byVest.UFRGS.n : 0} UFRGS · ${p.byVest.PUCRS ? p.byVest.PUCRS.n : 0} PUCRS na 1ª tentativa`, { word: 1 }),
+  ].join('');
 }
 
 Pages.desempenho = {
   title: 'Desempenho — Zênite',
   html: () => {
-    const p = Perf.perf('all');
-    const pr = Perf.pairs();
-    const both = pr.filter(x => x.du && x.dp);
-    const gap = both.slice().sort((a, b) => Math.abs(b.u - b.p) - Math.abs(a.u - a.p))[0];
+    const st = Pages.desempenho.st = Pages.desempenho.st || { v: 'all', per: 'tudo', c: {} };
+    const p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
+    const pr = pairsHTML(p);
     return `
   <div class="page perf">
     ${appHeader('desempenho')}
@@ -472,35 +603,35 @@ Pages.desempenho = {
           <h1 class="p-title serif" data-split>Acertos <em>e dificuldades.</em></h1>
         </div>
         <div class="p-right" data-a>
-          <div class="chips" data-f role="group" aria-label="Vestibular"><button class="chip on" data-v="all">Todas</button><button class="chip" data-v="ufrgs">UFRGS</button><button class="chip" data-v="pucrs">PUCRS</button></div>
-          <span class="range-note">${periodText}</span>
+          <div class="chips" data-f role="group" aria-label="Vestibular">${[['all', 'Todas'], ['UFRGS', 'UFRGS'], ['PUCRS', 'PUCRS']].map(([k, l]) => `<button class="chip${st.v === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>
         </div>
       </section>
+      <div class="per-bar" data-a>
+        <div class="chips per-chips" data-per role="group" aria-label="Período">${PERIODS.map(([k, l]) => `<button class="chip${st.per === k ? ' on' : ''}" data-p="${k}">${l}</button>`).join('')}</div>
+        <div class="per-custom" data-custom${st.per === 'custom' ? '' : ' hidden'}><label>De <input type="date" data-from value="${p.from}"></label><label>até <input type="date" data-to value="${p.to}"></label></div>
+        <span class="range-note" data-k="range">${dm(p.from + 'T12:00')}${p.from !== p.to ? ` a ${dm(p.to + 'T12:00')}` : ''}</span>
+      </div>
+      <p class="perf-note" data-k="note">${perfNote(p)}</p>
 
-      <section class="stats" aria-label="Resumo do período">
-        ${statCard('green', 'Taxa de acerto', 'check', pct(p.rate) + '%', perfSub(p), { count: pct(p.rate), suffix: '%', k: 'rate', ks: 'delta' })}
-        ${statCard('blue', 'Questões no período', 'bars', p.done, `${p.ufrgsDone} UFRGS&nbsp; / &nbsp;${p.pucrsDone} PUCRS`, { count: p.done, k: 'done', ks: 'sub' })}
-        ${statCard('purple', 'Melhor área', 'list', p.best ? p.best.name : '—', p.best ? `${pct(p.best.rate)}% de acerto` : 'Aparece depois das primeiras questões', { word: 1, k: 'best', ks: 'bestv' })}
-        ${statCard('orange', 'Ponto de atenção', 'medal', p.worst ? p.worst.name : '—', p.worst ? `${pct(p.worst.rate)}% de acerto` : 'Aparece com duas matérias ou mais', { word: 1, k: 'worst', ks: 'worstv' })}
-      </section>
+      <section class="stats stats8" aria-label="Resumo do período" data-k="cards">${perfCards(p)}</section>
 
       <section class="grid2">
         <div class="card">
           <h2 class="h2 serif" data-a>Acerto por área</h2>
-          <div class="area-bars" data-k="areas">${p.subjects.map(s => `<div class="area-row" data-a data-id="${s.id}"><b>${s.name}</b>${bar(s.rate, 't-' + s.tone)}<span>${pct(s.rate)}%</span></div>`).join('')}</div>
+          <div class="area-bars" data-k="areas">${p.subjects.map(areaRow).join('')}</div>
         </div>
         <div class="card">
-          <h2 class="h2 serif" data-a>Evolução da taxa de acerto</h2>
-          <div class="chart" data-a data-k="chart">${lineChart(Perf.series('all'))}<div class="chart-tip"></div></div>
+          <h2 class="h2 serif" data-a>Evolução diária da taxa de acerto</h2>
+          <div class="chart" data-a data-k="chart">${lineChart(p)}<div class="chart-tip"></div></div>
         </div>
       </section>
 
       <section class="card stack" style="margin-top:clamp(16px,1.5vw,22px)">
-        <div class="card-h" data-a><h2 class="h2 serif">Questões por matéria</h2><span class="muted" style="font-size:15px">Clica numa matéria pra ver cada conteúdo</span></div>
+        <div class="card-h" data-a><h2 class="h2 serif">Questões por matéria</h2><span class="muted" style="font-size:15px">Primeira tentativa de cada questão. Clica numa matéria pra ver cada conteúdo</span></div>
         <div class="subj-table" data-a>
           <div class="st-row st-th"><span>Matéria</span><span class="r">Feitas</span><span class="r">Acertos</span><span class="r">Erros</span><span>Taxa de acerto</span><span></span></div>
           <div data-k="subj">${subjTable(p)}</div>
-          <div class="st-foot"><span>Total no período</span><span data-k="foot"><b>${p.done}</b> feitas · <b>${p.right}</b> acertos · <b>${p.wrong}</b> erros</span></div>
+          <div class="st-foot"><span>Total no período</span><span data-k="foot">${footTxt(p)}</span></div>
         </div>
       </section>
 
@@ -508,12 +639,12 @@ Pages.desempenho = {
         <div class="card">
           <h2 class="h2 serif" data-a>Tópicos com mais erros</h2>
           <ol class="topics" data-k="topics">${topicsList(p)}</ol>
-          <a href="#/revisao" class="link-ne" data-a><span>Treinar esses tópicos</span>${NE}</a>
+          <button class="link-ne" data-a data-train${p.worstTopics.length ? '' : ' hidden'}><span>Treinar esses tópicos</span>${NE}</button>
         </div>
         <div class="card">
           <div class="card-h" data-a><h2 class="h2 serif">UFRGS e PUCRS</h2><div class="pair-legend"><span><i></i>UFRGS</span><span><i class="p"></i>PUCRS</span></div></div>
-          <div class="pairs">${pr.length ? pairsHTML(pr) : ''}</div>
-          <p class="note" data-a>${gap && pct(gap.u) !== pct(gap.p) ? `A maior diferença está em ${gap.name}: ${pct(gap.u)}% na UFRGS e ${pct(gap.p)}% na PUCRS.` : 'Responde questões das duas provas pra comparar as matérias.'}</p>
+          <div class="pairs" data-k="pairs">${pr.html}</div>
+          <p class="note" data-a data-k="pnote">${pr.note}</p>
         </div>
       </section>
     </main>
@@ -521,45 +652,32 @@ Pages.desempenho = {
   </div>`;
   },
   mount(root, ctx) {
-    const st = { v: 'all' };
+    const st = Pages.desempenho.st;
     const $ = k => root.querySelector(`[data-k="${k}"]`);
     const chartBox = $('chart');
-    const series = () => Perf.series(st.v);
+    let p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
 
-    /* chart: draw, hover, morph */
     ctx.onEnter(chartBox, () => {
-      gsap.fromTo(chartBox.querySelector('.line'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power3.inOut' });
-      gsap.from(chartBox.querySelector('.area'), { autoAlpha: 0, duration: 1.4, delay: .6 });
-      gsap.from(chartBox.querySelectorAll('.pt'), { scale: 0, transformOrigin: 'center', transformBox: 'fill-box', duration: .5, stagger: .08, ease: 'back.out(3)', delay: .2 });
-      gsap.from(chartBox.querySelectorAll('.end, .goal, .goal-lab'), { autoAlpha: 0, duration: .8, delay: 1.4 });
+      const l = chartBox.querySelector('.line');
+      if (l.getAttribute('d')) gsap.fromTo(l, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power3.inOut' });
+      gsap.from(chartBox.querySelectorAll('.pt'), { scale: 0, transformOrigin: 'center', transformBox: 'fill-box', duration: .5, stagger: .03, ease: 'back.out(3)', delay: .2 });
     });
     const tip = chartBox.querySelector('.chart-tip');
     ctx.on(chartBox, 'pointermove', e => {
       const svg = chartBox.querySelector('svg'), r = svg.getBoundingClientRect();
-      const vx = (e.clientX - r.left) / r.width * CH.W;
-      const s = series(), n = s.length;
-      const i = Math.max(0, Math.min(n - 1, Math.round((vx - CH.x0) / (CH.x1 - CH.x0) * (n - 1))));
-      if (s[i] === null) return;
-      const pts = svg.querySelectorAll('.pt, .end'), pt = pts[i];
+      const vx = (e.clientX - r.left) / r.width * CH.W, n = p.series.length;
+      const i = n === 1 ? 0 : Math.max(0, Math.min(n - 1, Math.round((vx - CH.x0) / (CH.x1 - CH.x0) * (n - 1))));
+      const pt = svg.querySelector(`.pt[data-i="${i}"]`);
+      if (!pt) { tip.style.opacity = 0; return; }
       const cx = +pt.getAttribute('cx'), cy = +pt.getAttribute('cy');
       const hl = svg.querySelector('.hover-line');
       hl.setAttribute('x1', cx); hl.setAttribute('x2', cx); hl.style.opacity = 1;
-      tip.textContent = `${lastDays[i]} · ${s[i]}% de acerto`;
+      tip.textContent = `${dayLab(p.days[i])} · ${p.series[i]}% (${Math.round(p.series[i] * p.seriesN[i] / 100)}/${p.seriesN[i]})`;
       tip.style.left = (cx / CH.W * r.width) + 'px';
       tip.style.top = (cy / CH.H * r.height) + 'px';
       tip.style.opacity = 1;
-      pts.forEach((c, j) => gsap.to(c, { attr: { r: j === i ? 6.5 : (j === n - 1 ? 5.5 : 3) }, duration: .3, ease: 'power3.out' }));
     });
-    ctx.on(chartBox, 'pointerleave', () => {
-      const svg = chartBox.querySelector('svg');
-      svg.querySelector('.hover-line').style.opacity = 0; tip.style.opacity = 0;
-      svg.querySelectorAll('.pt, .end').forEach((c, j, all) => gsap.to(c, { attr: { r: j === all.length - 1 ? 5.5 : 3 }, duration: .3 }));
-    });
-    const morph = () => {
-      const tmp = document.createElement('div'); tmp.innerHTML = lineChart(series());
-      chartBox.querySelector('svg').replaceWith(tmp.querySelector('svg'));
-      gsap.fromTo(chartBox.querySelector('.line'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power3.inOut' });
-    };
+    ctx.on(chartBox, 'pointerleave', () => { const hl = chartBox.querySelector('.hover-line'); if (hl) hl.style.opacity = 0; tip.style.opacity = 0; });
 
     /* subject table: open and close */
     const subjBox = $('subj');
@@ -573,60 +691,65 @@ Pages.desempenho = {
         box.hidden = false;
         gsap.fromTo(box, { height: 0 }, { height: 'auto', duration: .7, ease: 'expo.out', onComplete: () => ctx.refresh() });
         gsap.from(box.querySelectorAll('.st-topic'), { autoAlpha: 0, x: -10, duration: .5, stagger: .05, ease: 'expo.out', delay: .1 });
-        box.querySelectorAll('.bar>i').forEach((b, i) => gsap.fromTo(b, { '--v': 0 }, { '--v': parseFloat(b.style.getPropertyValue('--v')) || b.dataset.v || 0, duration: 1.1, ease: 'expo.out', delay: .15 + i * .05 }));
       } else {
         gsap.to(box, { height: 0, duration: .5, ease: 'expo.inOut', onComplete() { box.hidden = true; gsap.set(box, { clearProps: 'height' }); ctx.refresh(); } });
       }
     };
-    ctx.on(subjBox, 'click', e => { const b = e.target.closest('.st-main'); if (b && !b.parentElement.classList.contains('empty')) toggle(b.parentElement); });
-    const openFirst = () => { const first = subjBox.querySelector('[data-subj]:not(.empty)'); if (first && !first.classList.contains('open')) toggle(first); };
-    ctx.onEnter(subjBox, () => setTimeout(openFirst, 500));
+    ctx.on(subjBox, 'click', e => {
+      const t = e.target.closest('[data-topic]');
+      if (t) { const [m, c] = t.dataset.topic.split('|'); return startSession(ctx, Sess.topic(m, c)); }
+      const b = e.target.closest('.st-main'); if (b && !b.parentElement.classList.contains('empty')) toggle(b.parentElement);
+    });
+    ctx.on(root.querySelector('[data-train]'), 'click', () => startSession(ctx, Sess.topics(p.worstTopics.slice(0, 3).map(t => ({ mat: t.subject, cont: t.name })))));
 
-    /* filters */
+    /* filters: vestibular and period work together */
     ctx.on(root.querySelector('[data-f]'), 'click', e => {
       const b = e.target.closest('.chip');
       if (!b || b.classList.contains('on')) return;
       b.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
-      st.v = b.dataset.v;
+      st.v = b.dataset.v; update();
+    });
+    const custom = root.querySelector('[data-custom]');
+    ctx.on(root.querySelector('[data-per]'), 'click', e => {
+      const b = e.target.closest('.chip');
+      if (!b || b.classList.contains('on')) return;
+      b.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+      st.per = b.dataset.p;
+      custom.hidden = st.per !== 'custom';
+      if (st.per === 'custom') { st.c.from = root.querySelector('[data-from]').value; st.c.to = root.querySelector('[data-to]').value; }
       update();
     });
+    custom.querySelectorAll('input').forEach(i => ctx.on(i, 'change', () => { st.c.from = root.querySelector('[data-from]').value; st.c.to = root.querySelector('[data-to]').value; update(); }));
 
     function update() {
-      const p = Perf.perf(st.v);
-      ctx.countFromTo($('rate'), pct(p.rate), '%');
-      ctx.countFromTo($('done'), p.done, '');
-      ctx.swapText($('delta'), perfSub(p));
-      ctx.swapText($('sub'), st.v === 'all' ? `${p.ufrgsDone} UFRGS&nbsp; / &nbsp;${p.pucrsDone} PUCRS` : st.v === 'ufrgs' ? 'Só provas da UFRGS' : 'Só provas da PUCRS');
-      ctx.swapText($('best'), p.best ? p.best.name : '—');
-      ctx.swapText($('bestv'), p.best ? `${pct(p.best.rate)}% de acerto` : 'Aparece depois das primeiras questões');
-      ctx.swapText($('worst'), p.worst ? p.worst.name : '—');
-      ctx.swapText($('worstv'), p.worst ? `${pct(p.worst.rate)}% de acerto` : 'Aparece com duas matérias ou mais');
-      /* area bars: retarget and reorder by rate (FLIP) */
-      const box = $('areas');
-      const rows = new Map([...box.children].map(r => [r.dataset.id, r]));
-      const first = new Map([...rows].map(([k, r]) => [k, r.getBoundingClientRect().top]));
-      p.subjects.slice().sort((a, b) => b.rate - a.rate).forEach(s => {
-        const r = rows.get(s.id);
-        box.appendChild(r);
-        gsap.to(r.querySelector('.bar>i'), { '--v': s.rate, duration: 1, ease: 'expo.out' });
-        ctx.countFromTo(r.querySelector('span'), pct(s.rate), '%');
-      });
-      rows.forEach((r, k) => { const dy = first.get(k) - r.getBoundingClientRect().top; if (dy) gsap.fromTo(r, { y: dy }, { y: 0, duration: .9, ease: 'expo.out' }); });
-      morph();
-      /* subject table: rebuilt, keeping open rows open */
+      p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
+      const swap = (k, h) => { const el = $(k); if (!el) return; el.innerHTML = h; gsap.fromTo(el, { autoAlpha: .2 }, { autoAlpha: 1, duration: .5, ease: 'power2.out' }); };
+      swap('cards', perfCards(p));
+      swap('areas', p.subjects.map(areaRow).join(''));
+      chartBox.querySelector('svg').outerHTML = lineChart(p);
+      const l = chartBox.querySelector('.line');
+      if (l.getAttribute('d')) gsap.fromTo(l, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power3.inOut' });
       const open = [...subjBox.querySelectorAll('.st-subj.open')].map(el => el.dataset.subj);
       subjBox.innerHTML = subjTable(p);
       open.forEach(id => { const el = subjBox.querySelector(`[data-subj="${id}"]`); if (el && !el.classList.contains('empty')) toggle(el); });
-      ctx.swapText($('foot'), `<b>${p.done}</b> feitas · <b>${p.right}</b> acertos · <b>${p.wrong}</b> erros`);
-      /* worst topics */
-      const tl = $('topics');
-      gsap.to(tl.children, { autoAlpha: 0, y: 8, duration: .22, stagger: .03, ease: 'power2.in', onComplete() {
-        tl.innerHTML = topicsList(p);
-        gsap.from(tl.children, { autoAlpha: 0, y: 10, duration: .6, stagger: .05, ease: 'expo.out' });
-      } });
+      swap('foot', footTxt(p));
+      swap('topics', topicsList(p));
+      root.querySelector('[data-train]').hidden = !p.worstTopics.length;
+      const pr = pairsHTML(p);
+      swap('pairs', pr.html); swap('pnote', pr.note);
+      swap('note', perfNote(p));
+      $('range').textContent = `${dm(p.from + 'T12:00')}${p.from !== p.to ? ` a ${dm(p.to + 'T12:00')}` : ''}`;
+      ctx.refresh();
     }
   },
 };
+const footTxt = p => `<b>${p.first}</b> na 1ª tentativa · <b>${p.right}</b> acertos · <b>${p.wrong}</b> erros · <b>${p.redo}</b> refeitas`;
+function perfNote(p) {
+  const out = ['A taxa principal conta só a primeira tentativa de cada questão; o que tu refaz entra em “Revisões”. Questões em branco no simulado não contam como erro.'];
+  if (p.first && p.first < 10) out.push(`Amostra pequena (${nn(p.first, 'questão', 'questões')}): os números ainda mudam bastante.`);
+  if (p.legado) out.push(`${nn(p.legado, 'resposta veio', 'respostas vieram')} da versão anterior do Zênite, sem data exata: ${p.legado === 1 ? 'ficou' : 'ficaram'} no dia ${dm(Store.data.attempts.find(a => a.legado).day + 'T12:00')}.`);
+  return out.join(' ');
+}
 
 /* ═════════════════════════ Questões ═════════════════════════ */
 const LETTERS = 'ABCDE';
@@ -680,7 +803,7 @@ Pages.questoes = {
     <main class="wrap">
       <section class="p-head line">
         <div>
-          <p class="eyebrow" data-a>${[...new Set(BANK.provas.map(e => e.vestibular))].join(' e ') || 'UFRGS e PUCRS'}${SEP}${YEARS[0]} – ${YEARS[1]}${SEP}${BANK.questoes.length} questões</p>
+          <p class="eyebrow" data-a>${[...new Set(BANK.provas.map(e => e.vestibular))].join(' e ') || 'UFRGS e PUCRS'}${SEP}Vestibular ${YEARS[0]}${YEARS[1] !== YEARS[0] ? ` – ${YEARS[1]}` : ''}${SEP}${BANK.questoes.length} questões</p>
           <h1 class="p-title serif" data-split>Banco de <em>questões</em></h1>
         </div>
         <label class="search" data-a>${SEARCH}<span class="sr">Buscar no enunciado</span><input type="search" placeholder="Buscar no enunciado" data-search></label>
@@ -690,6 +813,7 @@ Pages.questoes = {
         <button class="qb-filters-toggle" data-ftoggle aria-expanded="false">Filtros <span>${CHEV.replace('<svg', '<svg style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6"')}</span></button>
         <aside class="card qb-filters" aria-label="Filtros" data-a>
           <div class="fl-head"><h2 class="serif">Filtros</h2><button data-clear>Limpar</button></div>
+          <p class="fl-lock" data-flock hidden></p>
           <div class="fl-group"><p>Vestibular</p>
             <div class="fl-two"><button class="check-chip on" data-vest="UFRGS" aria-pressed="true">${CHECK}UFRGS</button><button class="check-chip on" data-vest="PUCRS" aria-pressed="true">${CHECK}PUCRS</button></div>
           </div>
@@ -699,12 +823,13 @@ Pages.questoes = {
           <div class="fl-group"><p>Conteúdo</p>
             <div class="select"><select aria-label="Conteúdo" data-cont></select>${CHEV}</div>
           </div>
-          <div class="fl-group"><p>Ano da prova</p>
+          <div class="fl-group"><p>Ano do vestibular</p>
             <div class="range" data-range><span class="trk"></span><span class="fill"></span>
               <input type="range" min="${YEARS[0]}" max="${YEARS[1]}" value="${YEARS[0]}" aria-label="Ano inicial" data-min>
               <input type="range" min="${YEARS[0]}" max="${YEARS[1]}" value="${YEARS[1]}" aria-label="Ano final" data-max>
             </div>
             <div class="range-labels"><span data-minl>${YEARS[0]}</span><span data-maxl>${YEARS[1]}</span></div>
+            <p class="fl-hint">O ano é o do ingresso: o Vestibular 2027 foi aplicado no fim de 2026.</p>
           </div>
           <div class="fl-group"><p>Dificuldade</p>
             <div class="seg chips" role="group" aria-label="Dificuldade" data-dif>${['Fácil', 'Média', 'Difícil'].map(d => `<button class="chip" data-d="${d}" aria-pressed="false">${d}</button>`).join('')}</div>
@@ -715,12 +840,16 @@ Pages.questoes = {
           <div class="checks">
             ${[['novas', 'Só não respondidas'], ['erradas', 'Só as que errei'], ['salvas', 'Questões salvas']].map(([k, t]) => `<label class="cb"><input type="checkbox" data-chk="${k}"><span class="box">${CHECK}</span>${t}</label>`).join('')}
           </div>
-          <button class="btn btn-dark fl-save" data-save>Salvar este filtro ${ARR}</button>
         </aside>
         <section class="card qs" aria-live="polite" data-a>
-          <div class="qs-head"><b data-sess></b><span data-count-ans></span></div>
-          <div class="qs-focus" data-focus hidden></div>
-          <div class="pager" aria-label="Questões da sessão"></div>
+          <div class="qs-sess" data-sessbar></div>
+          <p class="qs-avail" data-avail></p>
+          <div class="qs-nav">
+            <div class="qs-nav-t"><b data-pos></b><span data-count-ans></span></div>
+            <div class="qs-nav-bar"><i data-progbar></i></div>
+            <button class="link qs-all" data-pager-toggle aria-expanded="false">Ver todas as questões</button>
+          </div>
+          <div class="pager" aria-label="Questões da sessão" hidden></div>
           <div class="q-wrap"></div>
         </section>
       </div>
@@ -728,107 +857,132 @@ Pages.questoes = {
     ${appFoot()}
   </div>`,
   mount(root, ctx) {
-    const S = Store.state;
-    if (!S.saved) Store.set('saved', {});
+    let s = Store.active();
     const F0 = () => ({ vest: ['UFRGS', 'PUCRS'], mat: 'all', cont: 'all', y0: YEARS[0], y1: YEARS[1], dif: [], chk: [], q: '' });
-    const F = Object.assign(F0(), S.filt || {});
-    F.y0 = Math.max(YEARS[0], Math.min(F.y0, YEARS[1])); F.y1 = Math.max(F.y0, Math.min(F.y1, YEARS[1]));
-    let list = [], cur = 0, sel = null;
-    const wrapEl = root.querySelector('.q-wrap');
-    const pager = root.querySelector('.pager');
-    const countEl = root.querySelector('[data-count-ans]');
-    const sessEl = root.querySelector('[data-sess]');
-    const focusEl = root.querySelector('[data-focus]');
-    const $ = s => root.querySelector(s);
-    const keep = () => Store.set('filt', Object.assign({}, F, { q: '' }));
+    const F = F0();
+    const loadF = () => { Object.assign(F, F0(), s.kind === 'livre' ? (s.filt || {}) : {}, { q: '' }); F.y0 = Math.max(YEARS[0], Math.min(F.y0, YEARS[1])); F.y1 = Math.max(F.y0, Math.min(F.y1, YEARS[1])); };
+    loadF();
+    let list = [], cur = 0, sel = null, busy = false, lastRes = null;
+    const $ = q => root.querySelector(q);
+    const wrapEl = $('.q-wrap'), pager = $('.pager'), countEl = $('[data-count-ans]'), posEl = $('[data-pos]'), barEl = $('[data-progbar]');
+    const sessEl = $('[data-sessbar]'), availEl = $('[data-avail]'), filters = $('.qb-filters'), ptog = $('[data-pager-toggle]');
+    const free = () => s.kind === 'livre';
+    const keep = () => { if (free()) Store.patchSession(s.id, { filt: Object.assign({}, F, { q: '' }) }); };
+    const pickOf = q => (s.picks[q.id] && Store.attById(s.picks[q.id])) || null;
 
-    /* which questions are in the session */
-    const build = () => {
-      const lang = q => !q.lingua || q.lingua === Store.langFor(q.prova);
-      if (S.focus && examOf(S.focus)) return Store.examQs(S.focus);
-      const words = norm(F.q).split(/\s+/).filter(Boolean);
-      return BANK.questoes.filter(q => lang(q)
-        && F.vest.includes(q.vest)
-        && (F.mat === 'all' || q.materia === F.mat)
-        && (F.cont === 'all' || q.conteudo === F.cont)
-        && q.ano >= F.y0 && q.ano <= F.y1
-        && (!F.dif.length || F.dif.includes(q.dif))
-        && (!F.chk.includes('novas') || S.answers[q.id] === undefined)
-        && (!F.chk.includes('erradas') || (S.answers[q.id] !== undefined && !Store.isRight(q, S.answers[q.id])))
-        && (!F.chk.includes('salvas') || S.saved[q.id])
-        && (!words.length || (t => words.every(w => t.includes(w)))(qText(q))));
+    /* filters of the free bank, and why a question is left out */
+    const words = () => norm(F.q).split(/\s+/).filter(Boolean);
+    const match = (q, skipLang) => (skipLang || qLang(q))
+      && F.vest.includes(q.vest)
+      && (F.mat === 'all' || q.materia === F.mat)
+      && (F.cont === 'all' || q.conteudo === F.cont)
+      && q.ano >= F.y0 && q.ano <= F.y1
+      && (!F.dif.length || F.dif.includes(q.dif))
+      && (!F.chk.includes('novas') || Store.state.answers[q.id] === undefined)
+      && (!F.chk.includes('erradas') || (Store.state.answers[q.id] !== undefined && !Store.isRight(q, Store.state.answers[q.id])))
+      && (!F.chk.includes('salvas') || Store.state.saved[q.id])
+      && (!words().length || (t => words().every(w => t.includes(w)))(qText(q)));
+    const build = () => free() ? BANK.questoes.filter(q => match(q)) : s.qids.map(id => Store.byId(id)).filter(Boolean);
+    const availText = () => {
+      if (!free()) return '';
+      const all = BANK.questoes.filter(q => match(q, true)), byLang = all.length - list.length;
+      const other = [...new Set(all.filter(q => !qLang(q)).map(q => LANG_NAME[q.lingua]))];
+      return `<b>${list.length}</b> de ${BANK.questoes.length} questões disponíveis com os filtros atuais.`
+        + (byLang ? ` ${nn(byLang, 'questão fica', 'questões ficam')} de fora por ser de ${other.join(' ou ').toLowerCase()}: cada prova usa uma língua estrangeira só, e a tua é ${LANG_NAME[Store.state.lang].toLowerCase()}${Store.state.lang !== 'de' && BANK.questoes.some(q => q.lingua === 'de') ? ' (a UFRGS 2027 só tem o caderno de alemão no banco, então ela entra com alemão)' : ''}.` : '');
+    };
+
+    /* the session bar: what this session is, and the other open ones */
+    const paintSess = () => {
+      const open = Store.openSessions();
+      const opts = [Store.livre()].concat(open).map(x => `<option value="${x.id}"${x.id === s.id ? ' selected' : ''}>${esc(x.kind === 'livre' ? 'Banco livre' : `${KIND_NAME[x.kind]}: ${x.title}`)}${x.kind !== 'livre' ? ` (${sessProgress(x).n}/${x.qids.length})` : ''}</option>`).join('');
+      sessEl.innerHTML = `<div class="qs-sess-t"><span class="pill tone t-${{ livre: 'blue', rec: 'purple', revisao: 'orange', prova: 'green', salvas: 'teal', erradas: 'red' }[s.kind]}">${KIND_NAME[s.kind]}</span><b>${esc(free() ? 'Banco livre' : s.title)}</b>${s.sub && !free() ? `<small>${esc(s.sub)}</small>` : ''}</div>
+        <div class="qs-sess-a">
+          ${open.length || !free() ? `<label class="select sess-sel"><span class="sr">Trocar de sessão</span><select data-switch>${opts}</select>${CHEV}</label>` : ''}
+          ${free() ? '' : `<button class="link" data-free>Banco livre</button><button class="link" data-end>Encerrar sessão</button>`}
+          <button class="link qs-pause" data-pause>${Store.clock.paused ? 'Retomar tempo' : 'Pausar tempo'}</button>
+        </div>
+        ${s.note && !free() ? `<p class="qs-note">${esc(s.note)}</p>` : ''}
+        ${s.kind === 'prova' ? `<p class="qs-note">Prova completa, na ordem do caderno, ${(l => l ? `com ${LANG_NAME[l].toLowerCase()} de língua estrangeira` : 'sem língua estrangeira')(Store.langFor(s.eid))}. O progresso desta prova conta só o que tu responde aqui. Termina as ${s.qids.length} e ganha +${Store.XP.prova} XP.</p>` : ''}`;
+      filters.classList.toggle('dim', !free());
+      const lock = $('[data-flock]');
+      lock.hidden = free();
+      lock.textContent = 'Os filtros valem só no banco livre. Esta sessão tem as questões dela.';
     };
 
     const paintPager = () => {
+      const done = list.filter(q => s.picks[q.id]).length;
       pager.querySelectorAll('button').forEach((b, i) => {
-        const q = list[i], a = S.answers[q.id];
-        b.className = (a === undefined ? '' : Store.isRight(q, a) ? 'ok' : 'bad') + (i === cur ? ' cur' : '');
+        const q = list[i], a = pickOf(q);
+        b.className = (a ? (a.ok ? 'ok' : 'bad') : Store.latest(q.id) ? 'seen' : '') + (i === cur ? ' cur' : '');
         b.setAttribute('aria-current', i === cur ? 'step' : 'false');
       });
-      const st = Store.stats(list);
-      countEl.textContent = `${st.answered} de ${list.length} respondidas`;
+      posEl.textContent = list.length ? `Questão ${cur + 1} de ${list.length}` : 'Nenhuma questão';
+      countEl.textContent = list.length ? `${done} ${done === 1 ? 'respondida' : 'respondidas'} nesta sessão` : '';
+      barEl.style.transform = `scaleX(${list.length ? done / list.length : 0})`;
     };
 
-    const feedbackHTML = (q, ok, run) => {
-      const st = Store.stats(list);
-      const L = LETTERS[q.resposta], e = examOf(q.prova), off = e && e.gabarito === 'oficial';
+    const feedbackHTML = (q, a, res) => {
+      const ok = a.ok, L = LETTERS[q.resposta], e = examOf(q.prova), off = e && e.gabarito === 'oficial';
       const src = q.anulada ? `Questão anulada pela ${q.vest}: vale como acerto pra todo mundo.` : `Letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}.`;
-      const next = `<button class="btn btn-blue" data-next>${cur < list.length - 1 ? 'Próxima questão' : S.focus ? 'Ver as provas' : 'Ver desempenho'} ${ARR}</button>`;
+      const last = cur >= list.length - 1, rest = list.filter(x => !s.picks[x.id]).length;
+      const next = `<button class="btn btn-blue" data-next>${!last ? 'Próxima questão' : rest ? 'Ir pra que falta' : s.kind === 'prova' ? 'Ver as provas' : s.kind === 'revisao' || s.kind === 'erradas' ? 'Voltar pra revisão' : 'Ver desempenho'} ${ARR}</button>`;
+      const xp = res && res.events.find(ev => ev.reason && ev.reason.startsWith('Acerto'));
+      const xpTag = xp ? `<span class="xp">+${xp.amount} XP</span>` : '';
+      const done = list.filter(x => s.picks[x.id]).map(pickOf), r = done.filter(x => x.ok).length;
+      const redo = !a.first ? `<p class="redo">Tentativa ${Store.history(q.id).indexOf(a) + 1} nesta questão: conta como revisão, não muda a taxa principal${ok && !xp ? '; o XP dela já tinha sido ganho' : ''}.</p>` : '';
       return ok
-        ? `<div class="feedback right"><div class="tx"><h3>${q.anulada ? 'Questão anulada' : run >= 2 ? runWord(run) : 'Acertou!'}</h3><p>${src}</p></div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div><span class="xp">+${Store.XP.acerto} XP</span></div>
-           <div class="q-act">${next}<span class="side">${st.right} acertos em ${st.answered} questões</span></div>`
-        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}. Vale rever ${q.conteudo.toLowerCase()}.</p></div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
-           <div class="q-act">${next}<button class="side link" data-save-q>${S.saved[q.id] ? 'Salva na revisão' : 'Salvar pra revisão'}</button></div>`;
+        ? `<div class="feedback right"><div class="tx"><h3>${q.anulada ? 'Questão anulada' : res && res.run >= 2 ? runWord(res.run) : 'Acertou!'}</h3><p>${src}</p>${redo}</div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div>${xpTag}</div>
+           <div class="q-act">${next}<span class="side">${r} de ${done.length} certas nesta sessão</span></div>`
+        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}. Vale rever ${q.conteudo.toLowerCase()}. Ela já está na tua revisão.</p>${redo}</div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
+           <div class="q-act">${next}<button class="side link" data-save-q>${Store.state.saved[q.id] ? 'Salva' : 'Salvar questão'}</button></div>`;
     };
 
-    const emptyHTML = () => {
-      return `<div class="q-empty"><h2 class="serif">Nenhuma questão com esses filtros.</h2>
-        <p>Tira algum filtro ou limpa a busca pra ver mais questões.</p>
-        <button class="btn btn-blue" data-clear2>Limpar filtros ${ARR}</button></div>`;
-    };
+    const emptyHTML = () => free()
+      ? `<div class="q-empty"><h2 class="serif">Nenhuma questão com esses filtros.</h2><p>Tira algum filtro ou limpa a busca pra ver mais questões.</p><button class="btn btn-blue" data-clear2>Limpar filtros ${ARR}</button></div>`
+      : `<div class="q-empty"><h2 class="serif">Esta sessão ficou sem questões.</h2><p>Volta pro banco livre pra continuar.</p><button class="btn btn-blue" data-free>Banco livre ${ARR}</button></div>`;
 
     const render = () => {
-      sel = null;
-      if (!list.length) { wrapEl.innerHTML = emptyHTML(); return; }
-      const q = list[cur], a = S.answers[q.id], answered = a !== undefined, e = examOf(q.prova);
+      sel = null; busy = false;
+      if (!list.length) { wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
+      const q = list[cur], a = pickOf(q), e = examOf(q.prova), hist = Store.history(q.id);
+      const prevA = !a && hist.length ? hist[hist.length - 1] : null;
       const texts = q.texto.map(id => BANK.textos[id]).filter(Boolean);
       wrapEl.innerHTML = `
-        <div class="q-meta"><p class="eyebrow">${q.materia}${SEP}${q.conteudo}</p><span>${q.dif}<i>/</i>${e ? `${examName(e)} · ${e.edicao}` : q.vest}</span></div>
+        <div class="q-meta"><p class="eyebrow">${q.materia}${SEP}${q.conteudo}${q.sub ? `<span class="q-sub"> › ${q.sub}</span>` : ''}</p><span>${q.dif}<i>/</i>${e ? `${examName(e)} · ${e.edicao}` : q.vest}</span></div>
         <h2 class="q-title serif">Questão ${q.n}${q.lingua ? `<small>${LANG_NAME[q.lingua]}</small>` : ''}</h2>
+        ${prevA ? `<p class="q-prev">Tu já respondeu essa questão ${prevA.legado ? 'antes' : `em ${dm(prevA.at)}`} e ${prevA.ok ? 'acertou' : 'errou'}. Responder de novo vale como revisão: a primeira tentativa continua guardada.</p>` : ''}
         ${texts.length ? `<div class="q-texts">${texts.map(t => textHTML(t, texts.length === 1)).join('')}</div>` : ''}
         <div class="q-stem">${q.enunciado.map(blockHTML).join('')}</div>
         <div class="opts" role="radiogroup" aria-label="Alternativas">
           ${q.alternativas.map((t, i) => {
             let cls = '', msg = '';
-            if (answered) {
-              if (q.anulada) { if (i === a) { cls = ' right'; msg = 'Anulada'; } }
-              else if (i === q.resposta) { cls = ' right'; msg = a === q.resposta ? 'Acertou!' : 'Correta'; }
-              else if (i === a) { cls = ' wrong'; msg = 'Tua resposta'; }
+            if (a) {
+              if (q.anulada) { if (i === a.pick) { cls = ' right'; msg = 'Anulada'; } }
+              else if (i === q.resposta) { cls = ' right'; msg = a.pick === q.resposta ? 'Acertou!' : 'Correta'; }
+              else if (i === a.pick) { cls = ' wrong'; msg = 'Tua resposta'; }
             }
-            return `<button class="opt${cls}${t.startsWith('<img') ? ' opt-img' : ''}" data-i="${i}" role="radio" aria-checked="${answered && i === a}"${answered ? ' disabled' : ''}><span class="l">${LETTERS[i]}</span><span class="t">${t}</span><span class="msg">${msg}</span></button>`;
+            return `<button class="opt${cls}${t.startsWith('<img') ? ' opt-img' : ''}" data-i="${i}" role="radio" aria-checked="${!!a && i === a.pick}"${a ? ' disabled' : ''}><span class="l">${LETTERS[i]}</span><span class="t">${t}</span><span class="msg">${msg}</span></button>`;
           }).join('')}
         </div>
-        <div class="q-after">${answered ? feedbackHTML(q, Store.isRight(q, a), Store.isRight(q, a) ? Math.max(1, S.run) : 0) : `
+        <div class="q-after">${a ? feedbackHTML(q, a, lastRes && lastRes.att === a ? lastRes : null) : `
           <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${e && e.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
           <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
+      if (!a && s.sel && s.sel.qid === q.id) select(s.sel.i, true);
       paintPager();
       ctx.refresh && ctx.refresh();
     };
 
-    /* rebuild the session after a filter change */
-    const reload = (keepCur = true, animate = true) => {
-      const was = list[cur] && list[cur].id;
+    /* rebuild the list (after a filter change, or a session switch) */
+    const reload = (animate = true) => {
       list = build();
-      let i = keepCur ? list.findIndex(q => q.id === (was || S.cur)) : -1;
-      if (i < 0 && S.focus) i = Math.max(0, list.findIndex(q => S.answers[q.id] === undefined));
+      let i = list.findIndex(q => q.id === s.curId);
+      if (i < 0 && !free()) i = list.findIndex(q => !s.picks[q.id]);
       cur = Math.max(0, i);
-      const ex = S.focus && examOf(S.focus);
-      sessEl.textContent = ex ? `${ex.titulo}` : list.length ? `Sessão de ${list.length} ${list.length === 1 ? 'questão' : 'questões'}` : 'Sessão vazia';
-      focusEl.hidden = !ex;
-      if (ex) focusEl.innerHTML = `<span>Prova completa, na ordem do caderno, ${(l => l ? `com ${LANG_NAME[l].toLowerCase()} de língua estrangeira` : 'sem língua estrangeira')(Store.langFor(ex.id))}. Termina as ${list.length} e ganha +${Store.XP.prova} XP.</span><button class="link" data-unfocus>Voltar aos filtros</button>`;
-      root.querySelector('.qb-filters').classList.toggle('dim', !!ex);
-      pager.innerHTML = list.map((q, k) => `<button data-q="${k}" aria-label="Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))}">${ex ? q.n : k + 1}</button>`).join('');
-      if (list[cur]) Store.setCur(list[cur].id);
+      paintSess();
+      availEl.innerHTML = availText();
+      availEl.hidden = !free();
+      pager.innerHTML = list.map((q, k) => `<button data-q="${k}" aria-label="Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))}">${s.kind === 'prova' ? q.n : k + 1}</button>`).join('');
+      if (list[cur] && s.curId !== list[cur].id) Store.patchSession(s.id, { curId: list[cur].id }, false);
       if (!animate) return render();
       gsap.to(wrapEl, { autoAlpha: 0, y: 8, duration: .18, onComplete() {
         render();
@@ -840,7 +994,7 @@ Pages.questoes = {
       if (n === cur || n < 0 || n >= list.length) return;
       const dir = n > cur ? 1 : -1;
       gsap.to(wrapEl, { autoAlpha: 0, x: -24 * dir, filter: 'blur(4px)', duration: .26, ease: 'power2.in', onComplete() {
-        cur = n; Store.setCur(list[n].id); render();
+        cur = n; Store.patchSession(s.id, { curId: list[n].id }); lastRes = null; render();
         gsap.fromTo(wrapEl, { autoAlpha: 0, x: 24 * dir, filter: 'blur(4px)' }, { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: .7, ease: 'expo.out', clearProps: 'filter' });
         gsap.from(wrapEl.querySelectorAll('.opt'), { y: 10, autoAlpha: 0, duration: .6, stagger: .04, ease: 'expo.out', delay: .1 });
         const top = root.querySelector('.qs').getBoundingClientRect().top;
@@ -848,9 +1002,10 @@ Pages.questoes = {
       } });
     };
 
-    const select = i => {
+    /* picking an option only marks it; nothing is recorded until it is confirmed */
+    function select(i, quiet) {
       const q = list[cur];
-      if (!q || S.answers[q.id] !== undefined || i >= q.alternativas.length) return;
+      if (!q || pickOf(q) || i >= q.alternativas.length) return;
       sel = i;
       wrapEl.querySelectorAll('.opt').forEach(o => {
         const on = +o.dataset.i === i;
@@ -858,14 +1013,21 @@ Pages.questoes = {
         o.setAttribute('aria-checked', String(on));
         o.querySelector('.msg').textContent = on ? 'Selecionada' : '';
       });
+      if (!quiet) Store.patchSession(s.id, { sel: { qid: q.id, i } });
       const btn = wrapEl.querySelector('[data-confirm]');
-      if (btn && btn.disabled) { btn.disabled = false; gsap.fromTo(btn, { scale: .94 }, { scale: 1, duration: .7, ease: 'elastic.out(1,.5)' }); }
-    };
+      if (btn && btn.disabled) { btn.disabled = false; if (!quiet) gsap.fromTo(btn, { scale: .94 }, { scale: 1, duration: .7, ease: 'elastic.out(1,.5)' }); }
+    }
 
     const confirm = () => {
       const q = list[cur];
-      if (sel === null || !q || S.answers[q.id] !== undefined) return;
-      const res = Store.answer(q, sel);
+      if (busy || sel === null || !q || pickOf(q)) return;
+      busy = true;
+      const btn = wrapEl.querySelector('[data-confirm]');
+      if (btn) btn.disabled = true;
+      const res = Store.answer(q, sel, { sid: s.id });
+      if (res.dup) return;
+      lastRes = res;
+      s = Store.data.sessions[s.id];
       const opts = wrapEl.querySelectorAll('.opt');
       opts.forEach(o => { o.disabled = true; o.classList.remove('sel'); o.querySelector('.msg').textContent = ''; });
       const right = q.anulada ? opts[sel] : opts[q.resposta], picked = opts[sel];
@@ -879,7 +1041,7 @@ Pages.questoes = {
       }
       const after = wrapEl.querySelector('.q-after');
       gsap.to(after, { autoAlpha: 0, y: 8, duration: .2, onComplete() {
-        after.innerHTML = feedbackHTML(q, res.ok, res.run);
+        after.innerHTML = feedbackHTML(q, res.att, res);
         gsap.fromTo(after, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .8, ease: 'expo.out' });
         const fb = after.querySelector('.feedback');
         gsap.from(fb, { clipPath: 'inset(0 0 100% 0 round 14px)', duration: .9, ease: 'expo.out' });
@@ -888,6 +1050,7 @@ Pages.questoes = {
         if (res.events.length) ctx.reward(res.events, res.ok ? right : picked);
       } });
       paintPager();
+      paintSess();
     };
 
     const toggleText = h => {
@@ -896,8 +1059,22 @@ Pages.questoes = {
       if (open) gsap.fromTo(box.querySelector('.q-text-b'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out' });
       ctx.refresh && ctx.refresh();
     };
+    const switchTo = r => { s = r.s; loadF(); paintFilters(); lastRes = null; reload(); };
+    const nextStep = () => {
+      if (cur < list.length - 1) return go(cur + 1);
+      const k = list.findIndex(x => !s.picks[x.id]);
+      if (k >= 0) return go(k);
+      ctx.go(s.kind === 'prova' ? '#/provas' : s.kind === 'revisao' || s.kind === 'erradas' ? '#/revisao' : '#/desempenho');
+    };
 
     ctx.on(pager, 'click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.q); });
+    ctx.on(ptog, 'click', () => {
+      const open = pager.hidden;
+      pager.hidden = !open; ptog.setAttribute('aria-expanded', String(open));
+      ptog.textContent = open ? 'Esconder a lista' : 'Ver todas as questões';
+      if (open) gsap.from(pager.children, { autoAlpha: 0, y: 6, duration: .4, stagger: .004, ease: 'expo.out' });
+      ctx.refresh();
+    });
     ctx.on(wrapEl, 'click', e => {
       const o = e.target.closest('.opt');
       if (o && !o.disabled) return select(+o.dataset.i);
@@ -905,16 +1082,18 @@ Pages.questoes = {
       if (h) return toggleText(h);
       if (e.target.closest('[data-confirm]')) return confirm();
       if (e.target.closest('[data-clear2]')) return clear();
-      if (e.target.closest('[data-next]')) return cur < list.length - 1 ? go(cur + 1) : ctx.go(S.focus ? '#/provas' : '#/desempenho');
+      if (e.target.closest('[data-free]')) return switchTo(Sess.free(false));
+      if (e.target.closest('[data-next]')) return nextStep();
       const sv = e.target.closest('[data-save-q]');
-      if (sv) {
-        const q = list[cur], on = !S.saved[q.id];
-        S.saved[q.id] = on || undefined; Store.set('saved', S.saved);
-        sv.textContent = on ? 'Salva na revisão' : 'Salvar pra revisão';
-        ctx.toast(on ? 'Guardada na tua revisão' : 'Tirada da revisão');
-      }
+      if (sv) { const on = Store.toggleSaved(list[cur].id); sv.textContent = on ? 'Salva' : 'Salvar questão'; ctx.toast(on ? 'Questão salva' : 'Tirada das salvas'); }
     });
-    ctx.on(focusEl, 'click', e => { if (e.target.closest('[data-unfocus]')) { Store.set('focus', null); reload(false); } });
+    ctx.on(sessEl, 'change', e => { const sw = e.target.closest('[data-switch]'); if (!sw) return; const x = Store.data.sessions[sw.value]; if (x) switchTo(Store.openSession(resumeSpec(x))); });
+    ctx.on(sessEl, 'click', e => {
+      if (e.target.closest('[data-free]')) return switchTo(Sess.free(false));
+      if (e.target.closest('[data-end]')) { Store.closeSession(s.id); ctx.toast('Sessão encerrada. O que tu respondeu fica no histórico.'); return switchTo(Sess.free(false)); }
+      const p = e.target.closest('[data-pause]');
+      if (p) { if (Store.clock.paused) Store.clock.resume(); else Store.clock.pause(); p.textContent = Store.clock.paused ? 'Retomar tempo' : 'Pausar tempo'; ctx.toast(Store.clock.paused ? 'Tempo pausado' : 'Tempo voltou a contar'); }
+    });
     ctx.on(document, 'keydown', e => {
       if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey) return;
       const k = e.key.toUpperCase();
@@ -923,13 +1102,20 @@ Pages.questoes = {
       if (k >= '1' && k <= '5') { select(+k - 1); return; }
       const q = list[cur];
       if (e.key === 'Enter' && sel !== null) { e.preventDefault(); confirm(); }
-      if (e.key === 'ArrowRight' && q && S.answers[q.id] !== undefined) go(cur + 1);
+      if (e.key === 'ArrowRight' && q && pickOf(q)) go(cur + 1);
       if (e.key === 'ArrowLeft') go(cur - 1);
     });
 
-    /* filters */
-    const leaveFocus = () => { if (S.focus) Store.set('focus', null); };
-    const changed = () => { leaveFocus(); keep(); reload(); };
+    /* time on each question: only while the clock really counts */
+    Store.clock.start('questoes');
+    ctx.cleanup.push(() => Store.clock.stop('questoes'));
+    ctx.cleanup.push(Store.on(ev => { if (ev.type === 'tick' && list[cur]) Store.tickQ(s.id, list[cur].id); }));
+
+    /* filters (free bank only) */
+    const changed = () => {
+      if (!free()) { s = Sess.free(false).s; paintSess(); ctx.toast('Filtros aplicados no banco livre'); }
+      keep(); reload();
+    };
     const vestBtns = [...root.querySelectorAll('[data-vest]')];
     const disc = $('[data-disc]'), cont = $('[data-cont]');
     const fillCont = () => {
@@ -949,14 +1135,15 @@ Pages.questoes = {
       $('[data-minl]').textContent = rmin.value;
       $('[data-maxl]').textContent = rmax.value;
     };
-    const paintFilters = () => {
+    function paintFilters() {
       vestBtns.forEach(c => { const on = F.vest.includes(c.dataset.vest); c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
       disc.value = F.mat; fillCont();
       rmin.value = F.y0; rmax.value = F.y1; paintRange();
       difSeg.querySelectorAll('.chip').forEach(x => { const on = F.dif.includes(x.dataset.d); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
-      langSeg.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.l === S.lang));
+      langSeg.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.l === Store.state.lang));
       root.querySelectorAll('[data-chk]').forEach(i => (i.checked = F.chk.includes(i.dataset.chk)));
-    };
+      const se = $('[data-search]'); if (se && !F.q) se.value = '';
+    }
     vestBtns.forEach(c => ctx.on(c, 'click', () => {
       const v = c.dataset.vest, on = !F.vest.includes(v);
       if (!on && F.vest.length === 1) { ctx.toast('Deixa pelo menos um vestibular marcado'); return; }
@@ -975,49 +1162,50 @@ Pages.questoes = {
       paintFilters(); changed();
     });
     ctx.on(langSeg, 'click', e => {
-      const b = e.target.closest('.chip'); if (!b || b.dataset.l === S.lang) return;
-      Store.set('lang', b.dataset.l); paintFilters(); keep(); reload();
-      ctx.toast(`Língua estrangeira: ${LANG_NAME[S.lang].toLowerCase()}`);
+      const b = e.target.closest('.chip'); if (!b || b.dataset.l === Store.state.lang) return;
+      Store.setLang(b.dataset.l); paintFilters(); changed();
+      ctx.toast(`Língua estrangeira: ${LANG_NAME[Store.state.lang].toLowerCase()}`);
     });
     root.querySelectorAll('[data-chk]').forEach(i => ctx.on(i, 'change', () => {
       F.chk = i.checked ? [...F.chk, i.dataset.chk] : F.chk.filter(x => x !== i.dataset.chk);
       changed();
     }));
-    const clear = () => {
-      Object.assign(F, F0()); $('[data-search]').value = '';
+    function clear() {
+      Object.assign(F, F0());
       paintFilters(); changed();
       ctx.toast('Filtros limpos');
-    };
+    }
     ctx.on($('[data-clear]'), 'click', clear);
-    ctx.on($('[data-save]'), 'click', () => { keep(); ctx.toast('Filtro salvo'); });
-    const ft = $('[data-ftoggle]'), fl = root.querySelector('.qb-filters');
-    ctx.on(ft, 'click', () => { const o = !fl.classList.contains('open'); fl.classList.toggle('open', o); ft.setAttribute('aria-expanded', String(o)); if (o) gsap.fromTo(fl, { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out' }); });
+    const ft = $('[data-ftoggle]');
+    ctx.on(ft, 'click', () => { const o = !filters.classList.contains('open'); filters.classList.toggle('open', o); ft.setAttribute('aria-expanded', String(o)); if (o) gsap.fromTo(filters, { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out' }); });
     let tSearch = 0;
-    ctx.on($('[data-search]'), 'input', e => { clearTimeout(tSearch); tSearch = setTimeout(() => { F.q = e.target.value.trim(); leaveFocus(); reload(); }, 220); });
+    ctx.on($('[data-search]'), 'input', e => { clearTimeout(tSearch); tSearch = setTimeout(() => { F.q = e.target.value.trim(); if (!free()) { s = Sess.free(false).s; paintSess(); } reload(); }, 220); });
 
     paintFilters();
-    reload(true, false);
+    reload(false);
   },
 };
 
 /* ═════════════════════════ Provas ═════════════════════════ */
+const applied = e => e.data ? new Date(e.data + 'T12:00').toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }).replace('.', '').replace(' de ', '/') : '';
 const examRow = e => {
   const pr = Store.examProgress(e.id);
-  return { id: e.id, y: e.ano, v: e.vestibular, ed: `${e.edicao}<i>/</i>${e.curso}`, p: pr.p, pr };
+  return { id: e.id, y: e.ano, v: e.vestibular, ed: `${e.edicao}<i>/</i>${e.curso}`, ap: applied(e), p: pr.p, pr };
 };
 Pages.provas = {
   title: 'Provas anteriores — Zênite',
   html: () => {
     const rows = BANK.provas.map(examRow);
-    const now = rows.find(r => r.p > 0 && r.p < 1) || rows.find(r => r.p === 0) || rows[0];
+    const now = rows.find(r => r.pr.s && !r.pr.done) || rows.find(r => r.p === 0) || rows[0];
     const e = now && examOf(now.id);
+    const st = r => r.pr.done ? 'done' : r.p > 0 ? 'going' : 'new';
     return `
   <div class="page">
     ${appHeader('provas')}
     <main class="wrap">
       <section class="p-head">
         <div>
-          <p class="eyebrow" data-a>Acervo${SEP}${YEARS[0]} – ${YEARS[1]}</p>
+          <p class="eyebrow" data-a>Acervo${SEP}Vestibulares ${YEARS[0]}${YEARS[1] !== YEARS[0] ? ` e ${YEARS[1]}` : ''}${SEP}${BANK.provas.length} provas</p>
           <h1 class="p-title serif" data-split>Provas <em>anteriores</em></h1>
         </div>
         <div class="p-right" data-a>
@@ -1025,13 +1213,13 @@ Pages.provas = {
         </div>
       </section>
 
-      <section class="exam-banner tear-host" data-tearable data-frame aria-label="${now && now.p > 0 ? 'Prova em andamento' : 'Próxima prova'}">
+      <section class="exam-banner tear-host" data-tearable data-frame aria-label="${now && st(now) === 'going' ? 'Prova em andamento' : 'Próxima prova'}">
         <canvas class="tear" aria-hidden="true"></canvas>
         <div class="exam-copy">
-          ${e ? `<p class="eyebrow" data-a>${now.p > 0 && now.p < 1 ? 'Em andamento' : now.p >= 1 ? 'Concluída' : 'Pra começar'}</p>
+          ${e ? `<p class="eyebrow" data-a>${{ going: 'Em andamento', done: 'Concluída', new: 'Pra começar' }[st(now)]}</p>
           <h2 class="serif" data-split>${examName(e)}</h2>
-          <p data-a>${e.edicao}<i>/</i>${e.curso}<i>/</i>${now.p > 0 ? `${now.pr.answered} de ${now.pr.total} questões` : `${now.pr.total} questões`}</p>
-          <button class="btn btn-white" data-a data-open="${e.id}">${now.p > 0 && now.p < 1 ? 'Continuar' : now.p >= 1 ? 'Revisar' : 'Começar'} ${ARR}</button>` : ''}
+          <p data-a>${e.edicao}<i>/</i>aplicada em ${now.ap}<i>/</i>${now.p > 0 ? `${now.pr.answered} de ${now.pr.total} questões` : `${now.pr.total} questões`}</p>
+          <button class="btn btn-white" data-a data-open="${e.id}">${{ going: 'Continuar prova', done: 'Refazer', new: 'Começar' }[st(now)]} ${ARR}</button>` : ''}
         </div>
       </section>
 
@@ -1044,7 +1232,7 @@ Pages.provas = {
           <div class="ed-row ed-th" role="row" data-a><span role="columnheader">ANO</span><span role="columnheader">VESTIBULAR</span><span role="columnheader">EDIÇÃO</span><span role="columnheader">PROGRESSO</span><span role="columnheader">SITUAÇÃO</span><span></span></div>
           <div class="ed-rows" role="rowgroup"></div>
         </div>
-        <p class="note" data-a>As provas da PUCRS usam o gabarito oficial; as anuladas contam como acerto. As da UFRGS usam o gabarito do Zênite até sair o oficial.</p>
+        <p class="note" data-a>O ano é o do vestibular (ingresso); a data de aplicação aparece embaixo. O progresso de cada prova conta só as questões respondidas dentro dela. As da PUCRS usam o gabarito oficial e as anuladas contam como acerto; as da UFRGS usam o gabarito do Zênite até sair o oficial.</p>
       </section>
     </main>
     ${appFoot()}
@@ -1058,16 +1246,16 @@ Pages.provas = {
     const rowsEl = root.querySelector('.ed-rows');
     const sortBtn = root.querySelector('[data-sort]');
     const rowHTML = e => {
-      const s = e.p >= 1 ? ['done', 'Concluída', 'Revisar'] : e.p > 0 ? ['going', 'Em andamento', 'Continuar'] : ['', 'Não iniciada', 'Começar'];
-      return `<div class="ed-row" role="row"><span class="ed-y" role="cell">${e.y}</span><span class="ed-v" role="cell">${e.v}</span><span class="ed-e" role="cell">${e.ed}</span>
-        <span class="ed-p" role="cell">${bar(e.p, e.p >= 1 ? 'done' : '')}<span>${e.pr.answered}/${e.pr.total}</span></span>
-        <span class="ed-s ${s[0]}" role="cell">${s[1]}${e.p < 1 ? `<small>+${Store.XP.prova} XP ao concluir</small>` : `<small>${e.pr.right} acertos</small>`}</span>
+      const s = e.pr.done ? ['done', 'Concluída', 'Refazer'] : e.p > 0 ? ['going', 'Em andamento', 'Continuar'] : ['', 'Não iniciada', 'Começar'];
+      return `<div class="ed-row" role="row"><span class="ed-y" role="cell">${e.y}<small>aplicada em ${e.ap}</small></span><span class="ed-v" role="cell">${e.v}</span><span class="ed-e" role="cell">${e.ed}</span>
+        <span class="ed-p" role="cell">${bar(e.p, e.pr.done ? 'done' : '')}<span>${e.pr.answered}/${e.pr.total}</span></span>
+        <span class="ed-s ${s[0]}" role="cell">${s[1]}${!e.pr.done ? `<small>${Store.state.examsDone[e.id] ? 'XP da prova já ganho' : `+${Store.XP.prova} XP ao concluir`}</small>` : `<small>${e.pr.right} de ${e.pr.total} certas</small>`}</span>
         <button class="link-ne" role="cell" data-open="${e.id}"><span>${s[2]}</span>${NE}</button></div>`;
     };
     const list = () => { let l = BANK.provas.map(examRow).filter(r => st.f === 'all' || r.v === st.f); if (st.asc) l = l.slice().reverse(); return l; };
     const render = animate => {
       const l = list();
-      rowsEl.innerHTML = l.length ? l.map(rowHTML).join('') : `<div class="ed-empty"><b>As provas da ${st.f} entram no banco em breve.</b><span>Por enquanto tem UFRGS 2027 e PUCRS Verão 2026 e 2027.</span></div>`;
+      rowsEl.innerHTML = l.length ? l.map(rowHTML).join('') : `<div class="ed-empty"><b>Ainda não tem prova da ${st.f} no banco.</b></div>`;
       if (animate) {
         gsap.from(rowsEl.children, { autoAlpha: 0, y: 14, duration: .7, stagger: .045, ease: 'expo.out' });
         rowsEl.querySelectorAll('.bar>i').forEach((b, i) => gsap.fromTo(b, { '--v': 0 }, { '--v': parseFloat(b.style.getPropertyValue('--v')), duration: 1.2, ease: 'expo.out', delay: .1 + i * .04 }));
@@ -1091,10 +1279,8 @@ Pages.provas = {
     ctx.on(root, 'click', e => {
       const b = e.target.closest('[data-open]');
       if (!b) return;
-      Store.set('focus', b.dataset.open);
-      const q = Store.examQs(b.dataset.open).find(x => Store.state.answers[x.id] === undefined);
-      if (q) Store.setCur(q.id);
-      ctx.go('#/questoes');
+      const pr = Store.examProgress(b.dataset.open);
+      startSession(ctx, Store.openExam(b.dataset.open, pr.done));
     });
   },
 };
@@ -1112,8 +1298,9 @@ const ranges = ns => {
 };
 const simStatus = e => {
   const m = Store.state.sims[e.id], total = Store.examQs(e.id).length;
-  if (!m || (!m.done && !Object.keys(m.marks).length && !m.time)) return { k: '', t: 'Não iniciado', s: `${total} questões`, go: 'Fazer simulado' };
-  if (m.done) return { k: 'done', t: `${m.right} de ${m.total}`, s: `Entregue · ${clock(m.time)}`, go: 'Ver resultado' };
+  const prev = m && m.hist && m.hist.length ? ` · ${m.hist.length} ${m.hist.length === 1 ? 'entrega anterior' : 'entregas anteriores'}` : '';
+  if (!m || (!m.done && !Object.keys(m.marks).length && !m.time)) return { k: '', t: prev ? 'Novo caderno' : 'Não iniciado', s: `${total} questões${prev}`, go: 'Fazer simulado' };
+  if (m.done) return { k: 'done', t: `${m.right} de ${m.total}`, s: `Entregue · ${m.total - m.answered} em branco · ${clock(m.time)}`, go: 'Ver resultado' };
   const n = Object.keys(m.marks).length;
   return { k: 'going', t: 'Em andamento', s: `${n} de ${total} marcadas · ${clock(m.time)}`, go: 'Continuar' };
 };
@@ -1137,7 +1324,7 @@ Pages.simulados = {
       <section class="card cad-list">
         <div class="card-h">
           <h2 class="h2 serif" data-a>Cadernos</h2>
-          <p class="cad-list-sub" data-a>O tempo corre enquanto o caderno está aberto. A correção só aparece quando tu entrega.</p>
+          <p class="cad-list-sub" data-a>O tempo corre só enquanto tu está no caderno, com a aba aberta; dá pra pausar. A correção só aparece quando tu entrega.</p>
         </div>
         <div class="cad-rows">
           ${BANK.provas.map(e => {
@@ -1154,7 +1341,7 @@ Pages.simulados = {
             </article>`;
           }).join('')}
         </div>
-        <p class="note" data-a>Ao entregar, as marcações entram no teu banco: +${Store.XP.acerto} XP por acerto novo e +${Store.XP.prova} XP quando a prova inteira fica respondida.</p>
+        <p class="note" data-a>Ao entregar, cada marcação vira uma tentativa no teu histórico (em branco não conta como erro): +${Store.XP.acerto} XP por questão acertada pela primeira vez, +${Store.XP.simulado} XP na primeira entrega com metade ou mais respondida e +${Store.XP.prova} XP quando a prova inteira fica respondida.</p>
       </section>
     </main>
     ${appFoot()}
@@ -1165,14 +1352,14 @@ Pages.simulados = {
       const l = e.target.closest('[data-lang-of] .chip');
       if (l) {
         if (l.classList.contains('on')) return;
-        Store.set('lang', l.dataset.l);
+        Store.setLang(l.dataset.l);
         root.querySelectorAll('[data-lang-of]').forEach(g => g.querySelectorAll('.chip').forEach(c => { const on = Store.langFor(g.dataset.langOf) === c.dataset.l; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }));
         gsap.fromTo(l, { scale: .92 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.5)' });
         ctx.toast(`Língua estrangeira: ${LANG_NAME[l.dataset.l].toLowerCase()}`);
         return;
       }
       const b = e.target.closest('[data-sim]');
-      if (b) { Store.set('simId', b.dataset.sim); ctx.go('#/caderno'); }
+      if (b) { Store.setSim(b.dataset.sim); ctx.go('#/caderno'); }
     });
   },
 };
@@ -1237,7 +1424,7 @@ Pages.caderno = {
         <div class="cad-sheets" data-sheets aria-label="Caderno de questões"><p class="cad-wait">Montando o caderno…</p></div>
         <aside class="cad-side" data-side aria-label="Cartão-resposta">
           <div class="cad-card">
-            <div class="cad-time"><span>Tempo de prova</span><b data-clock>0:00:00</b></div>
+            <div class="cad-time"><span>Tempo de prova</span><b data-clock>0:00:00</b><button class="link cad-pause" data-pause>Pausar</button></div>
             <div class="cad-count"><span data-cnt></span><div class="cad-prog"><i></i></div></div>
             <div class="cad-res" data-res hidden></div>
             <p class="cad-card-h">Cartão-resposta</p>
@@ -1257,7 +1444,7 @@ Pages.caderno = {
   mount(root, ctx) {
     const e = cadExam();
     if (!e) return;
-    Store.set('simId', e.id);
+    Store.setSim(e.id);
     const S = Store.state, qs = Store.examQs(e.id), byId = Object.fromEntries(qs.map(q => [q.id, q]));
     let m = Store.sim(e.id);
     const $ = s => root.querySelector(s);
@@ -1353,7 +1540,7 @@ Pages.caderno = {
         return `<li><span>${mt}</span>${bar(r / l.length, r / l.length >= .6 ? 'done' : '')}<b>${r}/${l.length}</b></li>`;
       }).join('');
       return `<p class="eyebrow">Resultado</p><p class="cad-score serif"><b>${m.right}</b> de ${m.total}</p>
-        <p class="cad-score-s">${pct(m.right / m.total)}% de acerto · ${m.total - m.answered} em branco · ${clock(m.time)}</p>
+        <p class="cad-score-s">${m.answered ? `${pct(m.right / m.answered)}% das respondidas` : 'Nenhuma respondida'} · ${m.total - m.answered} em branco (não contam como erro) · ${clock(m.time)}</p>
         <ul class="cad-mats">${mats}</ul>
         <p class="cad-legend"><i class="ok"></i>certa<i class="bad"></i>errada<i class="blank"></i>em branco</p>
         <button class="btn btn-dark btn-full" data-redo>Refazer o simulado ${ARR}</button>`;
@@ -1385,6 +1572,7 @@ Pages.caderno = {
       disarm();
       const res = Store.finishSim(e.id);
       m = Store.sim(e.id);
+      Store.clock.stop('caderno');
       paint();
       gsap.from(resEl, { autoAlpha: 0, y: 14, duration: .8, ease: 'expo.out' });
       gsap.from(sheets.querySelectorAll('.cad-opt.ok, .cad-opt.bad'), { scale: .97, duration: .6, stagger: .004, ease: 'expo.out' });
@@ -1394,6 +1582,8 @@ Pages.caderno = {
     ctx.on(side, 'click', ev => {
       if (!ev.target.closest('[data-redo]')) return;
       m = Store.resetSim(e.id);
+      Store.clock.start('caderno');
+      clockEl.textContent = clock(0);
       paint();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       ctx.toast('Caderno limpo. Boa prova!');
@@ -1403,17 +1593,17 @@ Pages.caderno = {
     const closeSide = () => { side.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); };
     ctx.on(fab, 'click', () => { const o = !side.classList.contains('open'); side.classList.toggle('open', o); fab.setAttribute('aria-expanded', String(o)); if (o) gsap.fromTo(side, { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'expo.out' }); });
 
-    /* the clock runs while the caderno is open and the tab is visible */
-    let tick = 0;
-    const iv = setInterval(() => {
-      if (m.done || document.hidden) return;
-      m.time++;
-      clockEl.textContent = clock(m.time);
-      $('[data-fab-c]').textContent = clock(m.time);
-      if (++tick % 15 === 0) Store.save();
-      if (m.time % 60 === 0) { const ev = Store.bumpMission('foco'); if (ev) ctx.reward([ev], clockEl); }
-    }, 1000);
-    ctx.cleanup.push(() => { clearInterval(iv); Store.save(); });
+    /* the clock counts only real study: tab visible, not paused, not idle (Store.clock) */
+    if (!m.done) Store.clock.start('caderno');
+    ctx.cleanup.push(() => { Store.clock.stop('caderno'); Store.save(); });
+    ctx.cleanup.push(Store.on(ev => {
+      if (ev.type === 'tick' && !m.done) { m.time++; clockEl.textContent = clock(m.time); $('[data-fab-c]').textContent = clock(m.time); }
+      if (ev.type === 'clock') paintPause();
+    }));
+    const pauseBtn = $('[data-pause]');
+    const paintPause = () => { pauseBtn.textContent = Store.clock.paused ? 'Retomar' : 'Pausar'; side.classList.toggle('paused', Store.clock.paused); };
+    ctx.on(pauseBtn, 'click', () => { if (Store.clock.paused) Store.clock.resume(); else Store.clock.pause(); paintPause(); });
+    paintPause();
     clockEl.textContent = clock(m.time);
 
     /* wait for the figures, so the sheets are measured with them */
@@ -1429,30 +1619,53 @@ Pages.caderno = {
 };
 
 /* ═════════════════════════ Revisão ═════════════════════════ */
-const DIF_TONE = { 'Fácil': 'green', 'Média': 'orange', 'Difícil': 'red' };
 Pages.revisao = {
   title: 'Revisão — Zênite',
+  st: { by: 'cont', sort: 'erros' },
   html: () => {
-    const [top, ...rest] = D.REVIEW;
-    const done = Store.state.missions.erros || 0;
-    return `
-  <div class="page">
-    ${appHeader('revisao')}
-    <main class="wrap">
+    const items = Store.reviewItems(), st = Pages.revisao.st;
+    const done = Store.state.missions.erros, nSaved = Object.keys(Store.state.saved).filter(id => Store.byId(id)).length;
+    const head = `
       <section class="p-head">
         <div>
           <p class="eyebrow" data-a>Revisão${SEP}${dateLong}</p>
           <h1 class="p-title serif" data-split>O que revisar <em>hoje?</em></h1>
         </div>
         <a href="#/desempenho" class="btn btn-dark" style="width:219px;margin-bottom:8px" data-a>Ver desempenho ${ARR}</a>
-      </section>
-
+      </section>`;
+    if (!items.length) return `
+  <div class="page">
+    ${appHeader('revisao')}
+    <main class="wrap">
+      ${head}
       <section class="rev-banner" data-frame>
         <div class="navy-panel">
-          <p class="eyebrow">${top.d}${SEP}${top.e} erros</p>
-          <h2 class="serif">${top.t}</h2>
-          <p>Refaz cinco questões sobre as funções das organelas.</p>
-          <div class="acts"><a href="#/questoes" class="btn btn-navy">Revisar agora ${ARR}</a><span class="xp">+${Store.XP.revisao * 5} XP</span></div>
+          <p class="eyebrow">Revisão${SEP}nada pendente</p>
+          <h2 class="serif">Tudo em dia!</h2>
+          <p>Quando tu errar uma questão, ela vai aparecer aqui para revisar.</p>
+          <div class="acts"><button class="btn btn-navy" data-free>Resolver questões ${ARR}</button>${nSaved ? `<button class="btn btn-ghost-navy" data-saved>Questões salvas (${nSaved})</button>` : ''}</div>
+        </div>
+        <div class="tear-host rev-img" data-tearable>
+          <canvas class="tear" aria-hidden="true"></canvas>
+          <div class="kid" data-kid><img src="${IMG.comemora}" alt="Estudante comemorando" width="1100" height="1100"></div>
+        </div>
+      </section>
+    </main>
+    ${appFoot()}
+  </div>`;
+    const top = reviewGroups('cont').sort((a, b) => b.erros - a.erros || b.last - a.last)[0];
+    const plan = Math.min(5, top.n);
+    return `
+  <div class="page">
+    ${appHeader('revisao')}
+    <main class="wrap">
+      ${head}
+      <section class="rev-banner" data-frame>
+        <div class="navy-panel">
+          <p class="eyebrow">${esc(top.mat)}${SEP}${nn(top.n, 'questão pendente', 'questões pendentes')}</p>
+          <h2 class="serif">${esc(top.cont)}</h2>
+          <p>${nn(top.erros, 'erro', 'erros')} em ${nn(top.tries, 'tentativa', 'tentativas')}. Última em ${dm(top.last)}. Refaz ${plan === 1 ? 'a questão' : `as ${plan} questões`} que tu errou.</p>
+          <div class="acts"><button class="btn btn-navy" data-rev-mat="${esc(top.mat)}" data-rev-cont="${esc(top.cont)}">Revisar agora ${ARR}</button><span class="xp">+${Store.XP.revisao} XP por acerto</span></div>
         </div>
         <div class="tear-host rev-img" data-tearable>
           <canvas class="tear" aria-hidden="true"></canvas>
@@ -1462,12 +1675,20 @@ Pages.revisao = {
 
       <section class="card next-card">
         <div class="next-head">
-          <h2 class="h2 serif" data-a>Próximos assuntos</h2>
-          <div class="goal" data-a><div class="row"><span>Meta do dia</span><span>${done} de 5 erros revisados</span></div>${bar(done / 5)}</div>
+          <h2 class="h2 serif" data-a>Esperando revisão <small class="muted">${nn(items.length, 'questão', 'questões')}</small></h2>
+          <div class="goal" data-a><div class="row"><span>Meta do dia</span><span>${done} de 5 erros revisados</span></div>${bar(Math.min(1, done / 5))}</div>
         </div>
-        <ol class="next-list">
-          ${rest.map((r, i) => `<li data-a><span class="n">0${i + 2}</span><h3>${r.t}</h3><span class="d">${r.d}</span><span class="pill dif tone t-${DIF_TONE[r.dif]}">${r.dif}</span><span class="e">${r.e} erros</span><a href="#/questoes" class="link-ne"><span>Revisar</span>${NE}</a></li>`).join('')}
-        </ol>
+        <div class="rev-tools" data-a>
+          <div class="chips" role="group" aria-label="Agrupar por" data-by>${[['cont', 'Por conteúdo'], ['mat', 'Por disciplina']].map(([k, l]) => `<button class="chip${st.by === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>
+          <label class="select rev-sort"><span class="sr">Ordenar</span><select data-sort>${[['erros', 'Mais erros'], ['recente', 'Mais recentes'], ['tentativas', 'Mais tentativas'], ['nome', 'Disciplina']].map(([k, l]) => `<option value="${k}"${st.sort === k ? ' selected' : ''}>${l}</option>`).join('')}</select>${CHEV}</label>
+        </div>
+        <ol class="next-list" data-list>${revRows(st)}</ol>
+        <div class="rev-more" data-a>
+          <button class="btn btn-blue" data-all>Revisar todas (${items.length > 10 ? '10 por vez' : items.length}) ${ARR}</button>
+          <button class="link-ne" data-wrong><span>Questões erradas</span>${NE}</button>
+          ${nSaved ? `<button class="link-ne" data-saved><span>Questões salvas (${nSaved})</span>${NE}</button>` : ''}
+        </div>
+        <p class="note">Uma questão sai daqui quando tu acerta ela de novo. A primeira tentativa continua no histórico e na taxa principal.</p>
       </section>
     </main>
     ${appFoot()}
@@ -1475,8 +1696,33 @@ Pages.revisao = {
   },
   mount(root, ctx) {
     ctx.scene(root.querySelector('.rev-img'), { mode: 1, paper: IMG.sky(), under: IMG.stars, zoom: 1.04, anchor: [.62, .5], fallbackBg: IMG.sky() });
+    const st = Pages.revisao.st, listEl = root.querySelector('[data-list]');
+    const repaint = () => { listEl.innerHTML = revRows(st); gsap.from(listEl.children, { autoAlpha: 0, y: 8, duration: .45, stagger: .03, ease: 'expo.out' }); ctx.refresh(); };
+    ctx.on(root.querySelector('[data-by]'), 'click', e => {
+      const b = e.target.closest('.chip'); if (!b || b.classList.contains('on')) return;
+      b.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+      st.by = b.dataset.v; repaint();
+    });
+    ctx.on(root.querySelector('[data-sort]'), 'change', e => { st.sort = e.target.value; repaint(); });
+    ctx.on(root, 'click', e => {
+      const r = e.target.closest('[data-rev-mat]');
+      if (r) return startSession(ctx, Sess.review(r.dataset.revMat, r.dataset.revCont || null), 'Essa revisão já está em dia');
+      if (e.target.closest('[data-all]')) return startSession(ctx, Sess.review(null, null, 10));
+      if (e.target.closest('[data-wrong]')) return startSession(ctx, Sess.wrong());
+      if (e.target.closest('[data-saved]')) return startSession(ctx, Sess.saved(), 'Nenhuma questão salva');
+      if (e.target.closest('[data-free]')) return startSession(ctx, Sess.free(true));
+    });
   },
 };
+function revRows(st) {
+  const open = new Set(Store.openSessions().filter(s => s.kind === 'revisao').map(s => s.key));
+  const g = reviewGroups(st.by);
+  const sorters = { erros: (a, b) => b.erros - a.erros || b.last - a.last, recente: (a, b) => b.last - a.last, tentativas: (a, b) => b.tries - a.tries, nome: (a, b) => MAT_ORDER.indexOf(a.mat) - MAT_ORDER.indexOf(b.mat) || String(a.cont).localeCompare(String(b.cont), 'pt-BR') };
+  return g.sort(sorters[st.sort] || sorters.erros).map((x, i) => {
+    const going = open.has(`rev:${x.mat}:${x.cont || '*'}`);
+    return `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(x.cont || x.mat)}${x.cont ? `<small>${esc(x.mat)}</small>` : ''}</h3><span class="d">última em ${dm(x.last)}</span><span class="pill dif tone t-${going ? 'blue' : 'orange'}">${going ? 'Em revisão' : 'Pendente'}</span><span class="e">${nn(x.n, 'questão', 'questões')} · ${nn(x.erros, 'erro', 'erros')} · ${nn(x.tries, 'tentativa', 'tentativas')}</span><button class="link-ne" data-rev-mat="${esc(x.mat)}" data-rev-cont="${esc(x.cont || '')}"><span>${going ? 'Continuar' : 'Revisar'}</span>${NE}</button></li>`;
+  }).join('');
+}
 
 window.Pages = Pages;
 window.ZIcons = { ARR, NE, GLYPH, CHECK, MOON, SUN, NAV, I, themeBtn };

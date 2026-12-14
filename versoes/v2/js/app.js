@@ -532,7 +532,62 @@ async function reward(events, from) {
     if (ev.leveled) { await wait(250); levelUp(ev.after); }
   }
 }
-Store.on(ev => { if (ev.type === 'reset' || ev.type === 'streak') syncLive(document, true); });
+Store.on(ev => {
+  if (ev.type === 'streak') syncLive(document, true);
+  if (ev.type === 'award') reward(ev.events, document.querySelector('[data-clock], .q-wrap, .a-head .avatar'));
+  if (ev.type === 'sync' || ev.type === 'day') remount();
+  if (ev.type === 'idle') askIdle();
+  if (ev.type === 'storage') storageNote(ev.ok);
+});
+
+/* another tab changed the data, or the day turned: the page is rebuilt in place, same scroll */
+function remount() {
+  if (!current || document.querySelector('.idle.on')) return;
+  const y = lenis ? lenis.scroll : scrollY;
+  unmount();
+  mount(current.name);
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+  ScrollTrigger.refresh();
+  enter(app, current.ctx, true);
+}
+
+/* long pause with a page of study open: the clock stops until the student says so */
+const idleEl = document.createElement('div');
+idleEl.className = 'idle';
+idleEl.setAttribute('role', 'dialog');
+idleEl.setAttribute('aria-modal', 'true');
+idleEl.setAttribute('aria-labelledby', 'idle-t');
+document.body.appendChild(idleEl);
+function askIdle() {
+  idleEl.innerHTML = `<div class="scrim"></div><div class="box">
+    <p class="eyebrow">Tempo pausado</p>
+    <h2 class="serif" id="idle-t">Ainda estudando?</h2>
+    <p>Faz um tempo que nada muda por aqui, então o relógio parou. O tempo parado não conta como estudo.</p>
+    <div class="acts"><button class="btn btn-blue" data-idle="go">Sim, continuar</button><button class="btn btn-dark" data-idle="stop">Pausar</button></div>
+  </div>`;
+  idleEl.classList.add('on');
+  gsap.fromTo(idleEl.querySelector('.box'), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'expo.out' });
+  setTimeout(() => { const b = idleEl.querySelector('.btn'); b && b.focus({ preventScroll: true }); }, 200);
+}
+idleEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-idle]');
+  if (!b) return;
+  if (b.dataset.idle === 'go') Store.clock.resume(); else { Store.clock.resume(); Store.clock.pause(); }
+  idleEl.classList.remove('on');
+  toast(b.dataset.idle === 'go' ? 'Tempo voltou a contar' : 'Tempo pausado');
+  document.querySelectorAll('[data-pause]').forEach(p => (p.textContent = Store.clock.paused ? (p.closest('.cad-time') ? 'Retomar' : 'Retomar tempo') : (p.closest('.cad-time') ? 'Pausar' : 'Pausar tempo')));
+});
+
+/* the browser refused to save: say it, once, and keep it on screen */
+const noteEl = document.createElement('div');
+noteEl.className = 'save-note';
+noteEl.setAttribute('role', 'alert');
+document.body.appendChild(noteEl);
+function storageNote(ok) {
+  noteEl.classList.toggle('on', !ok);
+  noteEl.textContent = ok ? '' : 'Este navegador não deixou salvar teu progresso (armazenamento cheio, bloqueado ou janela anônima). O que tu fizer agora fica só nesta aba e pode se perder ao fechar.';
+}
+if (!Store.canSave) storageNote(false);
 
 /* ═════════════ Router ═════════════ */
 let current = null;
@@ -565,7 +620,9 @@ function unmount() {
    (only the first load opens with the torn sky, in boot below) */
 function navigate() {
   const name = parse();
-  if (current && name === current.name) return;
+  const again = location.hash.includes('?');
+  if (again) history.replaceState(null, '', '#/' + name);
+  if (current && name === current.name && !again) return;
   closeMenu(true);
   unmount();
   scrollTop();
