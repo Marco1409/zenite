@@ -1,0 +1,32 @@
+/* ───────── Provas ───────── */
+.exam-banner{height:clamp(240px,19.2vw,277px);border-radius:var(--r-banner)}
+.exam-copy{position:absolute;left:61.8%;top:18%;z-index:2;color:#fff;pointer-events:none}
+.exam-copy .eyebrow{color:#fff}
+.exam-copy h2{margin-top:18px;font-size:clamp(36px,3.61vw,52px);line-height:1;letter-spacing:-.03em}
+.exam-copy p{margin-top:16px;font-size:18px}
+.exam-copy p i{font-style:normal;margin:0 .8em}
+.exam-copy .btn{margin-top:22px;width:170px;pointer-events:auto}
+.ed-card{margin-top:clamp(16px,1.5vw,22px)}
+.sort{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--muted);transition:color .3s}
+.sort:hover{color:var(--ink)}
+.sort svg{width:11px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .5s var(--ease-out)}
+.sort.asc svg{transform:rotate(180deg)}
+.ed-table{margin-top:30px}
+.ed-row{display:grid;grid-template-columns:170px 228px 230px 250px 1fr auto;align-items:center}
+.ed-th{font-size:12px;font-weight:500;letter-spacing:.16em;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ed-rows .ed-row{height:82px;border-bottom:1px solid var(--line);border-radius:10px;transition:background-color .4s var(--ease)}
+.ed-rows .ed-row:hover{background:var(--opt)}
+.ed-rows .ed-row:last-child{border-bottom:0}
+.ed-y{font-family:var(--serif);font-size:clamp(26px,2.3vw,33px);letter-spacing:-.02em;padding-left:2px}
+.ed-v{font-size:18px;font-weight:500}
+.ed-e{font-size:18px;color:var(--muted)}
+.ed-p{display:grid;grid-template-columns:1fr 54px;align-items:center;gap:14px;padding-right:40px}
+.ed-p .bar{height:4px}
+.ed-p .bar.done>i{background:var(--ok)}
+.ed-p span{text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+.ed-s{font-size:16px;color:var(--muted)}
+.ed-s.going{color:var(--meta)}
+.ed-s.done{color:var(--ok)}
+.ed-s small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.ed-rows .link-ne{gap:34px;padding-right:4px;min-width:130px;justify-content:space-between}
+

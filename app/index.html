@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zênite — Banco de questões da UFRGS e da PUCRS</title>
+<meta name="claude:search" content="Site de banco de questões de vestibular com provas antigas da UFRGS e da PUCRS, simulados, revisão e desempenho por matéria. A pessoa responde questões, ganha XP, sobe de nível e mantém uma sequência de dias. Visual de céu em papel rasgado com transições animadas e modo claro e escuro.">
+<meta name="description" content="Provas da UFRGS e da PUCRS, num céu só. Provas reais dos vestibulares 2026 e 2027, separadas por matéria e assunto, simulados e o teu desempenho em cada área.">
+<meta name="theme-color" content="#ffffff">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('zenite-theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/ceu.webp" as="image" crossorigin="anonymous">
+<link rel="stylesheet" href="vendor/lenis.css">
+<!-- estilos: a ordem dos arquivos É a cascata; não reordene -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/paginas/inicio.css">
+<link rel="stylesheet" href="css/paginas/perfil.css">
+<link rel="stylesheet" href="css/paginas/desempenho.css">
+<link rel="stylesheet" href="css/paginas/questoes.css">
+<link rel="stylesheet" href="css/paginas/provas.css">
+<link rel="stylesheet" href="css/paginas/simulados.css">
+<link rel="stylesheet" href="css/paginas/revisao.css">
+<link rel="stylesheet" href="css/efeitos.css">
+<link rel="stylesheet" href="css/paginas/caderno.css">
+<link rel="stylesheet" href="css/toast.css">
+<link rel="stylesheet" href="css/responsivo.css">
+<link rel="stylesheet" href="css/complementos.css">
+</head>
+<body>
+  <a class="sr" href="#app">Pular para o conteúdo</a>
+  <div id="app" class="app"></div>
+
+  <div class="veil on solid" id="veil" aria-hidden="true">
+    <canvas></canvas>
+    <div class="veil-mark">
+      <div class="logo"><svg class="glyph" viewBox="0 0 24 22"><path d="M2 21L12 2.6 22 21"/><circle cx="12" cy="15.6" r="2.2"/></svg><span>Zênite</span></div>
+      <div class="ld"><i></i></div>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" aria-label="Menu"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:40px;font:18px/1.5 Helvetica,Arial,sans-serif">O Zênite precisa de JavaScript ligado.</p></noscript>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <!-- scripts clássicos, nesta ordem: efeitos → banco → dados → componentes → serviços → páginas → núcleo -->
+  <script src="js/efeitos/tear.js"></script>
+  <script src="provas/banco.js"></script>
+  <script src="js/dados/catalogo.js"></script>
+  <script src="js/dados/store.js"></script>
+  <script src="js/componentes/base.js"></script>
+  <script src="js/servicos/sessoes.js"></script>
+  <script src="js/servicos/desempenho.js"></script>
+  <script src="js/paginas/landing.js"></script>
+  <script src="js/paginas/inicio.js"></script>
+  <script src="js/paginas/perfil.js"></script>
+  <script src="js/paginas/desempenho.js"></script>
+  <script src="js/paginas/questoes.js"></script>
+  <script src="js/paginas/provas.js"></script>
+  <script src="js/paginas/simulados.js"></script>
+  <script src="js/paginas/caderno.js"></script>
+  <script src="js/paginas/revisao.js"></script>
+  <script src="js/nucleo/app.js"></script>
+</body>
+</html>

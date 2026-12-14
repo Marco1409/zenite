@@ -1,0 +1,2516 @@
+{
+ "prova": {
+  "id": "pucrs-2027-verao",
+  "vestibular": "PUCRS",
+  "ano": 2027,
+  "edicao": "Verão",
+  "curso": "Medicina",
+  "data": "2026-12-05",
+  "titulo": "PUCRS Verão 2027 · Medicina",
+  "gabarito": "oficial"
+ },
+ "textos": {
+  "es-t1": {
+   "id": "es-t1",
+   "label": "Texto 1",
+   "lang": "es",
+   "lines": [
+    "Que Shakira encuentre un hueco en su agenda",
+    "no es tarea fácil. Sentarse a hablar con la cantante",
+    "colombiana de 49 años lleva meses de negociación.",
+    "Desde hace un año, y le quedan meses por delante,",
+    "está inmersa en una gira global que la ha llevado",
+    "por medio planeta con un centenar de conciertos,",
+    "hasta recaudar 420 millones de dólares (el tour más",
+    "taquillero, aseguran, de la historia de un artista en",
+    "español).",
+    "La colombiana tiene ganas de celebrar sus tres",
+    "décadas en los escenarios. Escribió las canciones",
+    "de su primer álbum, Pies descalzos, “a los 17 años”,",
+    "recuerda. Esa adolescente se habría quedado",
+    "boquiabierta al verla ahora, a los 49. “Pensé que ya",
+    "iba a estar tejiendo o haciendo cerámica”, ríe. “Pero",
+    "resulta que no y que este es el mejor momento. Hace",
+    "pocos años que aprendí a surfear, que me monté",
+    "en un monopatín por primera vez, y me encanta.",
+    "Ahora tengo una energía vital que antes no tenía y",
+    "una apreciación por la vida y por las cosas buenas",
+    "que pasan, porque ya me pasaron bastantes malas”,",
+    "afirma. “Uno cuando es más joven, quizás más",
+    "malcriado, está acostumbrado a que pasen solo cosas",
+    "buenas, no tolera las malas. Cuando te das cuenta de",
+    "que la vida está llena de noes, empiezas a disfrutar",
+    "de los síes. Aunque sean pocos, los disfrutas”.",
+    "Shakira ha llevado el español y lo latino por",
+    "todo el mundo. Sus letras, en gran parte escritas por",
+    "ella, y sus temas, que abarcan todos los géneros,",
+    "del rock al reguetón, la han colocado entre las 17",
+    "nominadas de este año para entrar en el Salón",
+    "de la Fama del Rock & Roll, que la califica como",
+    "“una de las artistas más exitosas y culturalmente",
+    "significativas de su generación”. Por ahora, solo hay",
+    "tres músicos de origen latino (Carlos Santana, Ritchie",
+    "Valens y Linda Ronstadt), pero sus canciones están",
+    "predominantemente en inglés. Eso hace ver el poder",
+    "de los temas en español de Shakira, cantados en",
+    "todo el mundo y por todas las edades. “Una de las",
+    "sorpresas más grandes que me llevo de esta gira, un",
+    "recorrido por todo mi repertorio musical, es que viene",
+    "un público intergeneracional”, explica. “Veo a niñas de",
+    "seis, siete años, a chicos y chicas, a adolescentes, y",
+    "luego a los padres, y a veces hasta a los padres de",
+    "los padres. Ya he visto alguna abuelita con las orejas",
+    "de la loba”, ríe.",
+    "Entonces, ¿qué le queda por hacer a Shakira",
+    "Isabel Mebarak Ripoll: “Tengo tantos sueños... El",
+    "primero es ver a mis hijos crecer y ser personas de",
+    "verdad”."
+   ],
+   "numbered": true,
+   "src": "Disponible en: https://elpais.com/mexico/2026-03-22/shakira-aprecio-la-vida-y-las-cosas-buenas-que-pasan-porque-ya-me-pasaron-bastantes-malas.html. Consultado el: 15 sept. 2026. (Adaptado)"
+  },
+  "es-t2": {
+   "id": "es-t2",
+   "label": "Texto 2",
+   "img": "provas/pucrs-2027-verao/es-t2.webp",
+   "lang": "es",
+   "lines": [
+    "El álbum “Las mujeres ya no lloran” ya rompió récords de ventas y se convirtió en el número uno en las preventas",
+    "entre sus seguidores. Son 16 canciones: ocho nuevas y un remix. Siete de la lista ya son conocidas, y es la primera",
+    "vez que la cantante lanza un disco en CD y en vinilo al mismo tiempo. “Shakira y sus canciones históricamente han",
+    "sido exitosas, independientemente de lo que las haya inspirado. El boom mediático de su divorcio y la novela que se",
+    "armó seguramente les dieron mayor eco y ruido a sus canciones, especialmente a la sesión 53 junto a Bizarrap, pero",
+    "detrás de eso hay una producción bien hecha”, dijo Alejandro Villalobos, director de radio. El famoso dicho que la propia",
+    "Shakira popularizó, que se refiere a que las mujeres facturan en lugar de llorar por lo que no tienen, le aplica a ella. Estas",
+    "ganancias no se deben únicamente a su talento y comercialización, sino también a que las letras de esas canciones que",
+    "llegaron luego de la crisis identifican a las mujeres y a las parejas de todo el mundo que atraviesan una situación similar."
+   ],
+   "numbered": true,
+   "src": "Disponible en: https://www.larepublica.co/ocio/las-cifras-detras-del-primer-album-de-shakira-en-siete-anos-3826661. Consultado el: 15 sept. 2026. (Adaptado)"
+  },
+  "en-t1": {
+   "id": "en-t1",
+   "label": "Text 1",
+   "lang": "en",
+   "title": "How the character of Count Dracula became a passionate lover",
+   "author": "Stanley Stepanic · February 2026",
+   "lines": [
+    "The Lord of Vampires. The King of the Undead.",
+    "The Supreme Lover. All refer to the immortal Count",
+    "Dracula, who originally appeared in Bram Stoker’s",
+    "1897 novel. But the character’s fame arose more",
+    "_____ his more than 200 cinematic resurrections,",
+    "beginning with “The Death of Dracula” in 1921 and,",
+    "more recently, in Luc Besson’s “Dracula,” which",
+    "premiered worldwide in February 2026. Besson’s",
+    "interpretation received particular attention for its focus",
+    "on personal passion. Originally titled “Dracula: A Love",
+    "Story,” the film features a protagonist who is not simply",
+    "a monster, but a lover. The New York Times called the",
+    "film “extravagantly silly” and described actor Caleb",
+    "Landry Jones’s portrayal of the classic monster as",
+    "“delightfully operatic: less villainous, more virtuoso",
+    "in love.”",
+    "Meanwhile, in London, Dracula as a lover is also the",
+    "subject of a new theatrical production by Cynthia",
+    "Erivo, in which she plays the Count and 22 other",
+    "characters. A more recent and smaller production",
+    "from Washington, D.C., titled “Dracula: A Comedy of",
+    "Terrors,” presents the Count in a similar light, albeit",
+    "with a hilariously divergent LGBTQ+ twist.",
+    "In other words, Dracula has come a long way since",
+    "his days as a lecherous and frightening old man, a",
+    "change that can be attributed, in part, to the evolution",
+    "of attitudes towards love, gender, and sexuality.",
+    "“Even his breath was foul.”",
+    "When Stoker first published “Dracula,” the character",
+    "appeared _____ the end of a long line of literary",
+    "vampires, from Lord Ruthven in John Polidori’s “The",
+    "Vampyre” (1819) to Sir Francis Varney in “Varney",
+    "the Vampire” (1845–1847). These vampires were",
+    "all decrepit, repulsive, and predatory old men, and",
+    "Stoker’s Count Dracula was no different. _____ the",
+    "novel, one character observes Dracula’s “rough”",
+    "hands, the “extraordinary pallor” of his skin, and",
+    "his “extremely pointed” ears; atop his “high, domed",
+    "forehead,” his hair grew “sparsely” on his head. Even",
+    "his “breath was foul.” Another character describes",
+    "Dracula as possessing “a rather unpleasant face,”",
+    "adding that he was “harsh and cruel.”",
+    "Shortly after, a made-for-TV movie, “Dracula,”",
+    "depicts Dracula’s search for his deceased wife. The",
+    "“search for a dead love” would become a central",
+    "theme in future films. For example, in Francis Ford",
+    "Coppola’s “Bram Stoker’s Dracula” (1992), viewers",
+    "discover that Dracula leaves Transylvania and goes",
+    "to England in search of the reincarnation of his dead",
+    "wife. The concept of a vampire yearning for a lost",
+    "love – especially one from a bygone era – marked a",
+    "significant evolution in vampire media.",
+    "In the 1970s comic book series “The Tomb of Dracula,”",
+    "the Count has a human wife named Domini; through",
+    "magical means, he even manages to conceive a child",
+    "with her. Thanks _____ their romance, he can now",
+    "“understand things like peace, rest, and love.”",
+    "Although Dracula as a lover is now such a tired cliché,",
+    "the ever-adaptable Count is also up for his traditional",
+    "frightening duties, most recently in Robert Eggers’s",
+    "“Nosferatu” (2024). Whether he’s a lover, a monster,",
+    "or both, Dracula represents the idea of the vampire",
+    "as a mirror of the human experience."
+   ],
+   "numbered": true,
+   "heads": [
+    28
+   ],
+   "src": "Source: https://theconversation.com/how-dracula-became-a-red-hot-lover-275789. Accessed on: May 5, 2026. (Adapted)"
+  },
+  "en-t2": {
+   "id": "en-t2",
+   "label": "Text 2",
+   "lang": "en",
+   "title": "From Page to Screen: How Media Adaptations Reframe Classic Literature for Contemporary Audiences",
+   "author": "Diya Abraham · Christ University, India",
+   "lines": [
+    "The transformation of classic literature into visual",
+    "media is one of the most dynamic developments in",
+    "contemporary culture. Once characterized by quiet,",
+    "solitary reading, these timeless narratives now reach",
+    "mass audiences through film and television, reshaping",
+    "to align with modern sensibilities. Adaptations act",
+    "as cultural bridges, reimagining literary works that",
+    "resonate with the values and concerns of today’s",
+    "society. _____, this process extends beyond simple",
+    "translation and involves creative reinterpretation,",
+    "offering fresh contexts that often diverge from",
+    "the original. This shift raises important questions",
+    "about fidelity to the source material, the role of",
+    "intertextuality, and the evolving relationship between",
+    "audience reception and cultural ideologies. In an era",
+    "dominated by visual media and digital technologies,",
+    "these adaptations challenged traditional notions of",
+    "authorship and authenticity. Streaming platforms",
+    "and social media have further democratized access,",
+    "bringing classic narratives to diverse audiences.",
+    "From a cultural studies perspective, adaptations are",
+    "not merely artistic endeavors, but cultural products",
+    "that reflect and shape societal values and ideologies.",
+    "Rooted in the work of Hall (1973) and Williams",
+    "(1978), this approach views adaptations as sites of",
+    "cultural negotiation where power structures, norms,",
+    "and ideologies are both contested and reaffirmed.",
+    "For instance, Hulu (2017) “The Handmaid’s Tale”",
+    "reframes Margaret Atwood’s 1985 novel to address",
+    "contemporary issues such as gender and reproductive",
+    "rights in the context of movements, such as #MeToo.",
+    "Similarly, adaptations of Dickens’s (1998) “Great",
+    "Expectations” critique modern economic inequality",
+    "and social stratification, paralleling the original",
+    "novel’s critique of Victorian class structures. These",
+    "examples highlight how adaptations engage with",
+    "modern social concerns, _____ drawing on classic",
+    "literature as a framework for exploring contemporary",
+    "issues. One of the most significant ways adaptations",
+    "reframe classic literature is through the lens of",
+    "1990s cultural and social dynamics. For example,",
+    "many modern adaptations of Shakespeare’s works",
+    "reinterpret the themes of power, identity, and morality",
+    "to address current issues such as mental health,",
+    "race relations, and gender dynamics. Luhrmann’s",
+    "(1996) “Romeo and Juliet” maintains the original",
+    "Shakespearean language but places the narrative in",
+    "a hyper-modern, visually striking world that appeals to",
+    "younger generations while preserving the core of the",
+    "tragedy. _____, recent adaptations of Jane Austen’s",
+    "novels have become platforms for addressing modern",
+    "concerns regarding women’s autonomy and agency.",
+    "The 2020 film adaptation of “Emma” highlights its",
+    "heroine’s navigation of class dynamics and personal",
+    "growth with an eye towards feminist interpretations,",
+    "making the story not only a romantic comedy, but",
+    "also a critique of the societal expectations of women.",
+    "These adaptations do more than replicate the source",
+    "material; they invite contemporary audiences to",
+    "engage with the text in new ways, allowing the stories",
+    "to resonate across generations and sociopolitical",
+    "landscapes."
+   ],
+   "numbered": true,
+   "src": "Source: ABRAHAM, D. From Page to Screen: How Media Adaptations Reframe Classic Literature for Contemporary Audiences. Media and Intercultural Communication: A Multidisciplinary Journal, v. 3, n. 1, p. 83–96, 2025. Accessed on: May 5, 2026. (Adapted)"
+  },
+  "pt-t1": {
+   "id": "pt-t1",
+   "label": "Texto 1",
+   "title": "A respeito da impressão de realidade no cinema",
+   "lines": [
+    "Na época em que o cinema era algo novo e",
+    "espantoso, em que o simples fato de existir o cinema",
+    "já era um problema, a literatura sobre ele tendia para",
+    "um tom teórico e decisivo. Hoje, há quem ache graça",
+    "nesse tipo de literatura ou acredite mais ou menos",
+    "explicitamente que a crítica dos filmes individualmente",
+    "tratados esgota tudo o que se possa dizer sobre o",
+    "cinema. Sem dúvida, a crítica dos filmes – ou melhor,",
+    "sua análise – constitui tarefa essencial: é através da",
+    "reflexão sobre os filmes de que gostamos (ou de que",
+    "não gostamos…) que conseguimos alcançar numero-",
+    "sas verdades referentes _____ arte do filme em geral.",
+    "Mas existem outras abordagens. O cinema é assunto",
+    "amplo para o qual _____ mais de uma via de acesso.",
+    "Considerando globalmente, o cinema é antes de mais",
+    "nada um fato, e enquanto tal ele coloca problemas",
+    "para a psicologia da percepção e do conhecimento,",
+    "para a estética teórica, para a sociologia dos públicos,",
+    "para a semiologia geral. Qualquer filme, bom ou ruim,",
+    "é em primeiro lugar uma peça de cinema, no sentido",
+    "em que se fala de uma peça de música. Enquanto fato",
+    "antropológico, o cinema apresenta uma certa quanti-",
+    "dade de contornos, de figuras e de estruturas estáveis,",
+    "que merecem ser estudadas diretamente. _____ todo",
+    "momento, vemos o fato fílmico ser considerado, na sua",
+    "realidade mais geral, como coisa natural e óbvia; e no",
+    "entanto ainda há tanta coisa por dizer a respeito…; é",
+    "do espanto diante do cinema, como diz Edgar Morin,",
+    "que nasceram algumas obras das mais ricas dentre",
+    "as consagradas _____ sétima arte.",
+    "De todos esses problemas de teoria do filme,",
+    "um dos mais importantes é o da impressão de rea-",
+    "lidade vivida pelo espectador diante dele. Mais do",
+    "que o romance, mais do que a peça de teatro, mais",
+    "do que o quadro do pintor figurativo, o filme nos dá o",
+    "sentimento de estarmos assistindo diretamente a um",
+    "espetáculo quase real. Desencadeia no espectador",
+    "um processo ao mesmo tempo perceptivo e afetivo",
+    "de “participação”, conquista de imediato uma espécie",
+    "de credibilidade – não total, é claro, mas mais forte do",
+    "que em outras áreas –, encontra o meio de se dirigir",
+    "à gente no tom da evidência, como que usando o",
+    "convincente “É assim”, alcança sem dificuldade um",
+    "tipo de enunciado que o linguista qualificaria de ple-",
+    "namente afirmativo e que, além do mais, consegue",
+    "ser levado em geral _____ sério. Há um modo fílmico",
+    "da presença, o qual é amplamente crível. Este “ar de",
+    "realidade”, este domínio tão direto sobre a percepção",
+    "têm o poder de deslocar multidões, que são bem me-",
+    "nores para assistir à última estreia teatral ou comprar",
+    "o último romance.",
+    "Se o cinema escapa, pelo menos em grande",
+    "parte, ao profundo divórcio contemporâneo entre a",
+    "arte viva e o público, se o cineasta ainda pode se dar",
+    "ao luxo de falar a outros que não seus amigos (ou que",
+    "poderiam sê-lo), é porque existe no domínio fílmico o",
+    "segredo de uma presença e de uma proximidade que",
+    "aglomera o grande público e consegue lotar mais ou",
+    "menos as salas. Reencontramos aqui a impressão de",
+    "realidade, fenômeno de muitas consequências estéti-",
+    "cas, mas cujos fundamentos são sobretudo psicológi-",
+    "cos. Esse sentimento tão direto de credibilidade vale",
+    "tanto para os filmes insólitos ou maravilhosos como",
+    "para os filmes “realistas”. Uma obra fantástica só é",
+    "fantástica se convencer (senão é apenas ridícula), e a",
+    "eficácia do irrealismo no cinema provém do fato de que",
+    "o irreal aparece como atualizado e apresenta-se aos",
+    "olhos com a aparência de um acontecimento, e não",
+    "como uma ilustração aceitável de algum processo ex-",
+    "traordinário que tivesse simplesmente sido inventado."
+   ],
+   "numbered": true,
+   "src": "METZ, Christian. A significação no cinema. Trad. Jean-Claude Bernardet. Debates, n. 54. São Paulo: Perspectiva, 2014, p. 15-17. (Adaptado)"
+  },
+  "pt-t2": {
+   "id": "pt-t2",
+   "label": "Texto 2",
+   "title": "A crítica de cinema hoje",
+   "lines": [
+    "Num momento em que o cinema nacional surfa",
+    "a boa onda do reconhecimento nas premiações in-",
+    "ternacionais, com direito a múltiplas nomeações ao",
+    "Oscar, incluindo duas indicações consecutivas na",
+    "categoria principal de melhor filme, ganha importância",
+    "a discussão sobre a qualidade do debate que come-",
+    "ça assim que as luzes se acendem na sala escura.",
+    "Enquanto isso, as redes sociais misturam e colocam",
+    "num suposto pé de igualdade reações vindas de es-",
+    "pectadores que partem de diferentes relações com o",
+    "cinema, desde o consumidor ocasional até aqueles",
+    "que fazem da análise embasada seu ofício, cultivado",
+    "por anos de estudo e preparação. As fronteiras que",
+    "separam espectador, produtor de conteúdo e crítico",
+    "profissional nunca estiveram tão embaralhadas.",
+    "Como lembra a jornalista, crítica de cinema e",
+    "apresentadora Barbara Demerov, “é preciso diferen-",
+    "ciar análise de indicação. Uma crítica em vídeo de",
+    "cinco minutos não se equivale a um story no Instagram",
+    "comentando a estreia mais aguardada da semana.",
+    "Sem entrar no mérito da relevância de cada formato,",
+    "é nesse ponto que as figuras do crítico e do criador",
+    "de conteúdo podem parecer semelhantes… Mas não",
+    "são”. No mês em que o Brasil pode conquistar mais",
+    "uma estatueta dourada em Hollywood, Marcel Vieira",
+    "e Barbara Demerov analisam, na seção Em Pauta, os",
+    "desafios atuais da crítica de cinema diante do ritmo",
+    "imposto pela internet e reforçam a importância do",
+    "tempo para a reflexão aprofundada sobre a produção",
+    "audiovisual."
+   ],
+   "numbered": true,
+   "src": "Disponível em: https://www.sescsp.org.br/editorial/a-critica-de-cinema-hoje/Acesso em: 15 jun. 2026. (Adaptado)"
+  },
+  "pt-t3": {
+   "id": "pt-t3",
+   "label": "Texto 3",
+   "title": "Curta de cineasta gaúcho feito com inteligência artificial é finalista em festival internacional",
+   "author": "Guilherme Freling",
+   "lines": [
+    "Um curta-metragem codirigido pelo gaúcho Lu-",
+    "cas Levitan é finalista do Runway IA Festival, evento",
+    "dedicado a produções de cinema, design, moda,",
+    "publicidade e jogos que utilizam inteligência artificial.",
+    "O curta Little Mes (“Pequenos eus”, em tradução",
+    "livre) explora diferentes possibilidades da nossa vida.",
+    "O protagonista Marlo é apresentado em diferentes",
+    "versões, caso ele tivesse tomado outras decisões ao",
+    "longo de sua trajetória.",
+    "Conforme o diretor, o filme foi produzido com",
+    "rascunhos feitos manualmente. Esses desenhos foram",
+    "transformados em imagens estáticas digitais e depois",
+    "animadas com ferramentas de IA do Google, da Higgs-",
+    "field e da própria Runway. Na avaliação de Levitan, o",
+    "uso dessas ferramentas expandiu as possibilidades",
+    "de executar ideias.",
+    "‒ A IA foi algo que sempre me interessou como",
+    "veículo de expressão da criatividade. Sempre tive di-",
+    "ficuldade para fazer o processo de produção, então vi",
+    "como uma oportunidade de explorar as imagens que",
+    "vieram na minha cabeça ‒ diz ele, que mora na Eu-",
+    "ropa há 21 anos trabalhando como artista multimídia,",
+    "ilustrador e publicitário.",
+    "Ao longo da execução do projeto, ele se deparou",
+    "com dilemas contemporâneos do uso dessa tecno-",
+    "logia. Boa parte dos sistemas de IA generativa, por",
+    "exemplo, é treinada com dados e obras preexistentes,",
+    "informações normalmente protegidas por direitos au-",
+    "torais. Para Lucas, porém, esse ainda é o momento",
+    "de experimentação.",
+    "‒ Tenho ciência de que meus trabalhos anteriores",
+    "também vêm alimentando os bancos de dados. Vejo",
+    "isso com senso crítico. Mas decidi que a adaptação",
+    "e o experimento eram mais importantes. Sou a favor",
+    "de que, no futuro, exista um certo cuidado e conside-",
+    "ração sobre todos os artistas que estão criando algo",
+    "com IA ‒ defende.",
+    "Com o filme pronto e depois de explorar parte",
+    "dessas tecnologias, ele está empolgado:",
+    "‒ Sei dos problemas que a IA está gerando para",
+    "a indústria, mas não vi solução senão entrar e come-",
+    "çar a explorar. Poder passar da imaginação para a",
+    "execução é incrível. Poder sonhar e realizar. Sem IA,",
+    "talvez eu não tivesse tempo para fazer."
+   ],
+   "numbered": true,
+   "src": "Disponível em: https://gauchazh.clicrbs.com.br/colunistas/juliana-bublitz/noticia/2026/05/curta-de-cineasta-gaucho-feito-com-inteligencia-artificial-e-finalista-em-festival-internacional-cmpfiatds01nc0135yivxsshd.html. Acesso em: 15 jun. 2026. (Adaptado)"
+  },
+  "lit-qb": {
+   "id": "lit-qb",
+   "label": "Quincas Borba",
+   "intro": "Trecho do capítulo IV do romance Quincas Borba (1891), de Machado de Assis (1839-1908).",
+   "lines": [
+    "Este Quincas Borba, se acaso me fizeste o favor",
+    "de ler as Memórias póstumas de Brás Cubas, é aquele",
+    "mesmo náufrago da existência, que ali aparece, mendigo,",
+    "herdeiro inopinado, e inventor de uma filosofia. Aqui o tens",
+    "agora em Barbacena. Logo que chegou, enamorou-se de",
+    "uma viúva, senhora de condição mediana e parcos meios",
+    "de vida, mas, tão acanhada, que os suspiros do namorado",
+    "ficavam sem eco. Chamava-se Maria da Piedade. Um",
+    "irmão dela, que é o presente Rubião, fez todo o possível",
+    "para casá-los. Piedade resistiu, um pleuris a levou.",
+    "Foi esse trechozinho de romance que ligou os dois",
+    "homens. Saberia Rubião que o nosso Quincas Borba",
+    "trazia aquele grãozinho de sandice, que um médico supôs",
+    "achar-lhe? Seguramente, não; tinha-o por homem esqui-",
+    "sito. É, todavia, certo que o grãozinho não se despegou",
+    "do cérebro de Quincas Borba, nem antes, nem depois da",
+    "moléstia que lentamente o comeu. Quincas Borba tivera",
+    "ali alguns parentes, mortos já agora em 1867; o último",
+    "foi o tio que o deixou por herdeiro de seus bens. Rubião",
+    "ficou sendo o único amigo do filósofo. Regia então uma",
+    "escola de meninos, que fechou para tratar do enfermo.",
+    "Antes de professor, metera ombros a algumas empresas,",
+    "que foram a pique.",
+    "Durou o cargo de enfermeiro mais de cinco meses,",
+    "perto de seis. Era real o desvelo de Rubião, paciente,",
+    "risonho, múltiplo, ouvindo as ordens do médico, dando",
+    "os remédios às horas marcadas, saindo a passeio com",
+    "o doente, sem esquecer nada, nem o serviço da casa,",
+    "nem a leitura dos jornais, logo que chegava a mala da",
+    "Corte ou a de Ouro Preto."
+   ],
+   "numbered": false,
+   "src": "ASSIS, Machado de. Quincas Borba. São Paulo: Saraiva, 2009. p. 16-17."
+  }
+ },
+ "questoes": [
+  {
+   "id": "pucrs-2027-verao-es1",
+   "n": 1,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere las afirmaciones a continuación e indique V (verdadero) o F (falso).\n( ) La agenda de Shakira está ocupada por una gira mundial que comenzó hace aproximadamente un año y continuará durante algunos meses más.\n( ) Al recordar cuando tenía 17 años, Shakira afirma que ya imaginaba que a los 49 seguiría dando conciertos.\n( ) Según la cantante, las experiencias difíciles la ayudaron a valorar más los acontecimientos positivos.\n( ) El público de la gira incluye a niños, adolescentes, padres e incluso abuelos.\n( ) Shakira afirma que su sueño principal ahora es entrar al Salón de la Fama del Rock & Roll.\nLa secuencia correcta, de arriba abajo, es"
+    }
+   ],
+   "alternativas": [
+    "V – V – F – V – F",
+    "V – F – V – V – F",
+    "F – F – V – F – V",
+    "F – V – F – F – V"
+   ],
+   "resposta": 1,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es2",
+   "n": 2,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "En la reflexión “Cuando te das cuenta de que la vida está llena de noes, empiezas a disfrutar de los síes” (líneas 24 a 26), Shakira sugiere que"
+    }
+   ],
+   "alternativas": [
+    "los buenos momentos dejan de existir con el paso de los años para las personas mayores.",
+    "es necesario saber rechazar las oportunidades que surgen para alcanzar la felicidad.",
+    "las personas jóvenes, en general, enfrentan más dificultades que las mayores.",
+    "las experiencias difíciles pueden hacer que se valoren más los buenos momentos."
+   ],
+   "resposta": 3,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es3",
+   "n": 3,
+   "materia": "Espanhol",
+   "conteudo": "Gramática",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "En el fragmento “la han colocado entre las 17 nominadas” (líneas 30 y 31), el pronombre “la” hace referencia a"
+    }
+   ],
+   "alternativas": [
+    "la gira.",
+    "la vida.",
+    "Shakira.",
+    "la historia."
+   ],
+   "resposta": 2,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es4",
+   "n": 4,
+   "materia": "Espanhol",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "En el contexto en que se emplean, las palabras “hueco” (línea 01) y “recaudar” (línea 07) corresponden, respectivamente, en portugués, a ________ y ________."
+    }
+   ],
+   "alternativas": [
+    "intervalo – economizar",
+    "compromisso – faturar",
+    "espaço – arrecadar",
+    "horário – investir"
+   ],
+   "resposta": 2,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es5",
+   "n": 5,
+   "materia": "Espanhol",
+   "conteudo": "Gramática",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere las afirmaciones a continuación.\nI. En “Pensé que ya iba a estar tejiendo o haciendo cerámica” (líneas 14 y 15), las formas verbales “tejiendo” y “haciendo” expresan acciones concebidas como en desarrollo en relación con un momento futuro desde la perspectiva del pasado.\nII. En “Uno cuando es más joven [...] está acostumbrado a que pasen solo cosas buenas” (líneas 22 a 24), el término “uno” se refiere de manera general a cualquier persona.\nIII. En “Shakira ha llevado el español y lo latino por todo el mundo” (líneas 27 y 28), el término “lo” sustantiva el adjetivo “latino”.\nEstá(n) correcta(s)"
+    }
+   ],
+   "alternativas": [
+    "II, solamente.",
+    "I y III, solamente.",
+    "II y III, solamente.",
+    "I, II y III."
+   ],
+   "resposta": 3,
+   "dif": "Difícil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es6",
+   "n": 6,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Según el texto, el éxito reciente de Shakira se explica por"
+    }
+   ],
+   "alternativas": [
+    "la combinación de la exposición mediática, la calidad de producción y la identificación del público con sus canciones.",
+    "la decisión de convertir todas sus experiencias personales en canciones sobre relaciones amorosas.",
+    "la repercusión de su divorcio, principal responsable del triunfo comercial de sus canciones.",
+    "el lanzamiento simultáneo del álbum en CD y en vinilo, que duplicó sus ventas."
+   ],
+   "resposta": 0,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es7",
+   "n": 7,
+   "materia": "Espanhol",
+   "conteudo": "Gramática",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "En “Así se han venido comportando las cifras de Shakira” (título de la infografía), la construcción “se han venido comportando” expresa una acción que"
+    }
+   ],
+   "alternativas": [
+    "ocurrió una única vez en el pasado.",
+    "comenzará a realizarse en el futuro.",
+    "depende de una condición para realizarse.",
+    "se desarrolla progresivamente a lo largo del tiempo."
+   ],
+   "resposta": 3,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es8",
+   "n": 8,
+   "materia": "Espanhol",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "La expresión “4.600 millones” (en el apartado Las cifras del desamor), presente en el texto, corresponde en portugués a"
+    }
+   ],
+   "alternativas": [
+    "quatro bilhões e seiscentos milhões.",
+    "quatrocentos e sessenta milhões.",
+    "quatro milhões e seiscentos mil.",
+    "quarenta e seis bilhões."
+   ],
+   "resposta": 0,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es9",
+   "n": 9,
+   "materia": "Espanhol",
+   "conteudo": "Gramática",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considerando el uso de las preposiciones en el texto, señale la única alternativa en la que la relación expresada NO está correctamente identificada."
+    }
+   ],
+   "alternativas": [
+    "En “las canciones del desamor” (en el apartado Número de reproducciones…), “de” expresa una relación de contenido o temática.",
+    "En “al primer trimestre” (en el apartado Las cifras del desamor), “a” indica la dirección de un movimiento.",
+    "En “por cada reproducción” (en el apartado ¿Cuánto pagan…), “por” establece una relación distributiva.",
+    "En “125 millones de álbumes” (en el apartado Cifras musicales), “de” relaciona la cantidad expresada con aquello que se cuantifica."
+   ],
+   "resposta": 1,
+   "dif": "Difícil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-es10",
+   "n": 10,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t1",
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere las afirmaciones a continuación.\nI. Los textos 1 y 2 muestran que el éxito de Shakira no se limita a acontecimientos recientes de su vida personal, sino que también se relaciona con su trayectoria artística.\nII. Mientras el texto 1 destaca el alcance internacional e intergeneracional de la música de Shakira, el texto 2 señala que la repercusión mediática de su vida amplificó el éxito de algunas canciones, sin ser esta la única causa.\nIII. En el texto 1, las declaraciones de Shakira se incorporan predominantemente mediante el discurso directo, marcado por el uso de comillas y, en algunos casos, acompañado de verbos que introducen o comentan sus palabras.\nIV. En el texto 2, la declaración de Alejandro Villalobos (líneas 03 a 06) se da a través de discurso indirecto.\nEstán correctas"
+    }
+   ],
+   "alternativas": [
+    "I y II, solamente.",
+    "III y IV, solamente.",
+    "I, II y III, solamente.",
+    "I, II, III y IV."
+   ],
+   "resposta": 2,
+   "dif": "Difícil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2027-verao-en1",
+   "n": 1,
+   "materia": "Inglês",
+   "conteudo": "Gramática",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "The four missing prepositions from the text are, respectively:"
+    }
+   ],
+   "alternativas": [
+    "from – at – In – to",
+    "from – in – On – to",
+    "of – in – On – for",
+    "of – at – In – into"
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en2",
+   "n": 2,
+   "materia": "Inglês",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Which statement about the text is INCORRECT?"
+    }
+   ],
+   "alternativas": [
+    "The public’s view of Dracula as an ill-fated hero would only begin in the 20th century.",
+    "Director Robert Eggers’s “Nosferatu” might revive the primal dread of Stoker’s original story.",
+    "Luc Besson’s “Dracula” was critically acclaimed, as Caleb Landry Jones’s rendition of the main character was considered an understated tragic figure.",
+    "The evolution of Dracula as a character, from a monster to a romantic figure, stems from additional interpretations of the main character’s longing for a lost loved one."
+   ],
+   "resposta": 2,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en3",
+   "n": 3,
+   "materia": "Inglês",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Which word or phrase could replace the word “albeit” (line 22) without changing its meaning or the sentence structure?"
+    }
+   ],
+   "alternativas": [
+    "yet",
+    "however",
+    "furthermore",
+    "for instance"
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en4",
+   "n": 4,
+   "materia": "Inglês",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Consider the words below: lecherous (line 25) pallor (line 37) sparsely (line 39) bygone (line 51)\nChoose the alternative that presents the top-down order of the words with similar meanings, as they are used in the text:"
+    }
+   ],
+   "alternativas": [
+    "grotesque – pallidness – awkwardly – unimportant",
+    "lascivious – paleness – scantily – departed",
+    "frightening – pallid – meagerly – former",
+    "lewd – bloodlessness – fully – ancient"
+   ],
+   "resposta": 1,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en5",
+   "n": 5,
+   "materia": "Inglês",
+   "conteudo": "Gramática",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "__________ can substitute __________ without changing the meaning or the structure of the sentence from the text.\nMark true (T) or false (F) to the possible answers that fill the blanks.\n( ) “that” ‒ “who” (line 03)\n( ) “that” ‒ “who” (line 11)\n( ) “that” ‒ “in which” (line 19)\n( ) “which” ‒ “that” (line 26)\nThe top-down order of the answers is"
+    }
+   ],
+   "alternativas": [
+    "F – T – F – T",
+    "F – F – T – T",
+    "T – T – F – F",
+    "T – F – T – F"
+   ],
+   "resposta": 0,
+   "dif": "Difícil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en6",
+   "n": 6,
+   "materia": "Inglês",
+   "conteudo": "Gramática",
+   "texto": [
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "The three missing words or phrases from the text are, respectively:"
+    }
+   ],
+   "alternativas": [
+    "Despite – as – Likewise",
+    "However – while – Similarly",
+    "Although – meanwhile – For instance",
+    "Notwithstanding – whilst – Uniformly"
+   ],
+   "resposta": 1,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en7",
+   "n": 7,
+   "materia": "Inglês",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Consider the statements below.\nI. The text discusses how visual media adaptations of literary classics now reach a wider audience than reading once did.\nII. The text highlights that as adaptations reinterpret the original story through the lens of contemporaneity, the question of authorship becomes blurry.\nIII. The text argues that the adaptations of the works of Margaret Atwood and Jane Austen tackle the same modern issues lived by women in western society.\nThe correct statement(s) is/are only"
+    }
+   ],
+   "alternativas": [
+    "II.",
+    "III.",
+    "I and II.",
+    "II and III."
+   ],
+   "resposta": 2,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en8",
+   "n": 8,
+   "materia": "Inglês",
+   "conteudo": "Gramática",
+   "texto": [
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Consider the sentence below: “Streaming platforms and social media have further democratized access, bringing classic narratives to diverse audiences.” (lines 18 to 20)\nWhat alternative has the correct PASSIVE VOICE transformation from the original sentence?"
+    }
+   ],
+   "alternativas": [
+    "Diverse audiences have been democratized for access to streaming platforms and social media.",
+    "Diverse audiences have been democratized by access to streaming platforms and social media.",
+    "Access has been further democratized for streaming platforms and social media, bringing narratives to diverse audiences.",
+    "Access has been further democratized by streaming platforms and social media, bringing narratives to diverse audiences."
+   ],
+   "resposta": 3,
+   "dif": "Fácil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en9",
+   "n": 9,
+   "materia": "Inglês",
+   "conteudo": "Gramática",
+   "texto": [
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Consider the following excerpt: “[…] making the story not only a romantic comedy, but also a critique of the societal expectations of women.” (lines 56-57)\nNow consider the possible ways of rewriting the excerpt.\nI. [...] not only making the story a romantic comedy, but also making it a critique of the societal expectations of women.\nII. [...] making not only the story a romantic comedy, but also not a critique of the societal expectations of women.\nIII. [...] not only making the story a romantic comedy, but also a critique of the societal expectations from women.\nThe item(s) that can replace the excerpt without changing its meaning is/are only"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "II.",
+    "I and III.",
+    "II and III."
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-en10",
+   "n": 10,
+   "materia": "Inglês",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "en-t1",
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Consider the statements about texts 1 and 2.\nI. While text 1 argues that the numerous adaptations of Dracula have distanced the character from Bram Stoker’s original conception, text 2 makes a point that adaptations can be seen as a starting point for discussing modern issues and the status quo.\nII. Although the author of text 1 concedes that Dracula mirrors the human experience of tragic love, they praise the return of Dracula’s origins in the latest adaptation of director Robert Eggers.\nIII. According to the authors in text 2, the works of Shakespeare have been adapted and reinterpreted to address not only philosophical themes, but also modern issues of psychological and emotional wellness.\nThe correct statements are"
+    }
+   ],
+   "alternativas": [
+    "I and II, only.",
+    "I and III, only.",
+    "II and III, only.",
+    "I, II and III."
+   ],
+   "resposta": 1,
+   "dif": "Difícil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2027-verao-11",
+   "n": 11,
+   "materia": "Matemática",
+   "conteudo": "Funções logarítmicas",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a função desenhada a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q11.webp"
+    },
+    {
+     "t": "p",
+     "x": "Assinale a única alternativa que apresenta uma possível expressão matemática para essa função."
+    }
+   ],
+   "alternativas": [
+    "f(x) = log<sub>2</sub>(x + 2) + 1",
+    "f(x) = log<sub>2</sub>(x − 2) + 1",
+    "f(x) = log<sub>2</sub>(x + 2) − 1",
+    "f(x) = log<sub>2</sub>(x − 2) − 1"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-12",
+   "n": 12,
+   "materia": "Matemática",
+   "conteudo": "Probabilidade",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Uma caixa possui <b>N</b> bolas brancas e <b>N</b> bolas pretas, com <b>N &gt; 3</b>. Foi solicitado que um sistema de IA contasse essas bolas e estimasse a probabilidade de, ao escolher aleatoriamente três dessas bolas, todas serem pretas. A resposta da IA foi uma probabilidade de 11%. Com base nesses dados, o valor aproximado de <b>N</b> é"
+    }
+   ],
+   "alternativas": [
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-13",
+   "n": 13,
+   "materia": "Matemática",
+   "conteudo": "Estatística e porcentagem",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A equipe de análise de dados de certa universidade apresentou, para os dois cursos mais concorridos da instituição, os percentuais de aprovação e de matrícula em relação ao número de inscritos no vestibular, em cada curso, conforme o gráfico a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q13.webp"
+    },
+    {
+     "t": "p",
+     "x": "Sabendo-se que 72 dos candidatos aprovados no curso de Medicina e 56 dos candidatos aprovados no curso de Psicologia efetivaram a matrícula, analise as seguintes afirmações:\nI. Houve mais inscritos no vestibular para Medicina do que inscritos no vestibular para Psicologia.\nII. Houve mais candidatos aprovados no curso de Medicina do que inscritos no vestibular para Psicologia.\nIII. Houve mais candidatos aprovados no vestibular para Psicologia do que matriculados em Medicina.\nEstão corretas as afirmativas:"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-14",
+   "n": 14,
+   "materia": "Matemática",
+   "conteudo": "Polinômios",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Um polinômio do quinto grau em <i>x</i> tem raízes iguais a 3, 2, 1, −1 e −2. Sabendo que o coeficiente de <i>x</i><sup>4</sup> é igual a 12, o valor do coeficiente independente é"
+    }
+   ],
+   "alternativas": [
+    "−48",
+    "−12",
+    "12",
+    "48"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-15",
+   "n": 15,
+   "materia": "Matemática",
+   "conteudo": "Geometria plana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A diferença entre os lados de um determinado retângulo é igual a três unidades. Em cada lado diferente desse retângulo foi desenhado um quadrado, conforme a imagem que segue."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q15.webp"
+    },
+    {
+     "t": "p",
+     "x": "(Observação: as figuras geométricas são meramente ilustrativas, não seguindo as dimensões mencionadas na questão.)\nConsiderando que a diferença entre as áreas dos dois quadrados é de 15 unidades, qual é o perímetro do retângulo?"
+    }
+   ],
+   "alternativas": [
+    "14",
+    "12",
+    "10",
+    "8"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-16",
+   "n": 16,
+   "materia": "Matemática",
+   "conteudo": "Progressões",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em um ambiente com aceleração da gravidade constante, uma bola de borracha é deixada cair de uma altura <i>h</i>. Ao bater no solo, a bola sobe verticalmente 2/3 de <i>h</i>. Depois disso, ela cai novamente no mesmo ponto e volta a subir 2/3 da altura anteriormente alcançada, e assim sucessivamente. A distância vertical total percorrida pela bola, considerando que o seu movimento continue infinitamente, é igual a"
+    }
+   ],
+   "alternativas": [
+    "2<i>h</i>",
+    "3<i>h</i>",
+    "4<i>h</i>",
+    "5<i>h</i>"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-17",
+   "n": 17,
+   "materia": "Matemática",
+   "conteudo": "Trigonometria",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Duas embarcações, Azul e Vermelha, disputam uma competição saindo de um ponto <b>A</b> até um ponto <b>B</b>, numa distância de 50 km. A embarcação Vermelha decide seguir em linha reta direto do ponto <b>A</b> para o ponto <b>B</b>, contra o vento, a uma velocidade constante de 25 km/h. A embarcação Azul, por sua vez, viaja na velocidade constante de 30 km/h, em um ângulo de 45º em relação ao segmento <b>AB</b>, por 40 minutos, então vira em direção ao ponto <b>B</b>, percorrendo a distância restante na velocidade constante de 30 km/h."
+    },
+    {
+     "t": "p",
+     "x": "Com base nesses dados, conclui-se que a embarcação Azul chegará ________ da embarcação Vermelha.\nConsidere cos(45º) = 0,7 e √15 = 3,9"
+    }
+   ],
+   "alternativas": [
+    "2 min depois",
+    "1 min depois",
+    "1 min antes",
+    "2 min antes"
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-18",
+   "n": 18,
+   "materia": "Matemática",
+   "conteudo": "Trigonometria",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Duas curvas na forma do gráfico das funções <i>y</i> = π sen(<i>x</i>) e <i>y</i> = π cos(<i>x</i>) são desenhadas na direção do eixo <i>x</i> positivo, a partir dos pontos (0, 0) e (0, π), respectivamente. A distância do ponto resultante da segunda intersecção destas curvas ao ponto (π, 0) é"
+    }
+   ],
+   "alternativas": [
+    "(√2 / 3) π",
+    "(√2 / 2) π",
+    "(3 / 4) π",
+    "(3 / 2) π"
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-19",
+   "n": 19,
+   "materia": "Matemática",
+   "conteudo": "Matrizes e determinantes",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a matriz a seguir:"
+    },
+    {
+     "t": "html",
+     "x": "<span class=\"mat\"><i>A</i> = <table><tr><td>√2</td><td>−1</td><td>0</td></tr><tr><td>0</td><td>√3</td><td>−2</td></tr><tr><td>0</td><td>0</td><td>√6</td></tr></table></span>"
+    },
+    {
+     "t": "p",
+     "x": "Com base na matriz apresentada, analise as afirmativas:\nI. O determinante de <i>A</i> é um número irracional.\nII. Os elementos da matriz obtida pelo produto da matriz <i>A</i> pela matriz coluna (2, √8, √6) pertencem ao conjunto dos números inteiros.\nIII. A transposta da matriz <i>A</i> é uma matriz triangular inferior.\nEstão corretas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-20",
+   "n": 20,
+   "materia": "Matemática",
+   "conteudo": "Geometria espacial",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Um octaedro tem todas as arestas de mesma medida e está inscrito em um cilindro de tal forma que dois vértices opostos do octaedro encostam no centro dos círculos da base e do topo do cilindro, e os outros quatro vértices do octaedro encostam nas laterais do cilindro, conforme a imagem a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q20.webp"
+    },
+    {
+     "t": "p",
+     "x": "(Observação: as figuras geométricas são meramente ilustrativas, não seguindo as dimensões mencionadas na questão.)\nSe a área superficial do octaedro é igual a 2√3, então o volume do cilindro é igual a"
+    }
+   ],
+   "alternativas": [
+    "(√2 / 2) π",
+    "√2 π",
+    "2√2 π",
+    "2π"
+   ],
+   "resposta": 0,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-21",
+   "n": 21,
+   "materia": "Português",
+   "conteudo": "Crase e ortografia",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que completa, correta e respectivamente, as lacunas no texto."
+    }
+   ],
+   "alternativas": [
+    "à – há – A – à – a",
+    "à – a – Há – a – à",
+    "a – há – A – à – a",
+    "a – a – Há – a – à"
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-22",
+   "n": 22,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "De acordo com o autor,"
+    }
+   ],
+   "alternativas": [
+    "o cinema convence porque é realista.",
+    "o cinema é uma arte superior ao teatro e à literatura.",
+    "a análise individual de filmes de cinema não é válida.",
+    "o teatro não sugere tanta credibilidade quanto o cinema."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-23",
+   "n": 23,
+   "materia": "Português",
+   "conteudo": "Semântica e vocabulário",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A palavra _________ pode ser substituída por _________ sem prejuízo para o sentido do período no texto."
+    }
+   ],
+   "alternativas": [
+    "“globalmente” (linha 15) ‒ mundialmente",
+    "“ricas” (linha 29) ‒ rentáveis",
+    "“crível” (linha 47) ‒ verossímil",
+    "“deslocar” (linha 49) ‒ afastar"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-24",
+   "n": 24,
+   "materia": "Português",
+   "conteudo": "Reescrita de frases",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Nos itens abaixo, são apresentadas sugestões de reescrita de quatro trechos do texto."
+    },
+    {
+     "t": "html",
+     "x": "<table class=\"rw\"><tr><th></th><th>Trecho do texto</th><th>Sugestão de reescrita</th></tr><tr><td>I.</td><td>“Na época em que o cinema era algo novo e espantoso, em que o simples fato de existir o cinema já era um problema [...]” (linhas 01 a 03)</td><td>“Na época em que o cinema era algo novo e espantoso, cuja simples existência já era um problema [...]”</td></tr><tr><td>II.</td><td>“[...] o cinema é antes de mais nada um fato, e enquanto tal ele coloca problemas para a psicologia da percepção e do conhecimento” (linhas 15 a 17)</td><td>“[...] o cinema é antes de mais nada um fato, e enquanto cinema ele coloca problemas para a psicologia da percepção e do conhecimento”</td></tr><tr><td>III.</td><td>“[...] se o cineasta ainda pode se dar ao luxo de falar a outros que não seus amigos (ou que poderiam sê-lo) [...]” (linhas 54 a 56)</td><td>“[...] se o cineasta ainda pode se dar ao luxo de falar a outros que não seus amigos (ou que poderiam ser seus inimigos) [...]”</td></tr><tr><td>IV.</td><td>“Uma obra fantástica só é fantástica se convencer [...]” (linhas 64-65)</td><td>“Uma obra fantástica só o é se convencer […]”</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Considerando a adequação à norma gramatical e a preservação do sentido original da frase, estão corretos apenas os itens"
+    }
+   ],
+   "alternativas": [
+    "I e II.",
+    "I e IV.",
+    "II e III.",
+    "III e IV."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-25",
+   "n": 25,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "A jornalista citada despreza as redes sociais.",
+    "Os debates em redes sociais sobre o cinema são infundados.",
+    "A crítica cinematográfica depende da maturação do pensamento.",
+    "Os criadores de conteúdo não sabem fazer crítica cinematográfica."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-26",
+   "n": 26,
+   "materia": "Português",
+   "conteudo": "Sintaxe",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações sobre o texto 2.\nI. Os verbos “surfa” (linha 01) e “ganha” (linha 05) têm o mesmo sujeito, “o cinema nacional” (linha 01).\nII. O trecho “assim que as luzes se acendem na sala escura” (linha 07) pode ser substituído por “logo após as luzes se acenderem na sala escura” sem prejuízo para a estrutura e o significado do período.\nIII. A substituição de “e” (linha 28) por “que” não acarretaria mudança de significado no período.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "II.",
+    "I e III.",
+    "II e III."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-27",
+   "n": 27,
+   "materia": "Português",
+   "conteudo": "Gêneros e tipos textuais",
+   "texto": [
+    "pt-t3"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "O fato de ser uma reportagem assinada aproxima o texto de um artigo de opinião.",
+    "A apresentação do curta-metragem (linhas 05 a 09) é composta por trechos exclusivamente narrativos.",
+    "O uso do discurso direto serve para marcar as discordâncias entre o cineasta e o autor do texto quanto ao uso de IA.",
+    "Na primeira fala do diretor (linhas 17 a 23), a omissão de um objeto direto é preenchida contextualmente pelo leitor."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-28",
+   "n": 28,
+   "materia": "Português",
+   "conteudo": "Sintaxe",
+   "texto": [
+    "pt-t3"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações sobre o texto 3.\nI. A expressão “Esses desenhos” (linha 11) poderia ser substituída por “Que” ou “Os quais” sem prejuízo para o significado e a pontuação do parágrafo.\nII. A substituição de “é treinada” (linha 27) por “são treinados” não acarretaria prejuízo para a estrutura e o significado do período.\nIII. A frase “Tenho ciência de que meus trabalhos anteriores também vêm alimentando os bancos de dados” (linhas 31-32) poderia ser reescrita como “Tenho ciência de que os bancos de dados também vêm sendo alimentados por meus trabalhos anteriores” sem prejuízo para o significado do período.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "II.",
+    "I e III.",
+    "II e III."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-29",
+   "n": 29,
+   "materia": "Português",
+   "conteudo": "Conectivos e coesão",
+   "texto": [
+    "pt-t3"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere o trecho “Vejo isso com senso crítico. Mas decidi que a adaptação e o experimento eram mais importantes” (linhas 32 a 34). Assinale a alternativa que mantém o sentido do trecho no parágrafo."
+    }
+   ],
+   "alternativas": [
+    "Embora veja isso com senso crítico, decidi que a adaptação e o experimento eram mais importantes.",
+    "Vejo isso com senso crítico, portanto decidi que a adaptação e o experimento eram mais importantes.",
+    "Mesmo tendo decidido que a adaptação e o experimento eram mais importantes, vejo isso com senso crítico.",
+    "Vejo isso com senso crítico, por mais que a adaptação e o experimento sejam mais importantes."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-30",
+   "n": 30,
+   "materia": "Português",
+   "conteudo": "Verbos",
+   "texto": [
+    "pt-t3"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a frase “Poder passar da imaginação para a execução é incrível” (linhas 42-43). Assinale a alternativa que completa a transformação dessa frase, mantendo o seu sentido original: “É incrível que se _______ da imaginação para a execução”."
+    }
+   ],
+   "alternativas": [
+    "passe",
+    "passou",
+    "pode passar",
+    "possa passar"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-31",
+   "n": 31,
+   "materia": "Física",
+   "conteudo": "Energia mecânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O Insano, atração aquática do Beach Park, no Ceará, é um toboágua que por muitos anos foi considerado o mais alto do mundo, com uma rampa retilínea com inclinação de 70º. No final da descida, há uma piscina especialmente projetada para garantir conforto e segurança aos usuários. Partindo do alto do toboágua, sem impulso, a velocidade de chegada de uma pessoa na piscina, desprezando-se forças que se oponham ao movimento, é de cerca de 105 km/h.\nCom base nesses dados, a altura desse toboágua é, aproximadamente,\nDado: g = 10 m/s²"
+    }
+   ],
+   "alternativas": [
+    "29 m",
+    "42 m",
+    "55 m",
+    "550 m"
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-32",
+   "n": 32,
+   "materia": "Física",
+   "conteudo": "Termodinâmica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A figura mostra o ciclo fechado de um gás. A energia adicionada ao sistema na forma de calor durante o ciclo completo é de +1,5 J. Ao longo da trajetória <b>AB</b>, a variação de energia interna é +3,0 J e o trabalho realizado é +5,0 J. Ao longo da trajetória <b>CA</b>, a energia transferida para o gás na forma de calor é +2,5 J."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q32.webp"
+    },
+    {
+     "t": "p",
+     "x": "Ao longo da trajetória <b>BC</b>, o trabalho realizado e a variação de energia interna são, respectivamente,"
+    }
+   ],
+   "alternativas": [
+    "7,0 J e 9,0 J",
+    "3,5 J e 5,5 J",
+    "−3,5 J e −5,5 J",
+    "−7,0 J e −9,0 J"
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-33",
+   "n": 33,
+   "materia": "Química",
+   "conteudo": "Radioatividade",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "Em setembro de 1987 aconteceu o acidente com o Césio-137 em Goiânia, capital do Estado de Goiás. Com a violação de um aparelho de radioterapia abandonado, foram espalhados no meio ambiente vários fragmentos de Césio-137, na forma de pó azul brilhante, provocando a contaminação de diversos locais, especificamente daqueles onde houve manipulação do material. As pessoas que tiveram contato com o material radioativo apresentaram, desde os primeiros dias, náuseas, vômitos, diarreia, tonturas e lesões do tipo queimadura na pele. O acidente de Goiânia gerou 3500 m³ de lixo radioativo, que foi acondicionado em contêineres concretados."
+     ],
+     "src": "Adaptado de: https://goias.gov.br/saude/historia-do-cesio-137-em-goiania/."
+    },
+    {
+     "t": "p",
+     "x": "Considerando que, em 2137, restará ainda 3,1% do material radioativo nos depósitos, o tempo de meia-vida do Césio-137 é de cerca de _____ anos."
+    }
+   ],
+   "alternativas": [
+    "5",
+    "30",
+    "45",
+    "150"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-34",
+   "n": 34,
+   "materia": "Física",
+   "conteudo": "Óptica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em 1637, na obra <i>O Discurso sobre o Método</i>, René Descartes escreveu:"
+    },
+    {
+     "t": "q",
+     "l": [
+      "“Considerando que esse arco-íris aparece não apenas no céu, mas também no ar perto de nós, sempre que haja gotas de água iluminadas pelo sol, como podemos ver em certas fontes, eu imediatamente entendi que isso acontece devido apenas ao caminho que os raios de luz traçam nessas gotas e atingem nossos olhos”."
+     ],
+     "src": "Traduzido de: DESCARTES, René. Discours de la méthode pour bien conduire sa raison, et chercher la vérité dans les sciences. Plus la dioptrique, les météores, qui sont des essais de cette méthode. Paris: Théodore Girard, 1668. p. 366. Disponível em: https://gallica.bnf.fr/ark:/12148/bpt6k56982285."
+    },
+    {
+     "t": "p",
+     "x": "Considere as afirmações a respeito do arco-íris:\nI. O fenômeno é observável devido à refração e à reflexão da luz visível.\nII. As gotículas de água suspensas na atmosfera funcionam como meio dispersivo para a luz visível.\nIII. A separação das cores se deve à polarização da luz solar quando ela incide nas gotículas de água suspensas na atmosfera.\nEstão corretas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-35",
+   "n": 35,
+   "materia": "Física",
+   "conteudo": "Cinemática",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Uma embarcação navega por 12 km durante 1 h e 30 min quando está subindo o leito de um rio. Quando navega no sentido oposto, o tempo de navegação fica reduzido à metade. Nessas condições, pode-se afirmar que a velocidade da embarcação e a velocidade da correnteza, em relação às margens do rio, em km/h, são, respectivamente,"
+    }
+   ],
+   "alternativas": [
+    "4,0 e 12",
+    "8,0 e 16",
+    "12 e 4,0",
+    "16 e 8,0"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-36",
+   "n": 36,
+   "materia": "Física",
+   "conteudo": "Hidrostática",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Um objeto de massa 900 g é pendurado no braço esquerdo de uma balança. Pedras de 50 g são colocadas no braço direito da balança até que o equilíbrio seja estabelecido. Ao mergulhar o objeto em um recipiente com água, deixando-o totalmente imerso, os braços da balança voltam a ficar em desequilíbrio. Finalmente, o equilíbrio é restabelecido, com o objeto imerso, conforme mostra a imagem."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q36.webp"
+    },
+    {
+     "t": "p",
+     "x": "(Observação: a imagem é meramente ilustrativa, não representando as quantidades e dimensões mencionadas na questão.)\nPara o restabelecimento do equilíbrio, com o objeto imerso, foi necessário ________ ao/do braço direito da balança.\nDados: ρ<sub>objeto</sub> = 1,2 g/cm³, ρ<sub>água</sub> = 1,0 g/cm³, g = 10 m/s²"
+    }
+   ],
+   "alternativas": [
+    "adicionar 3 pedras",
+    "adicionar 15 pedras",
+    "retirar 3 pedras",
+    "retirar 15 pedras"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-37",
+   "n": 37,
+   "materia": "Física",
+   "conteudo": "Física moderna",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "Lasers <i>Q-switched</i> constituem a técnica ideal para a remoção de tatuagens, de preferência pretas ou azuis. Têm uma duração de pulso muito curta que condiciona a explosão e fragmentação dos aglomerados de pigmentos por um mecanismo fotoacústico. O pigmento, assim disperso no espaço extracelular, pode ser removido por macrófagos, ser transportado aos gânglios linfáticos ou ser eliminado de forma transepitelial."
+     ],
+     "src": "Adaptado de: CATORZE, Maria Goreti. Laser: fundamentos e indicações em dermatologia. Medicina cutánea ibero-latino americana, v. 37, n. 1-2, p. 5-27, 2009. Disponível em: https://www.medigraphic.com/pdfs/cutanea/mc-2009/mc091b.pdf."
+    },
+    {
+     "t": "p",
+     "x": "Considere um procedimento de remoção de tatuagem que utiliza um laser <i>Q-switched</i> Nd:YAG com comprimento de onda de 1064 nm, fluência de energia igual a 6 J/cm² e <i>spot</i> de tratamento em formato circular com diâmetro de 4 mm. Quantos fótons são emitidos por pulso?\nDados: π = 3, h = 6,6×10<sup>−34</sup> J.s, c = 3×10<sup>8</sup> m/s"
+    }
+   ],
+   "alternativas": [
+    "7,2×10<sup>−19</sup>",
+    "1,8×10<sup>−19</sup>",
+    "2,5×10<sup>18</sup>",
+    "3,9×10<sup>18</sup>"
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-38",
+   "n": 38,
+   "materia": "Química",
+   "conteudo": "Estrutura atômica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A tomografia por emissão de pósitrons (PET) é uma técnica de imagem que utiliza radioisótopos emissores de pósitrons para a visualização de processos metabólicos no organismo, sendo empregada no diagnóstico e no monitoramento de tumores. A figura a seguir representa a estrutura de um átomo utilizado nesse tipo de exame."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q38.webp"
+    },
+    {
+     "t": "p",
+     "x": "Com base na figura, esse átomo corresponde ao radioisótopo"
+    }
+   ],
+   "alternativas": [
+    "boro-10",
+    "boro-11",
+    "carbono-11",
+    "carbono-12"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-39",
+   "n": 39,
+   "materia": "Química",
+   "conteudo": "Estequiometria",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A quantidade de CO<sub>2</sub> liberada na respiração pode ser determinada pela medida da massa de carbonato de bário formado na reação"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">Ba(OH)<sub>2(aq)</sub> + CO<sub>2(g)</sub> → BaCO<sub>3(s)</sub> + H<sub>2</sub>O<sub>(l)</sub></p>"
+    },
+    {
+     "t": "p",
+     "x": "Um adulto em repouso libera, em média, 0,9 mol de CO<sub>2</sub> por hora. Considerando que a reação ocorre com rendimento de 80%, a massa de carbonato de bário formada em 30 minutos é, aproximadamente,"
+    }
+   ],
+   "alternativas": [
+    "71 g",
+    "89 g",
+    "177 g",
+    "197 g"
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-40",
+   "n": 40,
+   "materia": "Química",
+   "conteudo": "Química orgânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O 11-<i>cis</i>-retinal e o 11-<i>trans</i>-retinal são isômeros essenciais no processo da visão. Na retina, a molécula 11-<i>cis</i>-retinal sofre isomerização para a forma <i>trans</i> quando exposta à luz. Essa mudança de configuração gera um impulso elétrico, que é transmitido ao cérebro, permitindo a formação de imagens. Posteriormente, o isômero <i>trans</i> é reconvertido à forma <i>cis</i>, possibilitando a continuidade do processo da visão."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q40.webp"
+    },
+    {
+     "t": "p",
+     "x": "Com base nessas informações e considerando a estrutura química dos isômeros, é correto afirmar que os carbonos C11 e C12, indicados na figura, apresentam hibridização ______ e que a rotação é ______ em torno da ligação."
+    }
+   ],
+   "alternativas": [
+    "sp<sup>2</sup> – livre",
+    "sp<sup>2</sup> – restrita",
+    "sp<sup>3</sup> – livre",
+    "sp<sup>3</sup> – restrita"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-41",
+   "n": 41,
+   "materia": "Química",
+   "conteudo": "Soluções",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Soluções de glicose são frequentemente utilizadas em terapia intravenosa hospitalar para hidratação e aporte energético. Essas soluções devem ser preparadas sob rigoroso controle de temperatura para evitar a formação de cristais, que podem causar embolias ou obstrução de cateteres. A solubilidade da glicose em água varia com a temperatura, conforme dados experimentais aproximados apresentados na tabela a seguir:"
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th>Temperatura (ºC)</th><th>Solubilidade em água (g/100 mL)</th></tr><tr><td>20</td><td>90</td></tr><tr><td>40</td><td>125</td></tr><tr><td>60</td><td>180</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Um farmacêutico prepara uma solução saturada de glicose em 100 mL de água a 40 ºC, obtendo uma mistura homogênea. Em seguida, a solução é lentamente resfriada até 20 ºC, sob condições ideais de equilíbrio. Com base nessas informações, a massa de glicose que permanece dissolvida após atingir o equilíbrio a 20 ºC é"
+    }
+   ],
+   "alternativas": [
+    "35 g",
+    "55 g",
+    "90 g",
+    "125 g"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-42",
+   "n": 42,
+   "materia": "Química",
+   "conteudo": "Química orgânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Biomateriais inspirados na proteína laminina, como a polilaminina, têm sido estudados na regeneração de lesões medulares, com o objetivo de auxiliar no tratamento da paraplegia e da tetraplegia. A estrutura a seguir representa um fragmento de cadeia peptídica tipicamente encontrado em proteínas:"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">H<sub>2</sub>N–CH(CH<sub>2</sub>OH)–CO–NH–CH(CH<sub>3</sub>)–COOH</p>"
+    },
+    {
+     "t": "p",
+     "x": "Com base nessa estrutura, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "A estrutura não apresenta carbono assimétrico.",
+    "A ligação –CO–NH– caracteriza a função amida presente na molécula.",
+    "A estrutura apresenta as funções álcool, amina, éster e ácido carboxílico.",
+    "A presença do grupo –COOH indica que a molécula é apolar e insolúvel em água."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-43",
+   "n": 43,
+   "materia": "Química",
+   "conteudo": "Cinética química",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Para uma determinada reação metabólica, a velocidade aumenta com a elevação da temperatura corporal. A 36 ºC, o tempo necessário para a conversão de um substrato é de 16 min. A 37 ºC, a velocidade da reação é aproximadamente o dobro da velocidade a 36 ºC, e, a 38 ºC, a velocidade dobra novamente em relação à velocidade a 37 ºC. Com base nessas informações, o tempo necessário para a conversão do substrato a 38 ºC é"
+    }
+   ],
+   "alternativas": [
+    "4 min",
+    "8 min",
+    "12 min",
+    "16 min"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-44",
+   "n": 44,
+   "materia": "Química",
+   "conteudo": "Oxirredução",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em situações de hemorragia aguda, a redução do volume sanguíneo pode comprometer a entrega de oxigênio aos tecidos. A hemoglobina, presente nas hemácias, depende do ferro em seu estado de oxidação adequado para se ligar ao oxigênio e garantir o transporte eficiente desse gás no organismo. Um exemplo de reação do ferro com o oxigênio é apresentado a seguir:"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">4 Fe<sub>(s)</sub> + 3 O<sub>2(g)</sub> → 2 Fe<sub>2</sub>O<sub>3(s)</sub></p>"
+    },
+    {
+     "t": "p",
+     "x": "Com base nessa equação química, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "O óxido formado contém ferro no estado de oxidação +2.",
+    "O oxigênio atua como agente redutor, pois sofre oxidação.",
+    "O ferro sofre redução, pois ganha elétrons durante a formação do óxido.",
+    "O ferro atua como agente redutor, pois sofre oxidação ao reagir com o oxigênio."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-45",
+   "n": 45,
+   "materia": "Biologia",
+   "conteudo": "Ecologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Um estudo publicado na revista científica Environment International, em 2022, mostrou, pela primeira vez, a presença de micropartículas de plástico no sangue humano. Os pesquisadores encontraram microplásticos em 17 das 22 amostras de sangue analisadas. De acordo com o estudo, as consequências a longo prazo das partículas de plástico ainda são desconhecidas. Dentre as possíveis fontes dessa contaminação, está o consumo de peixes e frutos do mar contendo microplásticos, pois a concentração dessas micropartículas tende a aumentar ao longo dos níveis tróficos de uma cadeia alimentar.\nEsse processo de aumento é chamado de _________."
+    }
+   ],
+   "alternativas": [
+    "transferência trófica",
+    "biomagnificação",
+    "bioacumulação",
+    "bioresposta"
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-46",
+   "n": 46,
+   "materia": "Biologia",
+   "conteudo": "Botânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O processo evolutivo levou ao estabelecimento da alternância de gerações ao longo do ciclo de vida dos vegetais. Por conta disso, existem duas gerações de organismos pluricelulares, uma haploide (n) e outra diploide (2n).\nSobre a alternância de gerações nas plantas, afirma-se:\nI. O esporófito é originado a partir do zigoto.\nII. A geração haploide (n) é denominada gametófito.\nIII. O esporófito corresponde à geração diploide (2n).\nEstão corretas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-47",
+   "n": 47,
+   "materia": "Biologia",
+   "conteudo": "Fisiologia humana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O sistema endócrino é composto por estruturas chamadas de glândulas, que secretam hormônios.\nAssinale a alternativa que indica a localização das principais glândulas endócrinas em humanos."
+    }
+   ],
+   "alternativas": [
+    "Cabeça, ombros, joelhos e região da pelve",
+    "Encéfalo, pescoço, abdômen e região da pelve",
+    "Abdômen, articulações, encéfalo e coluna vertebral",
+    "Vesícula biliar, apêndice, tonsilas palatinas (amígdalas) e baço"
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-48",
+   "n": 48,
+   "materia": "Biologia",
+   "conteudo": "Imunologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Vacinas têm como objetivo proteger os indivíduos contra doenças. Sua ação no organismo humano pode ser resumida em quatro etapas de resposta. Assinale a alternativa que apresenta a sequência cronológica correta dessas etapas."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th></th><th colspan=\"4\">Etapas de resposta</th></tr><tr><th></th><th>Anticorpos</th><th>Linfócitos</th><th>Antígenos</th><th>Memória imunológica</th></tr><tr><td>A)</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>B)</td><td>2</td><td>4</td><td>3</td><td>1</td></tr><tr><td>C)</td><td>3</td><td>2</td><td>1</td><td>4</td></tr><tr><td>D)</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table>"
+    }
+   ],
+   "alternativas": [
+    "Anticorpos 1 · Linfócitos 2 · Antígenos 3 · Memória 4",
+    "Anticorpos 2 · Linfócitos 4 · Antígenos 3 · Memória 1",
+    "Anticorpos 3 · Linfócitos 2 · Antígenos 1 · Memória 4",
+    "Anticorpos 4 · Linfócitos 3 · Antígenos 2 · Memória 1"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-49",
+   "n": 49,
+   "materia": "Biologia",
+   "conteudo": "Ecologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Relações ecológicas são interações entre seres vivos que vivem em um mesmo ambiente, influenciando a sobrevivência, a reprodução e o equilíbrio das espécies no ecossistema. Elas podem ocorrer entre indivíduos da mesma espécie ou de espécies diferentes.\nConsidere as interações ecológicas que ocorrem entre os indivíduos A e B, apresentadas na tabela abaixo."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th>Indivíduo A</th><th>Indivíduo B</th><th>Relação ecológica</th></tr><tr><td>Fungo liquênico</td><td>Alga</td><td></td></tr><tr><td>Louva-a-deus fêmea</td><td>Louva-a-deus macho</td><td></td></tr><tr><td>Tênia (<i>Taenia</i> sp.)</td><td>Humano</td><td></td></tr><tr><td>Raiz de planta</td><td>Fungo micorrízico</td><td></td></tr><tr><td>Árvore</td><td>Bromélia epífita</td><td></td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "A ordem correta de preenchimento da terceira coluna da tabela, de cima para baixo, é:"
+    }
+   ],
+   "alternativas": [
+    "Mutualismo – Canibalismo – Parasitismo – Mutualismo – Comensalismo",
+    "Comensalismo – Mutualismo – Canibalismo – Parasitismo – Mutualismo",
+    "Mutualismo – Comensalismo – Parasitismo – Comensalismo – Mutualismo",
+    "Parasitismo – Mutualismo – Canibalismo – Comensalismo – Comensalismo"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-50",
+   "n": 50,
+   "materia": "Biologia",
+   "conteudo": "Evolução",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O surgimento de bactérias resistentes a vários antibióticos torna as infecções mais difíceis de serem tratadas e, consequentemente, mais graves e mais letais. Amplamente aceita na comunidade científica, a resistência antimicrobiana está associada a mecanismos evolutivos, tais como a mutação, a recombinação, o fluxo gênico, a deriva genética e a seleção natural.\nTais mecanismos evolutivos são explicados pela Teoria"
+    }
+   ],
+   "alternativas": [
+    "saltacionista.",
+    "da ortogênese.",
+    "da seleção natural.",
+    "sintética da evolução."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-51",
+   "n": 51,
+   "materia": "Literatura",
+   "conteudo": "Realismo",
+   "texto": [
+    "lit-qb"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No trecho, observam-se procedimentos narrativos e estilísticos que contribuem para"
+    }
+   ],
+   "alternativas": [
+    "reforçar a objetividade do relato, eliminando a interferência subjetiva do narrador no romance.",
+    "enfatizar a linearidade cronológica da trama, como é característico do estilo digressivo de Machado de Assis.",
+    "criar um efeito de aproximação com o leitor, evidenciando a presença de um narrador que comenta e organiza o próprio relato.",
+    "reforçar as conexões entre Quincas Borba e Memórias póstumas de Brás Cubas, estabelecendo a leitura de uma como pré-requisito para a compreensão da outra."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-52",
+   "n": 52,
+   "materia": "Literatura",
+   "conteudo": "Realismo",
+   "texto": [
+    "lit-qb"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A partir do trecho, é possível afirmar que a caracterização dos personagens antecipa aspectos importantes do desenvolvimento do romance, pois"
+    }
+   ],
+   "alternativas": [
+    "apresenta Rubião como um indivíduo racional e pragmático, pouco suscetível à influência exercida pelo filósofo.",
+    "sublinha o vínculo circunstancial entre os personagens, ligado aos cuidados médicos durante a doença de Quincas Borba.",
+    "descreve Quincas Borba como uma figura incompreendida em seu tempo, cuja filosofia do humanitismo lhe garantiria, após a morte, prestígio intelectual.",
+    "narra a aproximação entre os personagens como decorrente de circunstâncias práticas e afetivas, que contribuem para a formação de um vínculo marcado por lealdade e dependência."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-53",
+   "n": 53,
+   "materia": "Literatura",
+   "conteudo": "Pré-Modernismo",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Sobre Os Sertões (1902), de Euclides da Cunha (1866-1909), e Triste Fim de Policarpo Quaresma (1915), de Lima Barreto (1881-1922), assinale a alternativa INCORRETA."
+    }
+   ],
+   "alternativas": [
+    "Em Os Sertões, a descrição do espaço físico ocupa papel importante na interpretação do conflito de Canudos e da formação social brasileira.",
+    "Em Os Sertões, a linguagem incorpora elementos científicos e técnicos, aproximando o texto, em diversos momentos, do ensaio sociológico.",
+    "Em Triste Fim de Policarpo Quaresma, o nacionalismo do protagonista é tratado em chave irônica, evidenciando uma tensão entre idealização da pátria e realidade social.",
+    "Em Triste Fim de Policarpo Quaresma, a trajetória de Policarpo Quaresma é marcada pela progressiva adaptação de seus ideais às estruturas políticas da Primeira República."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-54",
+   "n": 54,
+   "materia": "Literatura",
+   "conteudo": "Literatura portuguesa",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "Complexa modernidade, a de Pessoa. Encarnado em Álvaro de Campos, ele é um vanguardista ruidoso, militante dos ismos do começo do século XX; mas seu futurismo é marcado pelo ‘saudosismo’ português. [...] Como Caeiro, adota um verso tão livre da métrica quanto de qualquer escola ou movimento datável. Como Reis, retoma os rígidos modelos latinos, num neoclassicismo mais rigoroso do que o de qualquer de seus contemporâneos."
+     ],
+     "src": "PERRONE-MOISÉS, Leyla. Inútil poesia. São Paulo: Companhia das Letras, 2000. p. 148-149."
+    },
+    {
+     "t": "p",
+     "x": "Levando em conta as especificidades estilísticas e temáticas dos heterônimos de Fernando Pessoa (1888-1935), associe-os aos trechos correspondentes.\n1. Alberto Caeiro\n2. Álvaro de Campos\n3. Ricardo Reis"
+    },
+    {
+     "t": "q",
+     "l": [
+      "( ) Creio no Mundo como num malmequer,",
+      "Porque o vejo. Mas não penso nele",
+      "Porque pensar é não compreender...",
+      "O Mundo não se fez para pensarmos nele",
+      "(Pensar é estar doente dos olhos)",
+      "Mas para olharmos para ele e estarmos de acordo…"
+     ]
+    },
+    {
+     "t": "q",
+     "l": [
+      "( ) Vem sentar-te comigo, Lídia, à beira do rio.",
+      "Sossegadamente fitemos o seu curso e aprendamos",
+      "Que a vida passa, e não estamos de mãos enlaçadas.",
+      "        (Enlacemos as mãos).",
+      "Depois pensemos, crianças adultas, que a vida",
+      "Passa e não fica, nada deixa e nunca regressa,",
+      "Vai para um mar muito longe, para ao pé do Fado,",
+      "        Mais longe que os deuses."
+     ]
+    },
+    {
+     "t": "q",
+     "l": [
+      "( ) Ah, poder exprimir-me todo como um motor se exprime!",
+      "Ser completo como uma máquina!",
+      "Poder ir na vida triunfante como um automóvel último-modelo!",
+      "Poder ao menos penetrar-me fisicamente de tudo isto,",
+      "Rasgar-me todo, abrir-me completamente, tornar-me passento",
+      "A todos os perfumes de óleos e calores e carvões",
+      "Desta flora estupenda, negra, artificial e insaciável!"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A ordem correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "1 – 3 – 2",
+    "2 – 1 – 3",
+    "3 – 1 – 2",
+    "3 – 2 – 1"
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-55",
+   "n": 55,
+   "materia": "Literatura",
+   "conteudo": "Modernismo (prosa)",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere o texto a seguir, que constitui o trecho inicial da crônica Restos do carnaval, de Clarice Lispector, publicada originalmente no Jornal do Brasil, em 16 de março de 1968."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Não, não deste último carnaval. Mas não sei por que este me transportou para a minha infância e para as quartas-feiras de cinzas nas ruas mortas onde esvoaçavam despojos de serpentina e confete. Uma ou outra beata com um véu cobrindo a cabeça ia à igreja, atravessando a rua tão extremamente vazia que se segue ao carnaval. Até que viesse o outro ano. E quando a festa ia se aproximando, como explicar a agitação íntima que me tomava? Como se enfim o mundo se abrisse de botão que era em grande rosa escarlate. Como se as ruas e praças do Recife enfim explicassem para que tinham sido feitas. Como se vozes humanas enfim cantassem a capacidade de prazer que era secreta em mim. Carnaval era meu, meu."
+     ],
+     "src": "LISPECTOR, Clarice. A descoberta do mundo. Rio de Janeiro: Rocco, 1999. p. 83."
+    },
+    {
+     "t": "p",
+     "x": "Assinale V (verdadeiro) ou F (falso) para as afirmações a respeito do trecho da crônica.\n( ) A menção às “quartas-feiras de cinzas nas ruas mortas” contribui para a construção de uma atmosfera de saudade associada ao fim da festa.\n( ) A imagem da “grande rosa escarlate” sugere uma transformação subjetiva do mundo provocada pela expectativa do carnaval.\n( ) A repetição em “Carnaval era meu, meu” atenua o envolvimento emocional da autora, conferindo ao final do parágrafo um tom mais meditativo e distanciado.\n( ) Ao evocar o carnaval como experiência sensorial, exterior e coletiva, o trecho se aproxima dos momentos de revelação presentes nos contos e romances da autora.\nO correto preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "F – V – F – V",
+    "V – V – F – F",
+    "F – F – V – V",
+    "V – F – V – F"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-56",
+   "n": 56,
+   "materia": "Literatura",
+   "conteudo": "Poesia contemporânea",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O poema a seguir integra o livro O coração disparado (1978), de Adélia Prado (1935)."
+    },
+    {
+     "t": "q",
+     "l": [
+      "O amor quer abraçar e não pode.",
+      "A multidão em volta,",
+      "com seus olhos cediços,",
+      "põe caco de vidro no muro",
+      "para o amor desistir.",
+      "O amor usa o correio,",
+      "o correio trapaceia,",
+      "a carta não chega,",
+      "o amor fica sem saber se é ou não é.",
+      "O amor pega o cavalo,",
+      "desembarca do trem,",
+      "chega na porta cansado",
+      "de tanto caminhar a pé.",
+      "Fala a palavra açucena,",
+      "pede água, bebe café,",
+      "dorme na sua presença,",
+      "chupa bala de hortelã.",
+      "Tudo manha, truque, engenho:",
+      "é descuidar, o amor te pega,",
+      "te come, te molha todo.",
+      "Mas água o amor não é."
+     ],
+     "src": "PRADO, Adélia. Poesia reunida. Rio de Janeiro: Record, 2017. p. 132-133.",
+     "title": "Corridinho"
+    },
+    {
+     "t": "p",
+     "x": "Considere as seguintes afirmações sobre o poema:\nI. O amor é representado como agente, por meio de um processo de personificação que lhe atribui ações e intenções.\nII. No verso “põe caco de vidro no muro”, a metáfora sugere que o amor busca se proteger das interferências externas, a fim de preservar sua integridade.\nIII. A centralidade do tema amoroso permite uma aproximação da autora à produção de Cecília Meireles, na medida em que retoma a idealização do sentimento.\nIV. O poema apresenta traços característicos da lírica moderna, como a irregularidade métrica e a incorporação de registros da oralidade.\nEstão corretas apenas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II.",
+    "I e IV.",
+    "II e III.",
+    "III e IV."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-57",
+   "n": 57,
+   "materia": "História",
+   "conteudo": "Roma Antiga",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na sociedade romana, a célebre expressão panem et circenses (pão e circo) frequentemente evoca a imagem de uma massa passiva diante de seus governantes. Contudo, a análise histórico-sociológica do evergetismo romano revela uma dinâmica mais complexa de relações de poder e expectativas cívicas. A partir desse contexto, o financiamento de espetáculos e a distribuição de bens pela classe dirigente no período imperial romano representavam"
+    }
+   ],
+   "alternativas": [
+    "um pacto social fundamentado na magnificência e no aparato de superioridade da elite, em que a distribuição dos bens coletivos funcionava como uma das obrigações morais cívicas exigidas pela opinião pública.",
+    "uma política institucionalizada de assistência social, antecipando as práticas cristãs de socorro universal e compaixão pelos grupos marginalizados e desprovidos de cidadania.",
+    "um mecanismo de redistribuição de renda gerenciado pelo Estado, criado para assegurar a eficiência econômica e mitigar as discrepâncias financeiras em todo o território provincial.",
+    "uma estratégia imposta pelo aparelho burocrático do império romano visando minar a oposição religiosa ao culto do Imperador por meio da coerção na arena."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-58",
+   "n": 58,
+   "materia": "História",
+   "conteudo": "Baixa Idade Média",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Sobre as manifestações culturais, éticas e estéticas da França e dos Países Baixos nos séculos XIV e XV, é correto afirmar que o exacerbamento das convenções amorosas, a proliferação das ordens de cavalaria e a estilização da vida cotidiana pela nobreza medieval representavam"
+    }
+   ],
+   "alternativas": [
+    "a assimilação dos valores estéticos populares da massa camponesa pela corte aristocrática, com o objetivo de unificar culturalmente o território nacional e resgatar sua função social, política e cultural.",
+    "o triunfo prático e militar da cavalaria pesada sobre as novas tecnologias de combate baseadas na infantaria de arqueiros e nas armas de fogo primitivas, realocando sua posição social e prestígio.",
+    "uma reação estética e melancólica dessa classe que, diante da perda de sua função militar e política para o poder monárquico e mercenário, buscava refúgio em ideais românticos e rituais.",
+    "um movimento cultural de vanguarda que rejeitava as hierarquias teológicas medievais em prol de um materialismo secular antecipador do Iluminismo."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-59",
+   "n": 59,
+   "materia": "História",
+   "conteudo": "Independências na América",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O processo de emancipação do Haiti, consolidado em 1804, reconfigurou o cenário político das Américas no século XIX. Assinale a alternativa que expressa corretamente o impacto ético e político do haitianismo nas decisões das elites crioulas da América Hispânica."
+    }
+   ],
+   "alternativas": [
+    "Gerou uma aliança entre escravocratas e populações escravizadas com o objetivo de desenhar transições pacíficas que evitassem a violência física nas colônias ibéricas.",
+    "Determinou a aceitação unânime da igualdade étnica pelas juntas governativas locais, extinguindo de imediato as hierarquias de raça herdadas do período colonial.",
+    "Serviu de estímulo imediato para que as elites latifundiárias crioulas incorporassem demandas radicais e direitos sociais das massas populares em suas plataformas de independência.",
+    "Provocou pavor nas classes proprietárias americanas, que associaram a abolição da escravatura ao caos social, retardando ou moderando posturas revolucionárias defensivas e restritivas."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-60",
+   "n": 60,
+   "materia": "História",
+   "conteudo": "Brasil Colônia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A ocupação do território colonial na América Portuguesa durante os séculos XVII e XVIII não se deu de forma homogênea. Enquanto o litoral nordestino articulou-se de imediato com os fluxos internacionais do capital mercantil através da agroindústria do açúcar, a penetração para o interior seguiu outras dinâmicas populacionais e econômicas. Nesse processo de interiorização, destacaram-se a _________ na região sul e nos sertões nordestinos, e a _________ na bacia amazônica, dinâmicas que mobilizaram e fixaram diferentes grupos étnicos, reconfigurando o espaço para além do arquipélago agroexportador. As expressões que preenchem corretamente as lacunas, na ordem em que aparecem no texto, são:"
+    }
+   ],
+   "alternativas": [
+    "produção de charque ‒ lavoura cacaueira",
+    "pecuária extensiva ‒ coleta das drogas do sertão",
+    "agricultura de policultura ‒ exploração seringueira",
+    "economia tropeira ‒ extração de madeiras de tintura"
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-61",
+   "n": 61,
+   "materia": "História",
+   "conteudo": "Brasil Império",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Sobre as relações políticas entre o Império do Brasil e o Paraguai até 1864, afirma-se:\nI. A necessidade de demarcar fronteiras e a busca pela garantia permanente de livre navegação do Rio Paraguai pelo governo imperial brasileiro foram fatores constantes de negociação.\nII. A aproximação entre Rio de Janeiro e Assunção era motivada pela possibilidade de êxito do projeto de Buenos Aires que visava à reconstrução, na forma de república, da unidade do antigo Vice-Reino do Prata.\nIII. A região platina, a partir do Tratado de Santo Ildefonso, de 1777, herdou fronteiras consolidadas, o que reduziu os conflitos territoriais entre as antigas metrópoles ibéricas.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "II.",
+    "III.",
+    "I e II.",
+    "I e III."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-62",
+   "n": 62,
+   "materia": "História",
+   "conteudo": "Brasil República",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "O crescimento da população urbana e o ritmo das migrações internas alteraram profundamente a face do Brasil nas décadas de 1940 e 1950. Cidades como São Paulo e Rio de Janeiro expandiram-se não apenas pelo crescimento natural, mas pela atração exercida pelo processo de industrialização sobre grandes massas de migrantes, especialmente de origem rural e do Nordeste."
+     ],
+     "src": "FAUSTO, Boris. História do Brasil. São Paulo: Edusp, 1995. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "As relações de trabalho e os impactos socioespaciais decorrentes dos intensos fluxos migratórios do campo para a cidade, no território brasileiro, no período pós-Segunda Guerra Mundial, caracterizaram-se pelo(a)"
+    }
+   ],
+   "alternativas": [
+    "fortalecimento de cooperativas agrícolas autônomas no interior, financiadas pelo capital transnacional para conter o êxodo rural.",
+    "absorção integral do contingente migratório pelo setor industrial de alta tecnologia, gerando equidade salarial entre as regiões do país.",
+    "descentralização geográfica do mercado de capitais, o que desestimulou o adensamento populacional nas periferias das metrópoles do Sudeste.",
+    "afluxo de mão de obra inserida em processos de periferização e precarização habitacional, revelando o descompasso entre modernização técnica e infraestrutura urbana."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-63",
+   "n": 63,
+   "materia": "História",
+   "conteudo": "Guerra Fria",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a charge a seguir, que mostra Khrushchev e Kennedy em uma queda de braço."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q63.webp"
+    },
+    {
+     "t": "q",
+     "l": [
+      "“OK, Sr. Presidente, vamos conversar”."
+     ],
+     "src": "Charge britânica publicada em 29/10/1962. Disponível em: https://www.johndclare.net/cold_war16.htm. Acesso em: 25 mai. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Sobre o impasse ético-político representado na charge, afirma-se:\nI. A violência psicológica coletiva manifestou-se na constante ameaça de uma guerra nuclear total, gerando um estado de prontidão e ansiedade generalizada nas populações das superpotências.\nII. O conflito ideológico eliminou a violência física no Terceiro Mundo, limitando a disputa entre as superpotências a debates diplomáticos pautados em argumentos éticos.\nIII. Os impactos das tecnologias militares reestruturaram a política interna dos Estados, fortalecendo complexos industriais-militares e justificando a espionagem e a supressão de dissidências internas sob o pretexto da segurança nacional.\nEstá/Estão correta(s) a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-64",
+   "n": 64,
+   "materia": "Geografia",
+   "conteudo": "Cartografia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere o mapa e o texto a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q64.webp"
+    },
+    {
+     "t": "q",
+     "l": [
+      "O mapa-múndi, também chamado de planisfério, busca representar a superfície do planeta em um plano. Para isso, são utilizadas diferentes projeções cartográficas. Nesse processo, algumas dimensões da área da superfície terrestre podem ser preservadas, enquanto outras acabam por sofrer deformação."
+     ],
+     "src": "Mapa disponível em: https://www.deviantart.com/unusable/art/World-Map-Template-%28Robinson-Projection%29-839813593. Acesso em: 15 out. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Sobre as projeções cartográficas, assinale a alternativa correta:"
+    }
+   ],
+   "alternativas": [
+    "As projeções cilíndricas são especialmente adequadas para representar áreas próximas aos polos, pois apresentam menor deformação nessas regiões.",
+    "As projeções cartográficas permitem representar a superfície terrestre em um plano sem provocar deformação, desde que seja utilizada uma escala adequada ao mapa.",
+    "A projeção de Mercator é considerada equivalente porque preserva as proporções entre as áreas dos continentes e oceanos, sendo indicada para análises da distribuição espacial da população mundial.",
+    "As projeções cartográficas podem priorizar a preservação de diferentes propriedades, como áreas, formas, distâncias ou direções, não sendo possível preservar simultaneamente todas elas em uma representação plana da Terra."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-65",
+   "n": 65,
+   "materia": "Geografia",
+   "conteudo": "Demografia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Nas últimas décadas, a população brasileira passou por profundas transformações em sua estrutura demográfica. A redução das taxas de fecundidade e de mortalidade, associada ao aumento da expectativa de vida, modificou progressivamente a composição etária da população e trouxe novos desafios para o planejamento das políticas públicas.\nSobre a atual dinâmica demográfica brasileira, afirma-se:\nI. O Brasil apresenta crescimento vegetativo elevado, resultado da manutenção de altas taxas de fecundidade e baixas taxas de mortalidade, especialmente nas regiões Sul e Sudeste.\nII. A redução da fecundidade e o aumento da expectativa de vida contribuem para o envelhecimento da população brasileira, reduzindo a população economicamente ativa.\nIII. A transição demográfica brasileira caracteriza-se pela redução de uma população predominantemente jovem para um perfil de população envelhecida, uma vez que a expectativa de vida vem se elevando.\nIV. A diminuição da fecundidade provocou a redução do crescimento da população brasileira, mas o país ainda apresenta crescimento vegetativo positivo em todas as regiões.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "I e III.",
+    "II e IV.",
+    "II, III e IV."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-66",
+   "n": 66,
+   "materia": "Geografia",
+   "conteudo": "Paisagem e território",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A paisagem é resultado da interação entre elementos naturais e ações humanas ao longo do tempo. Nesse sentido, determinadas paisagens ultrapassam sua dimensão visual e passam a expressar práticas sociais, modos de vida, formas de ocupação do território, memórias e identidades coletivas. São, portanto, compreendidas como paisagens culturais. No Brasil, a diversidade cultural e histórica produziu diferentes paisagens, como os centros históricos coloniais, áreas de agricultura tradicional, territórios associados às comunidades indígenas e quilombolas e os espaços de manifestações culturais. No Rio Grande do Sul, por sua vez, elementos como as estâncias da Campanha, os campos sulinos, os galpões, as áreas de pecuária extensiva e a arquitetura de imigração constituem exemplos de paisagens nas quais natureza, sociedade e cultura se articulam.\nSobre as paisagens culturais, afirma-se:\nI. As paisagens culturais são resultado da associação das características naturais de uma determinada região com as manifestações culturais ali praticadas.\nII. As paisagens culturais resultam da interação histórica entre sociedade e natureza e podem expressar identidades, formas de trabalho, práticas culturais e relações de pertencimento, sendo continuamente transformadas pelas mudanças sociais e econômicas.\nIII. A modernização das atividades econômicas e a urbanização provocam necessariamente a perda das paisagens culturais, uma vez que os elementos tradicionais deixam de existir quando ocorrem transformações no território.\nIV. A paisagem cultural gaúcha apresenta características homogêneas, pois a tradição campeira constitui o principal elemento responsável pela formação da identidade cultural do Rio Grande do Sul.\nEstão corretas apenas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II.",
+    "I e IV.",
+    "II e III.",
+    "III e IV."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-67",
+   "n": 67,
+   "materia": "Geografia",
+   "conteudo": "Climatologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O fenômeno El Niño vem se intensificando desde os meses de inverno de 2026 e provavelmente atingirá o seu ápice até o final do ano, conforme os prognósticos da NOAA – Administração Oceânica e Atmosférica Nacional dos EUA.\nSobre o fenômeno, afirma-se:\nI. O fenômeno El Niño é caracterizado pela elevação da temperatura do Oceano Pacífico Equatorial, abrangendo as áreas central e leste próximas à costa oeste da América do Sul, acarretando o aumento das precipitações na região norte e nordeste do Brasil.\nII. A elevação do potencial de eventos extremos de precipitação na Região Sul do Brasil, associada à formação de áreas de alta pressão estacionadas sobre as Regiões Sudeste e Centro-Oeste do país, é considerada impacto decorrente do El Niño.\nIII. As águas aquecidas pelo fenômeno El Niño se contrapõem à tendência natural das águas frias provindas da Corrente de Humboldt, que abrangem a borda leste do Oceano Pacífico junto à costa peruano-chilena.\nIV. Os efeitos do fenômeno El Niño podem ser percebidos em várias regiões do planeta, causando diferentes impactos em países da América do Sul, que vão desde elevadas precipitações em áreas tradicionalmente áridas do Chile até uma redução acentuada das chuvas, aumentando o risco de incêndios florestais na Amazônia peruana.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "I e IV.",
+    "II e III.",
+    "II, III e IV."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2027-verao-68",
+   "n": 68,
+   "materia": "Geografia",
+   "conteudo": "Geologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A estrutura interna da Terra é constituída por diferentes camadas, que apresentam características distintas quanto à composição, temperatura, densidade e comportamento físico. A litosfera, por sua vez, corresponde à porção rígida mais externa do planeta e desempenha papel fundamental na dinâmica das placas tectônicas.\nConsiderando as características da estrutura interna da Terra e da litosfera, assinale a alternativa correta:"
+    }
+   ],
+   "alternativas": [
+    "A litosfera compreende a crosta terrestre e a porção superior rígida do manto, formando placas que se movimentam sobre uma camada mais plástica da astenosfera, cuja dinâmica está relacionada à tectônica de placas.",
+    "O manto terrestre é constituído predominantemente por materiais no estado líquido, razão pela qual as correntes de convecção ocorrem em seu interior e provocam diretamente a formação das placas tectônicas.",
+    "A litosfera corresponde exclusivamente à crosta terrestre, sendo formada apenas por rochas magmáticas, que se encontram sobre uma camada de material líquido responsável pelo deslocamento das placas tectônicas.",
+    "A crosta continental e a crosta oceânica apresentam composição, espessura e densidade semelhantes, diferenciando-se principalmente pela idade das rochas que as constituem."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2027-verao-69",
+   "n": 69,
+   "materia": "Geografia",
+   "conteudo": "Geopolítica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "A República Democrática do Congo (RDC), especialmente sua porção oriental, permanece marcada por conflitos armados que se arrastam há décadas e se intensificaram nos últimos anos. A atuação de diferentes grupos insurgentes, forças governamentais e países vizinhos está entre os fatores que mantêm a instabilidade no país. Entre os principais atores encontra-se o movimento M23, que ampliou seu controle territorial em áreas a leste. A região apresenta, ainda, importantes reservas de minerais como ouro e estanho, entre outros recursos minerais estratégicos utilizados em diferentes cadeias produtivas globais."
+     ],
+     "src": "Fonte: ACLED, Relatórios da ONU (2023-2026); USGS – Mineral Commodity Summaries (2024)."
+    },
+    {
+     "t": "p",
+     "x": "Sobre o conflito na RDC e países vizinhos, considere o mapa a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2027-verao/q69.webp"
+    },
+    {
+     "t": "p",
+     "x": "Associe os territórios de conflito enumerados no mapa com os seguintes países:\n( ) Uganda\n( ) Congo\n( ) Ruanda\n( ) Burundi\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "1 – 2 – 3 – 4",
+    "4 – 1 – 3 – 2",
+    "4 – 2 – 1 – 3",
+    "2 – 1 – 4 – 3"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2027-verao-70",
+   "n": 70,
+   "materia": "Geografia",
+   "conteudo": "Questões ambientais",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em diferentes partes do mundo, comunidades vêm enfrentando eventos extremos, como secas prolongadas, enchentes, deslizamentos, ondas de calor e elevação do nível do mar. Os impactos desses eventos, entretanto, não são determinados apenas pela intensidade do fenômeno natural, mas também por uma associação de aspectos humanos, os quais influenciam a forma como uma sociedade enfrenta e se recupera de situações de crise. Nesse contexto, a resiliência socioambiental pode ser compreendida como a capacidade de uma sociedade e de seus territórios de prever impactos, adaptar-se às mudanças e reorganizar-se, reduzindo vulnerabilidades e mantendo condições essenciais de vida. São ações para o enfrentamento dos eventos climáticos: Concentrar investimentos em medidas emergenciais após a ocorrência de desastres, reduzindo a necessidade de intervenções permanentes no território. I.\nII. Reduzir a expansão urbana sobre áreas ambientalmente frágeis, uma vez que obras de engenharia podem aumentar os riscos naturais existentes.\nIII. Combinar, entre outras ações, planejamento territorial, infraestrutura adequada e participação das comunidades na prevenção e na adaptação aos riscos.\nIV. Priorizar o crescimento econômico e a expansão da infraestrutura, considerando que o aumento da renda da população elimina as desigualdades de exposição aos riscos ambientais.\nEstão corretos apenas os itens"
+    }
+   ],
+   "alternativas": [
+    "I e II.",
+    "I e IV.",
+    "II e III.",
+    "III e IV."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  }
+ ]
+}

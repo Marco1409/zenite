@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════
+   Zênite v2 — banco de questões UFRGS e PUCRS
+   Light and dark, measured from the reference screens.
+   ═══════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#f5f8ff;
+  --card:#ffffff;
+  --field:#e9eff9;
+  --field-h:#dfe7f5;
+  --opt:#f3f6fb;
+  --line:#e3e7eb;
+  --ink:#101f3a;
+  --muted:#485975;
+  --blue:#1d58d5;
+  --blue-h:#1749b3;
+  --on-blue:#ffffff;
+  --dark-btn:#101f3a;
+  --on-dark-btn:#ffffff;
+  --navy:#081c33;
+  --navy-sub:#a6d1ff;
+  --navy-btn:#ffffff;
+  --navy-track:#3a4d68;
+  --ava:#cbdff6;
+  --nav-on:#e1edff;
+  --nav-on-ink:#1d58d5;
+  --streak-bg:#ffebcf;
+  --streak-dot:#ef8d34;
+  --streak-ink:#974809;
+  --sel:#eaf3ff;
+  --sel-ink:#1d58d5;
+  --ok-bg:#e3f4ec;
+  --ok:#147653;
+  --bad-bg:#fbe9e5;
+  --bad:#ab3328;
+  --head:rgba(255,255,255,.92);
+  --shadow:0 1px 2px rgba(16,31,58,.04),0 10px 30px -18px rgba(16,31,58,.16);
+
+  --t-blue-bg:#e1edff;   --t-blue:#1956c6;   --t-blue-i:#2c71ee;
+  --t-green-bg:#d6f5e7;  --t-green:#066954;  --t-green-i:#12a37c;
+  --t-purple-bg:#ebe5ff; --t-purple:#6544c2; --t-purple-i:#8665e8;
+  --t-orange-bg:#ffebcf; --t-orange:#974809; --t-orange-i:#ef8d34;
+  --t-red-bg:#ffe3e2;    --t-red:#ac3349;    --t-red-i:#f06879;
+  --t-teal-bg:#d9f3f8;   --t-teal:#13697e;   --t-teal-i:#259bb8;
+  --ufrgs:#1d58d5; --pucrs:#d07432;
+  --meta:#ac551b;
+
+  --serif:"Times New Roman",Tinos,Times,serif;
+  --sans:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(18px,4.03vw,58px);
+  --wrap:1324px;
+  --out:24px;
+  --frame:clamp(10px,1.67vw,24px);
+  --r-banner:32px;
+  --r-card:25px;
+  --r-stat:24px;
+}
+[data-theme="dark"]{
+  --bg:#0a101e;
+  --card:#131e31;
+  --field:#202d44;
+  --field-h:#28374f;
+  --opt:#1b263c;
+  --line:#2b394b;
+  --ink:#f4f5fe;
+  --muted:#b2bdcd;
+  --blue:#92baff;
+  --blue-h:#aecbff;
+  --on-blue:#0a101e;
+  --dark-btn:#f4f5fe;
+  --on-dark-btn:#0a101e;
+  --navy:#14253c;
+  --navy-sub:#92baff;
+  --navy-btn:#c0d6fc;
+  --navy-track:#2d405c;
+  --ava:#354567;
+  --nav-on:#192f54;
+  --nav-on-ink:#92baff;
+  --streak-bg:#402e23;
+  --streak-dot:#f3c78d;
+  --streak-ink:#ffc381;
+  --sel:#1a3253;
+  --sel-ink:#92baff;
+  --ok-bg:#112f2b;
+  --ok:#80dfbc;
+  --bad-bg:#40232a;
+  --bad:#ffa49b;
+  --head:rgba(19,30,49,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 14px 34px -20px rgba(0,0,0,.6);
+
+  --t-blue-bg:#192f54;   --t-blue:#99c2ff;   --t-blue-i:#99c2ff;
+  --t-green-bg:#103a35;  --t-green:#77e3bf;  --t-green-i:#77e3bf;
+  --t-purple-bg:#302749; --t-purple:#c9b2ff; --t-purple-i:#c9b2ff;
+  --t-orange-bg:#402e23; --t-orange:#ffc381; --t-orange-i:#ffc381;
+  --t-red-bg:#432638;    --t-red:#ff9ba8;    --t-red-i:#ff9ba8;
+  --t-teal-bg:#123744;   --t-teal:#70d8eb;   --t-teal-i:#70d8eb;
+  --ufrgs:#92baff; --pucrs:#e6ac78;
+  --meta:#efbc85;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;-webkit-text-size-adjust:100%}
+[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+svg{display:block}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+::selection{background:var(--blue);color:var(--on-blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{width:min(100% - 2*var(--pad),var(--wrap));margin-inline:auto}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.022em}
+em{font-style:italic}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);line-height:1.2}
+.eyebrow .sep{display:inline-block;margin:0 1.6em}
+.muted{color:var(--muted)}
+
+.arr,.ne,.ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.arr{width:19px;height:14px}
+.ne{width:15px;height:15px}
+

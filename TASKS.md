@@ -1,0 +1,79 @@
+# TASKS.md: divisão de trabalho entre Claude Code e Codex
+
+Regras curtas (as longas estão em `AGENTS.md` §8 e `docs/CONTRATOS.md`):
+
+- Cada tarefa tem **uma branch** e, de preferência, **uma worktree** própria. Os nomes estão abaixo.
+- Cada agente mexe **só nos arquivos que são dele** (`docs/CONTRATOS.md` §1). Arquivo compartilhado: só adição, em mudança separada, anotada no fim deste arquivo.
+- Nenhum dos dois sobrescreve o trabalho do outro. Se houver conflito, **pare e anote aqui**.
+- Integração em `main` só com `npm test` verde, por PR revisada.
+- Ao começar uma tarefa, marque `[~]` e o nome da branch. Ao integrar, marque `[x]`.
+
+Legenda: `[ ]` a fazer · `[~]` em andamento · `[x]` integrada
+
+---
+
+## Fase 0: preparação (Claude Code), feita
+
+- [x] Projeto modular em `app/` (componentes, páginas, estilos, serviços, banco, dados), sem mudar o comportamento. O DOM das 9 páginas é idêntico ao da v2.
+- [x] Testes no repositório (`testes/`): módulos, auditoria do banco, 59 fluxos, responsivo.
+- [x] Servidor local sem dependências e `Abrir-Zenite.command`.
+- [x] Contratos de dados (`docs/CONTRATOS.md`), `Store.ext()`, `extra` nas tentativas, rotas registráveis (`rota: true`).
+- [x] `AGENTS.md`, `TASKS.md`, `CLAUDE.md`.
+
+---
+
+## CLAUDE CODE: dados, contas, banco e provas
+
+Arquivos principais: `app/js/dados/*`, `app/js/servicos/sessoes.js`, `app/provas/**`, `ferramentas/**`, `app/js/paginas/{provas,simulados,caderno}.js` e seus CSS.
+
+| # | Tarefa | Branch | Entrega | Depende de |
+|---|---|---|---|---|
+| C1 | **Contas individuais e autenticação** | `claude/contas` | Login (e-mail/senha ou link mágico), vários perfis por navegador usando o registro `zenite:perfis` já existente, tela de conta. Sem conta, continua funcionando como hoje (perfil `local`). | — |
+| C2 | **Persistência e sincronização** | `claude/sincronizacao` | Backend (a decidir com o Marco: Supabase/Firebase/próprio) guardando o documento `D`. Sincronização entre aparelhos com mesclagem por tentativa (`attempts` só cresce, então a união por `id` resolve) e por `ref` de XP. Exportar e importar o backup em JSON. A API da Store não muda. | C1 |
+| C3 | **Ampliação do banco de questões** | `claude/banco-<prova>` (uma por prova) | Novas provas reais (UFRGS 2026, PUCRS Inverno, anos anteriores), cada uma com JSON, figuras, PDF e gabarito oficial. `auditoria.js` limpo. | C4 ajuda |
+| C4 | **Importação e validação de provas** | `claude/importacao` | Ferramentas de `ferramentas/provas/` num fluxo único e documentado. Validação de esquema do JSON (campos do contrato §2), checagem de gabarito oficial contra o PDF de gabarito e relatório de diferenças. | — |
+| C5 | **Simulados e provas anteriores** | `claude/simulados` | Simulado montado (por matéria, por tamanho, misto UFRGS/PUCRS), tempo oficial por prova, folha de respostas, histórico de tentativas de cada prova, provas anteriores navegáveis por ano. | C3 para mais provas |
+
+## CODEX: estudo inteligente, análise e experiência
+
+Arquivos principais: `app/js/servicos/desempenho.js`, `app/js/paginas/{questoes,desempenho,revisao,inicio,perfil}.js`, `app/css/paginas/` dessas páginas e arquivos novos em `app/js/recursos/` e `app/css/recursos/`.
+
+Dados próprios **só** em `Store.ext('<nome>')` (nome reservado em cada linha abaixo) e em `extra` da tentativa. Não edite `store.js`. Se precisar de algo na Store, peça aqui na seção "Pedidos".
+
+| # | Tarefa | Branch | `Store.ext` | Entrega |
+|---|---|---|---|---|
+| X1 | **Grau de confiança nas respostas** | `codex/confianca` | `confianca` (preferências) | Antes de confirmar: "chutei · fiquei em dúvida · tenho certeza", gravado em `extra.confianca`. Mostra acerto por confiança (ex.: "certeza, mas errou" = ponto cego). |
+| X2 | **Caderno de erros inteligente** | `codex/caderno-erros` | `caderno-erros` | Erradas agrupadas por causa (conteúdo, distração, chute, tempo), nota do aluno por questão, filtro por matéria e prova, "refazer só estas" via `Sess`. |
+| X3 | **Revisão espaçada** | `codex/revisao-espacada` | `revisao-espacada` | Agenda própria (ex.: SM-2) que parte de `D.srs` e das tentativas. Fila do dia na Revisão. Não substitui `D.srs` (é do Claude). |
+| X4 | **Mapa de domínio dos conteúdos** | `codex/mapa-dominio` | `mapa-dominio` | Mapa matéria → conteúdo com nível de domínio (taxa de acerto na 1ª tentativa, volume, recência). Usa `Store.analyze` e `ZBank.info.porConteudo`. |
+| X5 | **Planejamento inteligente de estudos** | `codex/plano` | `plano-estudos` | Plano semanal a partir da data da prova (`ZBank.provas[].data`), do mapa de domínio e do tempo disponível. Abre sessões com `Sess`. |
+| X6 | **Análise avançada de desempenho** | `codex/analise` | `analise` | Evolução por conteúdo, tempo por questão vs. acerto, comparação UFRGS × PUCRS por área, tendências. Na página Desempenho. |
+| X7 | **Modo foco e ferramentas de resolução** | `codex/foco` | `foco` | Modo foco (esconde cabeçalho e distrações), cronômetro por questão, riscar alternativas, marcador no enunciado, rascunho. |
+| X8 | **Melhorias de UX** | `codex/ux-<tema>` | `ux` | Atalhos de teclado, acessibilidade (foco visível, leitores de tela), estados vazios, microcopy. Uma branch por tema. |
+
+Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo. X1 vem primeiro porque X2, X4 e X6 usam a confiança.
+
+---
+
+## Ordem de integração e pontos de contato
+
+1. Fase 0 (esta) entra em `main`.
+2. C4 e X1 podem andar juntas: não tocam nos mesmos arquivos.
+3. C1 e C2 mudam **onde** os dados ficam, não o formato. As tarefas do Codex não precisam esperar.
+4. Se X7 precisar mudar `nucleo/app.js` (ex.: esconder o cabeçalho), faça a mudança compartilhada antes, em PR `[compartilhado]`.
+5. Se C5 precisar de algo da página Questões (do Codex), peça aqui em vez de editar.
+
+## Pedidos entre agentes
+
+<!-- Formato: - [ ] (de → para) pedido · branch onde será feito -->
+- (vazio)
+
+## Mudanças compartilhadas
+
+<!-- Formato: - data · arquivo · o que foi adicionado · branch/PR -->
+- 2026-12-14 · `app/js/dados/store.js` · `Store.ext()`, `Store.CONTRATO`, `extra` em `Store.answer` · fase 0
+- 2026-12-14 · `app/js/nucleo/app.js` · rotas com `rota: true` são aceitas pelo roteador · fase 0
+
+## Conflitos em aberto
+
+- (nenhum)

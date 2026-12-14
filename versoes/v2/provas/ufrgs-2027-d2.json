@@ -1,0 +1,2090 @@
+{
+ "prova": {
+  "id": "ufrgs-2027-d2",
+  "vestibular": "UFRGS",
+  "ano": 2027,
+  "edicao": "2º dia · Alemão",
+  "curso": "Todos os cursos",
+  "data": "2026-11-29",
+  "titulo": "UFRGS 2027 · 2º dia",
+  "pdf": "provas/pdf/ufrgs-2027-2o-dia-alemao.pdf",
+  "gabarito": "zenite"
+ },
+ "textos": {
+  "pt-t1": {
+   "id": "pt-t1",
+   "label": "Texto 1",
+   "title": "Todos nós adorávamos caubóis",
+   "numbered": true,
+   "lines": [
+    "Nossa rua era essencialmente residencial.",
+    "Predominavam nela as casas de dois pisos",
+    "construídas no fim dos anos 70, como a nossa.",
+    "Eu nunca tinha morado em outro lugar. Perto",
+    "da esquina, havia uma guarita de madeira,",
+    "onde ficava um vigia, pago pelos moradores da",
+    "quadra. O vigia daquele ano se chamava",
+    "Leônidas. Devia ter, na época, a idade que eu",
+    "tenho hoje, não mais de vinte e seis anos nem",
+    "menos de vinte e dois, mas quando a gente",
+    "está na adolescência não crê que as pessoas",
+    "dessa faixa etária ainda possam ser chamadas",
+    "de jovens, achamos ao contrário muito natural",
+    "que elas nos ensinem biologia ou português,",
+    "que tratem nosso braço quebrado, que nos",
+    "vendam um violão, afinal já parecem tão",
+    "distantes, tão seguras, tão adultas, e só quando",
+    "chegarmos nessa idade é que perceberemos",
+    "que o abismo não era intransponível, que",
+    "sequer havia um abismo, que apenas os",
+    "detalhes nos separavam, no caso de Leônidas,",
+    "talvez mais, pois com o salário de vigia ele criava",
+    "dois meninos, cujas fotografias saíam da carteira",
+    "quando as conversas ficavam compridas.",
+    "Naquelas noites ruins de maio, eu me",
+    "sentava no jardim, pensando que não era justo",
+    "minha mãe me reservar o papel de vilã. E que",
+    "tal se eu fosse poupada das demonstrações",
+    "diárias de seu sofrimento? Eu esquentava",
+    "minhas mãos na xícara de chá. Uma vez que",
+    "Leônidas tinha de andar volta e meia por toda",
+    "a extensão de nossa quadra, ele invariavelmente",
+    "passava por mim, quero dizer, pelo outro lado",
+    "da grade. “Oi, Cora”. Ou então: “Boa noite,",
+    "Cora”. Às vezes, “Tu não sente frio, guria?”.",
+    "Sempre as mesmas frases.",
+    "Eu dava uma risadinha simpática. Quando",
+    "me cansava de não ter o que fazer no jardim,",
+    "ia para o quarto assistir televisão.",
+    "Mas, ao longo do ano, as coisas na minha",
+    "casa acabaram por melhorar, até que se",
+    "voltasse ao nível normal de acomodação.",
+    "Minha mãe continuou perguntando aonde eu",
+    "ia, e eu continuei falando a verdade somente",
+    "quando me interessava. Em janeiro, fiz",
+    "vestibular. Passei para jornalismo. Uma faixa",
+    "foi pendurada na nossa sacada. ARRASOU,",
+    "CORA! 8º LUGAR JORNALISMO – UFRGS. Meu",
+    "pai, sempre que tinha a oportunidade, entrava",
+    "em uma livraria e saía de lá com uma grande",
+    "obra embalada para presente, Truman Capote,",
+    "Norman Mailer, Tom Wolfe, porque em algum",
+    "jantar eu mencionara as palavras jornalismo",
+    "literário, e por sorte havia uma coleção inteira",
+    "de livros com esse nome. Quando as aulas",
+    "efetivamente iniciaram, eu já amava aquela",
+    "profissão o suficiente para estar imune a",
+    "desapontamentos. Fiz mais amigos em um",
+    "semestre do que em onze anos de escola.",
+    "Minha aparência começou a se transformar,",
+    "sobretudo depois que li O império efêmero, de",
+    "Gilles Lipovetsky, para a cadeira de teoria da",
+    "comunicação. Não foi a mudança que minhas",
+    "tias esperavam, é claro. Por exemplo, eu",
+    "transformei algumas calças jeans velhas em",
+    "shorts muito curtos. Soltei o cabelo, cortei o",
+    "cabelo, coloquei uma argolinha no nariz. Eu",
+    "gostava da ideia de estar me tornando mais",
+    "atraente e, na minha compreensão particular",
+    "de psicologia da moda, isso não queria dizer",
+    "tornar-se mais feminina. Ao contrário, minha",
+    "tendência era rejeitar tudo o que estivesse",
+    "contaminado com os conceitos de fragilidade",
+    "ou excesso de fofura, como laços, petit-pois,",
+    "rendas, sapato de boneca, acessórios dourados,",
+    "estampas de coração. Aquilo simplesmente não",
+    "tinha nada a ver comigo."
+   ],
+   "src": "Adaptado de: BENSIMON, Carol. Todos nós adorávamos caubóis. São Paulo: Companhia das Letras, 2019."
+  },
+  "pt-t2": {
+   "id": "pt-t2",
+   "label": "Texto 2",
+   "title": "Na ponta da língua",
+   "numbered": true,
+   "lines": [
+    "Embaixo das sobrancelhas ficam os olhos.",
+    "E se você, como eu, tem olhos que deixam",
+    "funcionalmente a desejar, pode usar óculos na",
+    "frente deles. Aqui temos um dos melhores",
+    "exemplos que eu conheço daqueles pares de",
+    "palavras que chegaram até nós por caminhos",
+    "distintos, mas partindo de um mesmo lugar.",
+    "Uma delas veio a pé e chegou aqui toda",
+    "lanhada, esfolada, cansadaça. A outra pegou",
+    "um Uber, saiu de casa bem mais tarde e",
+    "chegou cheirosa e intocada. Uma forma",
+    "“popular”, uma irmã “erudita”.",
+    "Pois olhos e óculos ........ ambas do latim",
+    "oculus. A forma erudita, além de demonstrar",
+    "uma gigantesca falta de imaginação na hora de",
+    "dar nome a um instrumento de auxílio ........",
+    "visão, ostenta aquelas já conhecidas marcas de",
+    "sua posição elevada: proparoxítona, mantendo",
+    "a consoante desvozeada entre vogais e, pra",
+    "piorar, pluralia tantum.",
+    "Sim. Esse é o termo da gramática tradicional",
+    "para as palavras que existem “apenas como",
+    "plurais”. E os óculos são talvez o mais famoso e",
+    "o mais renitente dos exemplos desse fenômeno.",
+    "Sim, “renitente”.",
+    "Porque é o meu momento de confessar,",
+    "cara leitora, caro leitor, que eu também tenho",
+    "um ogro conservador dentro de mim. Todo",
+    "mundo tem. E não é porque o sujeito faz toda",
+    "uma formação em linguística, aprende e repete",
+    "aos quatro ventos que preconceito é",
+    "preconceito, que a mudança permanente é a",
+    "única lei que de fato impera na língua e que o",
+    "coletivo dos falantes ........ de sempre fazer",
+    "valer sua vontade… nem sempre é por causa",
+    "disso tudo que ele vai conseguir sufocar todas",
+    "as vozinhas rezinguentas que carrega. Eu hoje",
+    "já tolero bem que alguém se refira ao objeto",
+    "de metal que eu trago na frente da cara como o",
+    "teu óculos. Mas ainda corrijo se aparece no",
+    "texto de um aluno (a norma ainda é outra) e",
+    "ainda insisto em soar tiozão gramatiqueiro",
+    "quando me refiro aos meus óculos. Desculpa aí.",
+    "Curioso é que, no caso de binóculo, a",
+    "gente simplesmente usa o singular. Mas, fora",
+    "os personagens de Dalton Trevisan, acho que",
+    "meu óculo ainda está longe de ser a regra no",
+    "uso dos brasileiros.",
+    "Outras palavras desse tipo continuam",
+    "mantendo seu uso apenas no plural. Pense em",
+    "parabéns, pêsames, condolências, férias, fezes",
+    "(que no tempo de Machado de Assis ainda",
+    "queriam dizer “borra”: ele falava em “beber até",
+    "as fezes”). Outras ainda têm cara de plurais,",
+    "mas são de fato usadas no singular, como lápis",
+    "e pires, o que não impede a hipercorreção de",
+    "alguns falantes que pensam estar mais certos",
+    "que os outros ao se referir a um pire.",
+    "Eu, no meu tempo de vida, já pude",
+    "acompanhar a migração de bodas da posição",
+    "pluralia tantum para um uso singular de",
+    "normal. “A boda de fulano e sicrano”. A vez dos",
+    "óculos pode chegar também.",
+    "Algumas listas online de palavras que",
+    "existem apenas no plural incluem pazes, da",
+    "expressão fazer as pazes. Mas é muito mais do",
+    "que claro que aí se trata apenas do plural",
+    "legítimo da palavra paz, que simplesmente",
+    "ficou cristalizada no plural nessa única",
+    "construção. A gente nunca diria fazer a nossa",
+    "paz. A língua tem dessas esquisitices.",
+    "Já a forma popular olho, aquela, toda",
+    "suarenta e molambenta por ter passado por",
+    "séculos de caminhada até chegar aqui,",
+    "também ostenta essas marcas. O que",
+    "aconteceu ali foi a supressão do u que já era",
+    "pós-tônico na forma vulgar, gerando oclus e",
+    "fugindo da proparoxítona, a regularização do",
+    "final em o e, depois, uma saída ....... mais, e",
+    "mais curiosa, para aquele estranho encontro cl.",
+    "E nós nem fomos os mais radicais. Pense",
+    "na França oculu (singular) gerou œil que",
+    "(pronunciado com aquele é de biquinho",
+    "seguido de um i, e só, o l está ali cumprindo",
+    "dever de marcar a etimologia), e a forma plural",
+    "acabou gerando yeux (pronunciado agora como",
+    "que do avesso: um i seguido de um ê com",
+    "biquinho). Parece sadismo. E você aí reclamando",
+    "que o plural de qualquer é quaisquer."
+   ],
+   "src": "Adaptado de: GALINDO, Caetano. Na ponta da língua: o nosso português da cabeça aos pés. São Paulo: Companhia das Letras, 2025."
+  },
+  "de-t1": {
+   "id": "de-t1",
+   "label": "Text 1",
+   "title": "Geselliges Essen",
+   "lang": "de",
+   "numbered": true,
+   "lines": [
+    "Geselliges Essen, bei dem alle ihre",
+    "Gerichte teilen.",
+    "Geselliges Essen, bei dem alle von denselben",
+    "Tellern probieren – für viele Menschen auf der",
+    "Welt ist das …….. Selbstverständlichkeit. In",
+    "Deutschland hingegen haben viele am liebsten",
+    "ihr eigenes Gericht. Auf Social Media wird diese",
+    "deutsche Eigenheit lebhaft diskutiert. In einem",
+    "TikTok-Video will eine Frau mit ihren",
+    "Freundinnen alles teilen, aber die bestellen",
+    "lieber „was eigenes“. Die Kommentarspalte",
+    "füllt sich mit Zustimmung. „Ich hasse es, Essen",
+    "zu teilen“, schreibt ein Nutzer. Ein anderer",
+    "kommentiert: „Ich will nur das essen, was ich",
+    "mir aussuche. Und davon auch alles.“ Für",
+    "manche kommt …….. auf die Speise an: „Pizza",
+    "und Pommes sind okay, aber alles andere",
+    "absolut nicht“.",
+    "Es gibt offenbar mehrere Gründe, warum das",
+    "gemeinsame Essen von einem Teller für viele",
+    "unangenehm ist. Manche fürchten, am Ende zu",
+    "wenig abzubekommen und hungrig nach",
+    "Hause zu gehen. Andere können sich nicht",
+    "entspannen, weil sie darauf achten, nicht „zu",
+    "viel“ zu nehmen. Auch Hygiene spielt eine",
+    "Rolle: „Sobald jemand mit seinem Besteck in",
+    "mein Essen will, ist es vorbei“, schreibt jemand",
+    "bei TikTok. Hinzu kommt, dass das Aufteilen",
+    "der Rechnung durch geteilte Gerichte",
+    "komplizierter wird. Soziologin Alexandra Sept",
+    "bestätigt, dass wir „in Deutschland nicht so",
+    "gern Gerichte teilen.“ …….. jungen Menschen",
+    "der Gen Z in Deutschland seien Restaurants, in",
+    "denen Gerichte geteilt werden, zwar",
+    "zunehmend beliebt. Dass sich diese Esskultur",
+    "grundsätzlich stärker etabliert, würde jedoch",
+    "mehr als eine Generation dauern, erklärt die",
+    "Expertin."
+   ],
+   "src": "Adaptado de: https://www.fr.de/panorama/restaurant-in-anderen-laendern-normal-daran-scheitern-deutsche-im-zr-94407440.html. Acesso em: 22 jul. 2026."
+  },
+  "de-t2": {
+   "id": "de-t2",
+   "label": "Text 2",
+   "title": "„Ich glaube, wir brauchen wieder eine Anwesenheitspflicht“",
+   "lang": "de",
+   "numbered": true,
+   "lines": [
+    "\"Ich glaube, wir brauchen wieder eine",
+    "Anwesenheitspflicht\"",
+    "Eine allgemeine Anwesenheitspflicht für alle",
+    "Vorlesungen gibt es an deutschen",
+    "Universitäten grundsätzlich nicht. Ein Interview",
+    "der ZEIT mit Jürgen Overhoff.",
+    "DIE ZEIT: Herr Overhoff, Sie haben die",
+    "Beobachtung gemacht, dass immer weniger",
+    "Studierende in die Seminare und Vorlesungen",
+    "kommen. Was passiert da?",
+    "Jürgen Overhoff: Zu Beginn kommen immer",
+    "alle. Die wollen wissen, wie es läuft. In der",
+    "zweiten Woche kommen schon sehr viel",
+    "weniger, manchmal nur noch die Hälfte. Ab der",
+    "vierten Woche kam jetzt im Wintersemester",
+    "nur noch ein Drittel, ab der siebten, achten",
+    "Woche war sogar nur noch ein Fünftel bis ein",
+    "Sechstel der Angemeldeten da.",
+    "ZEIT: Ist das zum Semesterende nicht",
+    "normal?",
+    "Overhoff: Gegen Ende des Semesters fehlte",
+    "früher vielleicht mal ein Drittel. Dass jetzt",
+    "schon früh so viele wegbleiben, ist etwas",
+    "vollkommen Neues. Ich habe nichts",
+    "dergleichen in den vergangenen 40 Jahren als",
+    "Student, Dozent und Professor erlebt.",
+    "ZEIT: Sie sind Bildungsforscher. Die",
+    "pädagogische Lehrmeinung lautet seit je:",
+    "Wenn die Studierenden fernbleiben, liegt es an",
+    "den Lehrenden.",
+    "Overhoff: Deswegen habe ich bei den",
+    "Kollegen nachgefragt. Die waren zuerst nicht",
+    "gerade gesprächsfreudig, weil sie sich vielleicht",
+    "ein bisschen geschämt haben. Es ging im",
+    "vergangenen Semester hier in Münster nämlich",
+    "fast allen so. Und ich habe Ähnliches",
+    "inzwischen verbürgt von Kollegen aus den",
+    "meisten anderen deutschen Unis gehört. In",
+    "Münster hat unser Rektorat das Thema nun",
+    "offiziell ganz oben auf die Agenda gesetzt.",
+    "ZEIT: Welche Disziplinen sind betroffen?",
+    "Overhoff: Vor allem die",
+    "Geisteswissenschaften.",
+    "ZEIT: Haben Sie dafür eine Erklärung?",
+    "Overhoff: In den Naturwissenschaften gibt es",
+    "häufiger praktische Elemente, etwa die Arbeit",
+    "im Labor. In den Geisteswissenschaften geht",
+    "es dagegen meist um Texte. Man soll sich im",
+    "Seminar Gedanken machen, Argumente",
+    "entwickeln, sich austauschen, reflektieren. Und",
+    "offenbar meinen deshalb viele Studierende, sie",
+    "könnten sich diese Art Wissen auch ohne",
+    "Anwesenheit aneignen."
+   ],
+   "src": "Nach: https://www.zeit.de/2026/06/anwesenheit-universitaeten-geisteswissenschaftenjuergen-overhoff. Abgerufen am: 23 jul. 2026."
+  },
+  "epilogos": {
+   "id": "epilogos",
+   "label": "Excerto 1",
+   "title": "Epílogos",
+   "author": "Gregório de Matos e Guerra",
+   "numbered": false,
+   "verse": true,
+   "lines": [
+    "Que falta nesta cidade?................Verdade",
+    "Que mais por sua desonra?...........Honra",
+    "Falta mais que se lhe ponha..........Vergonha.",
+    "",
+    "O demo a viver se exponha,",
+    "Por mais que a fama a exalta,",
+    "numa cidade, onde falta",
+    "Verdade, Honra, Vergonha.",
+    "",
+    "Quem a pôs neste socrócio?..........Negócio",
+    "Quem causa tal perdição?.............Ambição",
+    "E o maior desta loucura?...............Usura.",
+    "",
+    "Notável desventura",
+    "de um povo néscio, e sandeu,",
+    "que não sabe, que o perdeu",
+    "Negócio, Ambição, Usura.",
+    "",
+    "(...)",
+    "",
+    "E que justiça a resguarda?.............Bastarda",
+    "É grátis distribuída?......................Vendida",
+    "Que tem, que a todos assusta?.......Injusta.",
+    "",
+    "Valha-nos Deus, o que custa,",
+    "o que El-Rei nos dá de graça,",
+    "que anda a justiça na praça",
+    "Bastarda, Vendida, Injusta.",
+    "",
+    "A Câmara não acode?...................Não pode",
+    "Pois não tem todo o poder?...........Não quer",
+    "É que o governo a convence?........Não vence.",
+    "",
+    "Que haverá que tal pense,",
+    "que uma Câmara tão nobre",
+    "por ver-se mísera, e pobre",
+    "Não pode, não quer, não vence."
+   ]
+  },
+  "brasil": {
+   "id": "brasil",
+   "label": "Excerto 2",
+   "title": "Brasil",
+   "author": "Cazuza, Jorge Israel e Nilo Romero",
+   "numbered": false,
+   "verse": true,
+   "lines": [
+    "Não me convidaram",
+    "Pra esta festa pobre",
+    "Que os homens armaram",
+    "Pra me convencer",
+    "A pagar sem ver",
+    "Toda essa droga",
+    "Que já vem malhada",
+    "Antes de eu nascer",
+    "",
+    "Não me ofereceram",
+    "Nem um cigarro",
+    "Fiquei na porta",
+    "Estacionando os carros",
+    "",
+    "Não me elegeram",
+    "Chefe de nada",
+    "O meu cartão de crédito",
+    "É uma navalha",
+    "",
+    "Brasil",
+    "Mostra tua cara",
+    "Quero ver quem paga",
+    "Pra gente ficar assim",
+    "Brasil",
+    "Qual é o teu negócio",
+    "O nome do teu sócio",
+    "Confia em mim"
+   ]
+  },
+  "demonio": {
+   "id": "demonio",
+   "label": "Excerto",
+   "title": "O demônio familiar",
+   "author": "José de Alencar",
+   "numbered": false,
+   "lines": [
+    "[...] O único inocente é aquele que não tem imputação, e que fez apenas uma travessura de criança, levado pelo instinto da amizade. Eu o corrijo, fazendo do autômato um homem; restituo-o à sociedade, porém expulso-o do seio de minha família e fecho-lhe para sempre a porta da minha casa. (...) Toma: é a tua carta de liberdade, ela será a tua punição de hoje em diante, porque as tuas faltas recairão unicamente sobre ti; porque a moral e a lei te pedirão uma conta severa de tuas ações."
+   ],
+   "src": "(ALENCAR, J. <em>O demônio familiar</em>. São Paulo: Martim Claret, 2010. p. 129.)"
+  },
+  "sangue": {
+   "id": "sangue",
+   "label": "Canção",
+   "title": "Sangue latino",
+   "author": "Paulinha Mendonça, gravada por Secos & Molhados",
+   "numbered": false,
+   "verse": true,
+   "lines": [
+    "Jurei mentiras e sigo sozinho",
+    "Assumo os pecados",
+    "Os ventos do norte não movem moinhos",
+    "E o que me resta é só um gemido",
+    "Minha vida, meus mortos, meus caminhos tortos",
+    "Meu sangue latino",
+    "Minh'alma cativa",
+    "Rompi tratados, traí os ritos",
+    "Quebrei a lança, lancei no espaço",
+    "Um grito, um desabafo",
+    "E o que me importa é não estar vencido"
+   ]
+  },
+  "mariarosa": {
+   "id": "mariarosa",
+   "label": "Canção 1",
+   "title": "Maria Rosa",
+   "author": "Lupicínio Rodrigues",
+   "numbered": false,
+   "verse": true,
+   "lines": [
+    "Vocês estão vendo aquela mulher de cabelos brancos",
+    "Vestindo farrapos calçando tamancos",
+    "Pedindo nas portas pedaços de pão?",
+    "A conheci quando moça era um anjo de formosa",
+    "Seu nome é Maria Rosa, seu sobrenome: Paixão",
+    "Os trapos de sua veste não é só necessidade",
+    "Cada um para ela representa uma saudade",
+    "Ou de um vestido de baile, ou de um presente, talvez",
+    "Que algum dos seus apaixonados lhe fez",
+    "Quis certo dia Maria pôr a fantasia de tempos passados",
+    "Pôr em sua galeria uns novos apaixonados",
+    "Esta mulher que outrora a tanta gente encantou",
+    "Nenhum olhar teve agora, nenhum sorriso encontrou",
+    "Então dos velhos vestidos que foram outrora sua predileção",
+    "Mandou fazer essa capa de recordação",
+    "Vocês, marias de agora, amem somente uma vez",
+    "Pra que mais tarde esta capa não sirva em vocês"
+   ]
+  },
+  "moinho": {
+   "id": "moinho",
+   "label": "Canção 2",
+   "title": "O mundo é um moinho",
+   "author": "Cartola",
+   "numbered": false,
+   "verse": true,
+   "lines": [
+    "Ainda é cedo, amor",
+    "Mal começaste a conhecer a vida",
+    "Já anuncias a hora de partida",
+    "Sem saber mesmo o rumo que irás tomar",
+    "",
+    "Preste atenção, querida",
+    "Embora eu saiba que estás resolvida",
+    "Em cada esquina cai um pouco tua vida",
+    "Em pouco tempo não serás mais o que és",
+    "",
+    "Ouça-me bem, amor",
+    "Preste atenção, o mundo é um moinho",
+    "Vai triturar teus sonhos, tão mesquinho",
+    "Vai reduzir as ilusões a pó",
+    "",
+    "Preste atenção, querida",
+    "De cada amor tu herdarás só o cinismo",
+    "Quando notares, estás à beira do abismo",
+    "Abismo que cavaste com os teus pés"
+   ]
+  },
+  "krenak": {
+   "id": "krenak",
+   "label": "Excerto",
+   "title": "Ideias para adiar o fim do mundo",
+   "author": "Ailton Krenak",
+   "numbered": false,
+   "lines": [
+    "O rio Doce, que nós, os Krenak, chamamos de Watu, nosso avô, é uma pessoa, não um recurso, como dizem os economistas. Ele não é algo de que alguém possa se apropriar; é uma parte da nossa construção como coletivo que habita um lugar específico, onde fomos gradualmente confinados pelo governo para podermos viver e reproduzir as nossas formas de organização (...). [...] Quando despersonalizamos o rio, a montanha, quando tiramos deles os seus sentidos, considerando que isso é atributo exclusivo dos humanos, nós liberamos esses lugares para que se tornem resíduos da atividade industrial e extrativista. Do nosso divórcio das integrações e interações com a nossa mãe, a Terra, resulta que ela está nos deixando órfãos, não só aos que em diferente graduação são chamados de índios, indígenas ou povos indígenas, mas a todos."
+   ],
+   "src": "(KRENAK, A. <em>Ideias para adiar o fim do mundo</em>. São Paulo: Companhia das Letras, 2020. p. 40-49-50.)"
+  },
+  "ratos": {
+   "id": "ratos",
+   "label": "Texto 1",
+   "title": "Os ratos",
+   "author": "Dyonélio Machado",
+   "numbered": false,
+   "lines": [
+    "- Tu não pagaste o doutor, Naziazeno...",
+    "“- Não paga ninguém.”",
+    "[...]",
+    "O bonde, que deslizava numa corrida vertiginosa, para de súbito, travado com força. Há um meio tumulto dentro do veículo, com os passageiros lançados para a frente, os bancos desarticulando-se. Ouve-se a voz ralhada do motorneiro, praguejando para fora, para alguém que ainda se encontra na frente do carro.",
+    "[...]",
+    "Naziazeno mal percebe o que diz o motorneiro. Há um estribilho dentro do seu crânio: “Lhe dou mais um dia! tenho certeza” ... Quase ritmado: “Lhe dou mais um dia! tenho certeza” ... É que ele está-se fatigando, nem resta dúvida. A sua cabeça mesmo vem-se enchendo confusamente de coisas estranhas, como num meio sonho, de figuras geométricas, de linhas em triângulo, em que sempre um ponto doloroso de há convergência... Tudo vai ter a esse ponto ... Verdadeira obsessão."
+   ],
+   "src": "(MACHADO, D. <em>Os ratos</em>. São Paulo: Todavia, 2022. p. 16-20-21.)"
+  },
+  "falero": {
+   "id": "falero",
+   "label": "Texto 2",
+   "title": "Mas em que mundo tu vive?",
+   "author": "José Falero",
+   "numbered": false,
+   "lines": [
+    "Há três décadas que ando pelas ruas de Porto Alegre. Frequentei as quebradas mais profundas desta cidade e, ocasionalmente, alguns dos setores mais luxuosos também. Só que eu nunca tive direito a Porto Alegre. E, mais do que isso, nunca tive sequer consciência de não ter direito à cidade.",
+    "Os subempregos me fizeram ir para lá e para cá, sacolejando dentro de ônibus lotados. Eu via os prédios do Centro passando pela janela e, durante anos a fio, eles nunca me disseram nada. Era como se nem mesmo fossem de verdade. Era como se fossem só parte de um gigantesco cenário de papelão, morto, sem vida, sem histórias."
+   ],
+   "src": "(FALERO, J. <em>Mas em que mundo tu vive?</em> São Paulo: Todavia, 2021. p. 162.)"
+  },
+  "visao": {
+   "id": "visao",
+   "label": "Excerto",
+   "title": "A visão das plantas",
+   "author": "Djaimilia Pereira de Almeida",
+   "intro": "Trecho final do romance.",
+   "numbered": false,
+   "lines": [
+    "Anos depois de ter regressado, os que haviam sabido capitão Celestino de volta tinham morrido. As suas viagens vinham à conversa na lota. Lembravam-no como a um herói remoto e não como o velho que ainda vivia na casa da rua dos choupos. Os rumores sobre o seu passado feroz eram já cantigas de pescadores quando, numa noite de Inverno, acabou os seus dias, sem uma dúvida na consciência tranquila.",
+    "Trazido pelo médico, padre Alfredo veio benzer o corpo na manhã seguinte. O defunto estava lívido e sereno. A sua cor e as rugas confundiam-se com o lençol amarrotado. À saída de casa, a visão das plantas pareceu-lhe uma aleluia pela passagem da alma do capitão. As rosas, os cravos, os abetos, a ameixoeira ainda não sabiam que o seu amigo tinha morrido. Alfredo contemplou o raio de luz que, iluminando as folhas, reflectiu no orvalho sobre as flores, os frutos, os espinhos. “Meu pequeno pirata”, gracejou entredentes. As palavras escondiam cobiça. Nas suas mãos pias, todas as plantas morriam."
+   ]
+  },
+  "conversa": {
+   "id": "conversa",
+   "label": "Poema",
+   "title": "conversa de senhoras",
+   "author": "Ana Cristina César, A teus pés",
+   "numbered": false,
+   "verse": true,
+   "lines": [
+    "Não preciso nem casar",
+    "Tiro dele tudo que preciso",
+    "Não saio mais daqui",
+    "Duvido muito",
+    "Esse assunto de mulher já terminou",
+    "O gato comeu e regalou-se",
+    "Ele dança que nem um realejo",
+    "Escritor não existe mais",
+    "Mas também não precisa virar deus",
+    "Tem alguém na casa",
+    "Você acha que ele aguenta?",
+    "Sr. ternura está batendo",
+    "Eu não estava nem aí",
+    "Conchavando: eu faço a tréplica",
+    "Armadilha: louca pra saber",
+    "Ela é esquisita",
+    "Também você mente demais",
+    "Ele está me patrulhando",
+    "Para quem você vendeu seu tempo?",
+    "Não sei dizer: fiquei com o gauche",
+    "Não tem a menor lógica",
+    "Mas e o trampo?",
+    "Ele está bonzinho",
+    "Acho que é mentira",
+    "Não começa"
+   ]
+  },
+  "quincas": {
+   "id": "quincas",
+   "label": "Excerto",
+   "title": "Quincas Borba",
+   "author": "Machado de Assis",
+   "intro": "Quincas conta como ocorreu a morte de sua avó.",
+   "numbered": false,
+   "lines": [
+    "– Foi no Rio de Janeiro – começou ele –, defronte da Capela Imperial, que era então Real, em dia de grande festa; minha avó saiu, atravessou o adro, para ir ter à cadeirinha, que a esperava no Largo do Paço. Gente como formiga. O povo queria ver entrar as grandes senhoras nas suas ricas traquitanas. No momento em que minha avó saía do adro para ir à cadeirinha, um pouco distante, aconteceu espantar-se uma das bestas de uma sege; a besta disparou, a outra imitou-a, confusão, tumulto, minha avó caiu, e tanto as mulas como a sege passaram-lhe por cima. Foi levada em braços para uma botica da Rua Direita, veio um sangrador, mas era tarde; tinha a cabeça rachada, uma perna e o ombro partidos, era toda sangue; expirou minutos depois.",
+    "– Foi realmente uma desgraça – disse Rubião.",
+    "– Não.",
+    "– Não?",
+    "– Ouve o resto. Aqui está como se tinha passado o caso. O dono da sege estava no adro, e tinha fome, muita fome, porque era tarde, e almoçara cedo e pouco. Dali pôde fazer sinal ao cocheiro; este fustigou as mulas para ir buscar o patrão. A sege no meio do caminho achou um obstáculo e derrubou-o; esse obstáculo era minha avó. O primeiro ato dessa série de atos foi um movimento de conservação: Humanitas tinha fome. Se, em vez de minha avó, fosse um rato ou um cão, é certo que minha avó não morreria, mas o fato era o mesmo; Humanitas precisa comer. Se em vez de um rato ou de um cão, fosse um poeta, Byron ou Gonçalves Dias, diferia o caso no sentido de dar matéria a muitos necrológios; mas o fundo subsistia. O universo ainda não parou por lhe faltarem alguns poemas mortos em flor na cabeça de um varão ilustre ou obscuro; mas Humanitas (e isto importa, antes de tudo), Humanitas precisa comer."
+   ]
+  },
+  "macunaima": {
+   "id": "macunaima",
+   "label": "Excerto",
+   "title": "Macunaíma",
+   "author": "Mário de Andrade",
+   "numbered": false,
+   "lines": [
+    "Era junho e o tempo estava inteiramente frio. A macumba se rezava lá no Mangue no zungu da tia Ciata, feiticeira como não tinha outra, mãe de santo famanada e cantadeira ao violão. Às vinte horas Macunaíma chegou na biboca levando debaixo do braço o garrafão de pinga obrigatório. Já tinha muita gente lá, gente direita, gente pobre, advogados garçons pedreiros meias-colheres deputados gatunos, todas essas gentes e a função ia principiando. Macunaíma tirou os sapatos e as meias como os outros e enfiou no pescoço a milonga feita de cera de vespa tatucaba e raiz seca de açacu. Entrou na sala cheia e afastando a mosquitada foi de quatro saudar a candomblezeira imóvel sentada na tripeça, não falando um isto. Tia Ciata era uma negra velha com um século no sofrimento, javevó e galguincha com a cabeleira branca esparramada feito luz em torno da cabeça pequetita. Ninguém mais não enxergava olhos nela, era só ossos duma compridez já sonolenta pendependendo pro chão de terra."
+   ]
+  },
+  "rosa": {
+   "id": "rosa",
+   "label": "Entrevista",
+   "title": "Guimarães Rosa a Günther Lorenz",
+   "numbered": false,
+   "lines": [
+    "Deste modo a gente se habitua, e narra estórias que corre por nossas veias e penetra em nosso corpo, em nossa alma, porque o sertão é a alma de seus homens. Assim, não é de estranhar que a gente comece desde muito jovem. Deus meu! No sertão, o que pode uma pessoa fazer do seu tempo livre a não ser contar estórias? A única diferença é simplesmente que eu, em vez de contá-las, escrevia.",
+    "[...]",
+    "Sim, com isto eu já disse todo o fundamental sobre minha relação com a língua. É um relacionamento familiar, amoroso. A língua e eu somos um casal de amantes que juntos procriam apaixonadamente, mas a quem até hoje foi negada a bênção eclesiástica e científica. Entretanto, como sertanejo, a falta de tais formalidades não me preocupa. Minha amante é mais importante para mim."
+   ]
+  }
+ },
+ "questoes": [
+  {
+   "id": "ufrgs-2027-d2-1",
+   "n": 1,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as seguintes afirmações sobre ideias expressas pelo texto.\nI - O texto aborda o modo como a narradora-personagem reflete sobre sua adolescência, período pouco distante do momento em que relata os acontecimentos vividos à época.\nII - A narradora-personagem reflete sobre o modo como, na adolescência, concebia a separação entre esse período e a vida adulta, ainda que esses dois momentos fossem próximos.\nIII - A narradora-personagem compara a sua vida antes de ter passado no vestibular com a sua vida após a entrada na faculdade de jornalismo, apresentando sentimento nostálgico da adolescência.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-2",
+   "n": 2,
+   "materia": "Português",
+   "conteudo": "Pronomes e pessoa do discurso",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as seguintes afirmações sobre os usos da primeira pessoa do plural, no primeiro parágrafo do texto.\nI - O uso da primeira pessoa do plural em <em>Nossa</em> (l. 01) tem o mesmo sentido que <em>nos</em> (l. 14), pois ambos os usos se referem à narradora-personagem (“eu”) e aos moradores de sua rua.\nII - Os verbos <em>achamos</em> (l. 13) e <em>chegarmos</em> (l. 18), na primeira pessoa do plural, fazem referência à narradora-personagem (“eu”) e às demais pessoas adolescentes.\nIII - Os usos da primeira pessoa do plural em <em>nos</em> (l. 15 e 21) no parágrafo referem-se à narradora-personagem e aos leitores.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e III.",
+    "I, II e III."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-3",
+   "n": 3,
+   "materia": "Português",
+   "conteudo": "Concordância",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Se a palavra <em>guarita</em> (l. 05) estivesse no plural, quantas outras palavras na frase deveriam ser alteradas para fins de concordância sintática?"
+    }
+   ],
+   "alternativas": [
+    "Uma.",
+    "Duas.",
+    "Três.",
+    "Quatro.",
+    "Cinco."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-4",
+   "n": 4,
+   "materia": "Português",
+   "conteudo": "Semântica",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as afirmações abaixo.\n( ) A palavra <em>hoje</em> (l. 09) faz referência ao momento em que o texto foi publicado.\n( ) A palavra <em>talvez</em> (l. 22) expressa um sentido de casualidade sobre as diferenças entre a narradora-personagem e o vigia.\n( ) O advérbio <em>invariavelmente</em> (l. 32) expressa a ideia de constância do encontro do vigia com a narradora-personagem.\n( ) A conjunção <em>Mas</em> (l. 40) assinala, no discurso narrativo, um momento de mudança na vida da narradora-personagem.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "F – F – V – V.",
+    "V – F – V – F.",
+    "F – F – V – F.",
+    "V – V – F – V.",
+    "F – V – F – F."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-5",
+   "n": 5,
+   "materia": "Português",
+   "conteudo": "Pontuação",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, sobre o emprego de sinais de pontuação no texto.\nI - Inserção de vírgulas imediatamente antes e imediatamente depois da expressão <em>ao contrário</em> (l. 13).\nII - Substituição da vírgula imediatamente antes de <em>afinal</em> (l. 16) por um ponto e vírgula e inserção de vírgula imediatamente depois de <em>afinal</em> (l. 16).\nIII - Supressão das vírgulas que aparecem antes de <em>Cora</em> (l. 34 e 35).\nQuais dessas sugestões poderiam ser efetuadas sem que se incorresse em erro no emprego de pontuação?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-6",
+   "n": 6,
+   "materia": "Português",
+   "conteudo": "Discurso direto",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O fragmento “Tu não sente frio, guria?” (l. 35) está entre aspas porque a narradora-personagem"
+    }
+   ],
+   "alternativas": [
+    "procura mostrar a preocupação de Leônidas com o bem-estar dos moradores da rua.",
+    "incorpora a fala do outro ao seu discurso e a caracteriza como não sendo de sua autoria.",
+    "visa realçar o modo como o vigia Leônidas cuidava da quadra em que ela morava.",
+    "procura mostrar onde habita, ao destacar formas linguísticas ligadas à região Sul do Brasil.",
+    "visa caracterizar a fala informal presente em diálogos internos ao discurso narrativo."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-7",
+   "n": 7,
+   "materia": "Português",
+   "conteudo": "Coesão referencial",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que apresenta a ideia retomada pelo demonstrativo <em>Aquilo</em> (l. 76)."
+    }
+   ],
+   "alternativas": [
+    "Estar se tornando mais atraente.",
+    "Estar se tornando mais adulta e feminina.",
+    "Usar enfeites ou roupas com excesso de fofura.",
+    "Usar cabelo comprido e calças longas.",
+    "Rejeitar acessórios que expressassem fragilidade ou fofura."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-8",
+   "n": 8,
+   "materia": "Português",
+   "conteudo": "Crase e concordância",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que preenche corretamente as lacunas das linhas 13, 16, 34 e 79."
+    }
+   ],
+   "alternativas": [
+    "provêm – a – há – a.",
+    "provêm – à – há – a.",
+    "provem – à – a – à.",
+    "provém – a – a – à.",
+    "provém – à – há – à."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-9",
+   "n": 9,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a afirmação que melhor expressa o sentido global do texto."
+    }
+   ],
+   "alternativas": [
+    "O texto aborda as diferenças de evolução da forma oculus do latim para as línguas portuguesa e francesa, abordando essas diferenças pela pronúncia em uma e outra língua.",
+    "O texto mostra diferenças de concepções sobre os usos do plural entre falantes conservadores e falantes com formação em linguística, posicionando-se como linguista.",
+    "O texto aborda como palavras, a exemplo de olhos e óculos, tiveram uma origem comum, mostrando como óculos e outras palavras do português, existentes apenas como plurais, são usadas.",
+    "O texto problematiza o preconceito linguístico, valendo-se, como ilustração desse preconceito, dos usos feitos pelos falantes de palavras existentes apenas como plurais.",
+    "O texto aborda o fato de que, muitas vezes, o falante, ao se corrigir no uso de palavras existentes apenas como plurais (óculos, férias, lápis, pires), comete erros não aceitos pela gramática tradicional."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-10",
+   "n": 10,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as afirmações a seguir.\n( ) O autor diz usar a palavra óculos apenas em sua forma plural. Por isso, para o autor, seria correta a construção o óculos novo.\n( ) A palavra pires, segundo o autor, é sempre usada no plural; por isso, não se pode dizer um pires nem um pire.\n( ) As palavras parabéns, lápis e pazes, de acordo com o autor, só podem ser usadas em sua forma plural.\n( ) A forma singular boda, segundo o autor, é tão aceitável como a forma plural bodas no português contemporâneo.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – F – V.",
+    "V – V – F – F.",
+    "F – F – F – V.",
+    "F – F – V – V.",
+    "V – V – V – F."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-11",
+   "n": 11,
+   "materia": "Português",
+   "conteudo": "Coesão referencial",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as afirmações a seguir.\n( ) A forma <em>Aqui</em> (l. 04) refere-se à expressão <em>na frente deles</em> (l. 03-04).\n( ) A expressão <em>desse fenômeno</em> (l. 24) refere-se ao fenômeno <em>pluralia tantum</em> (l. 20).\n( ) A expressão <em>disso tudo</em> (l. 36) refere-se a tudo que foi escrito da linha 29 à linha 36.\n( ) A forma <em>ele</em> (l. 36) refere-se à expressão <em>o coletivo dos falantes</em> (l. 33-34).\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "F – V – F – F.",
+    "V – F – V – F.",
+    "F – F – V – V.",
+    "V – V – F – V.",
+    "F – V – V – F."
+   ],
+   "resposta": 4,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-12",
+   "n": 12,
+   "materia": "Português",
+   "conteudo": "Figuras de linguagem",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O fragmento <em>Uma delas veio a pé e chegou aqui toda lanhada, esfolada, cansadaça. A outra pegou um Uber, saiu de casa bem mais tarde e chegou cheirosa e intocada</em> (l. 08-11), no contexto em que está inserido, apresenta"
+    }
+   ],
+   "alternativas": [
+    "conotação, contraste e regionalismo.",
+    "eufemismos, generalidade e metonímias.",
+    "neologismos, afetividade e denotação.",
+    "informalidade, comparação e metáforas.",
+    "atualidade, despojamento e usos técnicos."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-13",
+   "n": 13,
+   "materia": "Português",
+   "conteudo": "Semântica",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, sobre o emprego de palavras no texto.\nI - O <em>porque</em> (l. 29) estabelece uma relação causal entre dois segmentos do texto.\nII - A forma adverbial <em>aqui</em> (l. 74) se refere ao território brasileiro.\nIII - O pronome <em>nós</em> (l. 81) se refere aos falantes da língua portuguesa.\nQuais dessas afirmações estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-14",
+   "n": 14,
+   "materia": "Português",
+   "conteudo": "Paráfrase",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as seguintes paráfrases do oitavo parágrafo do texto (l. 64-71).\nI - Algumas listas online de palavras que existem apenas no plural apresentam pazes, da expressão fazer as pazes. Porém, é evidente que, nesse caso, se trata somente do plural legítimo da palavra paz, que simplesmente ficou estabilizada no plural nessa única construção. Nós nunca diríamos fazer a nossa paz. A língua apresenta certas estranhezas.\nII - A gente nunca diria fazer a nossa paz, pois algumas listas online de palavras que existem apenas no plural incluem pazes, da expressão fazer as pazes. A língua, às vezes, tem esquisitices. Assim, é visível que, nessa ilustração, se tem apenas o plural legítimo da palavra paz, a qual simplesmente se solidificou no plural nessa única formulação.\nIII - A língua tem algumas bizarrices. A gente nunca diria fazer a nossa paz. Algumas listas online de palavras que existem apenas no plural incluem pazes, da expressão fazer as pazes. No entanto, é visível que, nessa ilustração, se tem apenas o plural legítimo da palavra paz, a qual simplesmente se estabilizou no plural nessa única estruturação.\nQual(is) construção(ões) parafrástica(s) preserva(m) as relações de sentido do parágrafo?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-15",
+   "n": 15,
+   "materia": "Português",
+   "conteudo": "Tipologia textual",
+   "texto": [
+    "pt-t1",
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em termos de tipologia textual, é correto afirmar que o Texto 1 é predominantemente ........, e o Texto 2 é predominantemente .........\nAssinale a alternativa que preenche corretamente as lacunas do enunciado acima, na ordem em que aparecem."
+    }
+   ],
+   "alternativas": [
+    "autobiográfico – descritivo-narrativo",
+    "descritivo-narrativo – injuntivo",
+    "injuntivo – dissertativo",
+    "autobiográfico – argumentativo",
+    "descritivo-narrativo – explicativo"
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-16",
+   "n": 16,
+   "materia": "Alemão",
+   "conteudo": "Gramática",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que preenche corretamente as lacunas das linhas 05, 16 e 32, nesta ordem."
+    }
+   ],
+   "alternativas": [
+    "eine – sie – Für",
+    "einen – es – In",
+    "eins – diese – Für",
+    "eine – es – Bei",
+    "einen – diesen – In"
+   ],
+   "resposta": 3,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-17",
+   "n": 17,
+   "materia": "Alemão",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que expressa melhor a ideia central do texto."
+    }
+   ],
+   "alternativas": [
+    "Compartilhar os pratos é praxe na Alemanha.",
+    "Não há consenso referente à ideia de todos compartilharem os pratos.",
+    "A tendência de todos compartilharem os pratos vai se estabelecer logo na Alemanha.",
+    "Quase ninguém tem o hábito de compartilhar os pratos na Alemanha.",
+    "Compartilhar os pratos tem mais vantagens do que desvantagens."
+   ],
+   "resposta": 1,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-18",
+   "n": 18,
+   "materia": "Alemão",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as afirmações abaixo, conforme elas estejam ou não de acordo com o texto.\n( ) As pessoas que compartilham todos os pratos fazem isso para poupar dinheiro.\n( ) O hábito de compartilhar os pratos é o assunto mais popular no TikTok.\n( ) A socióloga Alexandra Sept observa uma tendência nos jovens de frequentar restaurantes onde todos compartilham os pratos.\n( ) Provavelmente vai demorar mais do que uma geração para que a tendência de compartilhar os pratos se consolide na Alemanha.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – F – V.",
+    "V – F – V – F.",
+    "F – F – V – V.",
+    "V – V – F – F.",
+    "F – V – F – V."
+   ],
+   "resposta": 2,
+   "dif": "Fácil",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-19",
+   "n": 19,
+   "materia": "Alemão",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa em que a palavra extraída do texto está acompanhada de um sinônimo correto, pelo qual pode ser substituída no texto, sem alteração do sentido ou da estrutura frasal.\nI - <em>lebhaft</em> (l. 08) – intensiv\nII - <em>nur</em> (l. 14) – ausschließlich\nIII - <em>absolut</em> (l. 18) – gar\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 4,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-20",
+   "n": 20,
+   "materia": "Alemão",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O sinônimo mais adequado para a expressão <em>hingegen</em> (l. 06), no contexto em que se encontra, é"
+    }
+   ],
+   "alternativas": [
+    "jedoch.",
+    "dafür.",
+    "denn.",
+    "trotz.",
+    "daher."
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-21",
+   "n": 21,
+   "materia": "Alemão",
+   "conteudo": "Tradução",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Qual é a melhor tradução do seguinte segmento <em>In einem TikTok-Video will eine Frau mit ihren Freundinnen alles teilen, aber die bestellen lieber „was eigenes“.</em> (l. 08-11)?"
+    }
+   ],
+   "alternativas": [
+    "Em um vídeo do TikTok, uma mulher e suas amigas querem compartilhar tudo, ao invés de pedir “algo específico para cada uma”.",
+    "Em um vídeo do TikTok, uma mulher não quer compartilhar tudo com as amigas, em vez disso prefere “algo só para si”.",
+    "Um vídeo do TikTok mostra uma mulher que quer compartilhar tudo com as amigas, mas elas preferem não “dividir a conta”.",
+    "Em um vídeo do TikTok, uma mulher compartilha tudo com suas amigas, apesar de as amigas terem preferido pedir “algo só para elas”.",
+    "Em um vídeo do TikTok, uma mulher quer compartilhar tudo com as amigas, mas as amigas preferem pedir “algo só para elas”."
+   ],
+   "resposta": 4,
+   "dif": "Fácil",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-22",
+   "n": 22,
+   "materia": "Alemão",
+   "conteudo": "Gramática",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Substituindo o substantivo na expressão <em>mit seinem Besteck</em> (l. 26) por Gabel, com o artigo possesivo, assinale a alternativa que preenche corretamente a lacuna abaixo. mit ……… Gabel."
+    }
+   ],
+   "alternativas": [
+    "sein",
+    "seines",
+    "seine",
+    "seiner",
+    "seinem"
+   ],
+   "resposta": 3,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-23",
+   "n": 23,
+   "materia": "Alemão",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "de-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A expressão idiomática <em>ist es vorbei</em> (l. 27) significa, no contexto em que se encontra,"
+    }
+   ],
+   "alternativas": [
+    "ist Schluss.",
+    "ist es geschehen.",
+    "geschieht es.",
+    "ist es besser.",
+    "ist es vergangen."
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-24",
+   "n": 24,
+   "materia": "Alemão",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "de-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Welche Information steht im Text?\nI - Jürgen Overhoff ist Student in Münster.\nII - Die meisten Studierenden kommen nicht mehr in die Kurse, weil die Professoren schlecht unterrichten.\nIII- Die Geisteswissenschaften haben die höchste Abwesenheitsquote.\nWelche Vorschläge sind korrekt?"
+    }
+   ],
+   "alternativas": [
+    "Nur I.",
+    "Nur II.",
+    "Nur III.",
+    "Nur II und III.",
+    "I, II und III."
+   ],
+   "resposta": 2,
+   "dif": "Fácil",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-25",
+   "n": 25,
+   "materia": "Alemão",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "de-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Betrachten Sie die folgenden Vorschläge für Wortersetzungen.\nI - <em>grundsätzlich</em> (Z. 05) – im Prinzip\nII - <em>wegbleiben</em> (Z. 23) – nicht kommen\nIII - <em>meinen</em> (Z. 51) – glauben\nWelche Vorschläge sind korrekt?"
+    }
+   ],
+   "alternativas": [
+    "Nur I.",
+    "Nur II.",
+    "Nur I und III.",
+    "Nur II und III.",
+    "I, II und III."
+   ],
+   "resposta": 4,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-26",
+   "n": 26,
+   "materia": "Alemão",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "de-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Der Ausdruck <em>Bildungsforscher</em> (Z. 27) bezeichnet jemanden,"
+    }
+   ],
+   "alternativas": [
+    "der gebildet ist.",
+    "der im Bereich Bildung Studien durchführt.",
+    "der forscht, ob jemand gebildet ist.",
+    "der sich ein Bild macht.",
+    "der wissen möchte, was Bildung ist."
+   ],
+   "resposta": 1,
+   "dif": "Fácil",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-27",
+   "n": 27,
+   "materia": "Alemão",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "de-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Ein Antonym für das Wort <em>zuerst</em> (Z. 32) ist"
+    }
+   ],
+   "alternativas": [
+    "am Anfang.",
+    "später.",
+    "weiterhin.",
+    "niemals.",
+    "manchmal."
+   ],
+   "resposta": 1,
+   "dif": "Fácil",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-28",
+   "n": 28,
+   "materia": "Alemão",
+   "conteudo": "Gramática",
+   "texto": [
+    "de-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Den Satz <em>In Münster hat unser Rektorat das Thema nun offiziell ganz oben auf die Agenda gesetzt.</em> (Z. 38 - 40) kann man auch passivisch ausdrücken.\nWelche Alternative füllt die Lücken richtig aus?\nIn Münster ........ das Thema nun offiziell von ……. Rektorat ganz oben auf die Agenda ........."
+    }
+   ],
+   "alternativas": [
+    "wird – unseren – setzen",
+    "wurde – unseres – gesetzt",
+    "wird – unseres – setzte",
+    "wurde – unserem – gesetzt",
+    "würde – unser – setzte"
+   ],
+   "resposta": 3,
+   "dif": "Difícil",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-29",
+   "n": 29,
+   "materia": "Alemão",
+   "conteudo": "Tradução",
+   "texto": [
+    "de-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Die beste portugiesische Übersetzung für das Wort <em>betroffen</em> (Z. 41) ist"
+    }
+   ],
+   "alternativas": [
+    "afetadas.",
+    "encontradas.",
+    "causadas.",
+    "interessadas.",
+    "faladas."
+   ],
+   "resposta": 0,
+   "dif": "Fácil",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-30",
+   "n": 30,
+   "materia": "Alemão",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "de-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Den Satz <em>In den Geisteswissenschaften geht es dagegen meist um Texte</em> (Z. 47 - 48) kann man auch anders formulieren. Welcher Ausdruck passt in die Lücke?\nIn den Geisteswissenschaften dagegen stehen meist Texte ........."
+    }
+   ],
+   "alternativas": [
+    "in der Mitte",
+    "im Mittelpunkt",
+    "vordergründig",
+    "dafür",
+    "überhaupt"
+   ],
+   "resposta": 1,
+   "dif": "Média",
+   "lingua": "de"
+  },
+  {
+   "id": "ufrgs-2027-d2-31",
+   "n": 31,
+   "materia": "Literatura",
+   "conteudo": "Barroco e canção",
+   "texto": [
+    "epilogos",
+    "brasil"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A partir da leitura dos excertos, assinale com V (verdadeiro) ou F (falso) as seguintes afirmações a respeito da relação entre o poema satírico do Barroco brasileiro e a canção de protesto da década de 1980.\n( ) Os dois textos convergem na denúncia da degradação das esferas públicas, recorrendo a um vocabulário de teor mercantil e financeiro (“Negócio”, “Usura”, “Vendida” / “quem paga”, “negócio”, “sócio”) para caracterizar a corrupção institucionalizada.\n( ) Epílogos utiliza a estrutura formal do “poema de eco” para ridicularizar os vícios da sociedade baiana da época, enquanto Brasil apresenta uma estrutura rigidamente parnasiana, focada na perfeição métrica e no ufanismo patriótico.\n( ) O eu lírico do poema expressa a revolta de um observador que vê as instituições (“Justiça”, “Câmara”) falharem; o eu lírico da canção manifesta a indignação de um sujeito socialmente marginalizado e excluído dos privilégios das elites (“Não me convidaram”, “Fiquei na porta”).\n( ) A crítica de Gregório de Matos restringe-se aos problemas econômicos decorrentes da crise do açúcar na colônia, ao passo que a letra de Cazuza isenta os governantes e foca a culpa exclusivamente nas ações do cidadão comum.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – V – F.",
+    "F – F – V – V.",
+    "V – V – F – F.",
+    "F – V – F – V.",
+    "V – F – F – V."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-32",
+   "n": 32,
+   "materia": "Literatura",
+   "conteudo": "Romantismo",
+   "texto": [
+    "demonio",
+    "sangue"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A partir da leitura integral de O demônio familiar, do excerto extraído dessa obra e do fragmento da letra da canção Sangue latino, gravada pelo grupo Secos & Molhados, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "Enquanto Eduardo, ao solucionar os conflitos que envolvem Pedro, Henriqueta e Alfredo, apresenta a liberdade como a única conquista capaz de eliminar os conflitos entre o indivíduo e a sociedade; a canção apresenta o reconhecimento das próprias transgressões como condição para a superação dos conflitos coletivos.",
+    "Enquanto Eduardo, ao conceder a carta de liberdade a Pedro e preservar o casamento de Henriqueta com Alfredo, atribui à liberdade o peso da responsabilidade moral pelos próprios atos; a canção apresenta um eu lírico que assume as consequências de suas escolhas e de suas transgressões, recusando a condição de derrotado.",
+    "Enquanto Eduardo, ao refazer as intrigas criadas por Pedro envolvendo Henriqueta, Carlotinha e Azevedo, atribui a tais acontecimentos as circunstâncias sociais da escravidão; a canção procura justificar as escolhas do eu lírico pelas circunstâncias históricas e sociais que o envolvem.",
+    "Enquanto Eduardo, ao restaurar a harmonia entre Henriqueta, Carlotinha, Alfredo e Azevedo, associa a liberdade de Pedro à submissão às normas sociais como condição para a convivência familiar; a canção defende que a conformidade com os valores coletivos constitui a única forma de alcançar autonomia e reconhecimento individual.",
+    "Enquanto Eduardo, diante dos conflitos provocados por Pedro e testemunhados por D. Antônia, considera impossível qualquer transformação moral do escravizado; a canção afirma que a identidade individual depende exclusivamente da origem étnica do sujeito e da submissão total às tradições familiares."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-33",
+   "n": 33,
+   "materia": "Literatura",
+   "conteudo": "Canção brasileira",
+   "texto": [
+    "mariarosa",
+    "moinho"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A partir da leitura dos excertos, assinale com V (verdadeiro) ou F (falso) as seguintes afirmações a respeito da relação comparativa entre as canções Maria Rosa e O mundo é um moinho.\n( ) Em ambas as canções, o eu lírico assume uma posição de advertência diante da experiência amorosa, enfatizando a passagem do tempo e a perda das ilusões como elementos constitutivos da existência.\n( ) Em Maria Rosa, a trajetória da personagem é construída por meio do contraste entre um passado de prestígio afetivo e um presente de abandono, transformando suas vestimentas em símbolos materiais da memória.\n( ) Em O mundo é um moinho, o eu lírico celebra a autonomia da pessoa amada, incentivando-a a seguir seu caminho sem reservas, pois considera que a experiência amorosa conduz inevitavelmente ao amadurecimento.\n( ) Em ambas as canções, a construção da experiência feminina está vinculada a uma perspectiva masculina, dissociada de qualquer dimensão moralizante que interpreta, que aconselha ou que julga os destinos da mulher.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – V – F – F.",
+    "F – F – V – V.",
+    "V – F – V – F.",
+    "F – V – F – V.",
+    "V – F – F – V."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-34",
+   "n": 34,
+   "materia": "Literatura",
+   "conteudo": "Literatura gaúcha",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No bloco superior abaixo, encontram-se algumas obras de autores gaúchos; no inferior, trechos relacionados aos seus respectivos enredos.\nAssocie adequadamente o bloco inferior ao superior.\n1 - A ferro e fogo, de Josué Guimarães\n2 - As parceiras, de Lya Luft\n3 - Concerto campestre, de Luiz Antonio de Assis Brasil\n4 - Morangos mofados, de Caio Fernando Abreu\n5 - O centauro no jardim, de Moacyr Scliar\n( ) “Agora é sem galope. Agora está tudo bem.” Ao reconstruir sua trajetória, o narrador recorda o nascimento numa família judaica do interior gaúcho, sua condição corporal extraordinária e as sucessivas tentativas de adaptar-se ao mundo dos considerados normais.\n( ) Isolada na antiga casa de veraneio da família, a voz que assume a narrativa rememora as mulheres que marcaram sua formação, a avó, as tias, a irmã e a amiga, procurando compreender as perdas, os silêncios e as formas de loucura que atravessam sua história.\n( ) A obra, reunindo narrativas ambientadas sobretudo no universo urbano, apresenta sujeitos marcados pela solidão, pela repressão, pelo desejo e pela dificuldade de estabelecer vínculos afetivos, contrapondo experiências fracassadas à possibilidade de incertezas.\n( ) O desejo de um proprietário rural de formar uma orquestra aproxima sua filha do músico incumbido de ensinar os instrumentistas, desencadeando uma relação amorosa que confronta a autoridade patriarcal e conduz a consequências trágicas.\n( ) Uma família de imigrantes, no processo de colonização alemã do Rio Grande do Sul, enfrenta o abandono, a fome, os conflitos armados e a violência dos agentes responsáveis pela colonização, enquanto Catarina procura garantir a sobrevivência da família.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "4 – 2 – 1 – 3 – 5.",
+    "3 – 1 – 5 – 2 – 4.",
+    "5 – 2 – 4 – 3 – 1.",
+    "2 – 1 – 4 – 5 – 3.",
+    "1 – 2 – 5 – 4 – 3."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-35",
+   "n": 35,
+   "materia": "Literatura",
+   "conteudo": "Literatura indígena",
+   "texto": [
+    "krenak"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com base no texto acima e na leitura integral da obra de Ailton Krenak, considere as afirmações abaixo.\nI - O escritor indígena, ao designar o rio Doce como Watu e identificá-lo como “nosso avô”, contrapõe-se à concepção utilitária da natureza, explorada pelo homem.\nII - O autor indígena defende que rios e montanhas participam da constituição histórica, cultural e espiritual dos povos que com eles convivem.\nIII - O fragmento problematiza a relação entre povos indígenas e território, uma vez que o texto de Krenak propõe reflexões por meio de uma crítica à racionalidade extrativista moderna.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-36",
+   "n": 36,
+   "materia": "Literatura",
+   "conteudo": "Literatura gaúcha",
+   "texto": [
+    "ratos",
+    "falero"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A partir da leitura dos Textos 1 e 2, assinale com V (verdadeiro) ou F (falso) as seguintes afirmações a respeito da relação comparativa entre as obras Os ratos e Mas em que mundo tu vive?.\n( ) A cidade, em ambas as obras, configura-se como um espaço urbano marcado pela desigualdade social, embora o território urbano seja representado sob perspectivas históricas distintas.\n( ) Os protagonistas vivenciam sentimentos de deslocamento em relação à cidade: Naziazeno é dominado pela angústia decorrente da precariedade econômica imediata; o narrador de José Falero evidencia a exclusão estrutural do direito de pertencimento ao espaço urbano.\n( ) O deslocamento pela cidade, nos dois textos, produz um efeito de encantamento diante da modernização urbana, evidenciando a confiança dos autores no progresso material como forma de superação das desigualdades sociais.\n( ) As duas obras estabelecem um diálogo ao revelar que a experiência urbana, para sujeitos socialmente vulnerabilizados, continua sendo marcada pela exclusão e pela invisibilização.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – F – V.",
+    "F – F – V – V.",
+    "V – F – V – F.",
+    "F – V – V – F.",
+    "V – V – F – V."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-37",
+   "n": 37,
+   "materia": "Literatura",
+   "conteudo": "Literatura latino-americana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No bloco superior abaixo, encontram-se alguns contos da obra A fúria, de Silvina Ocampo; no inferior, características predominantes de seus enredos, de seus procedimentos narrativos e de sua construção estética.\nAssocie adequadamente o bloco inferior ao superior.\n1 - A fúria\n2 - A casa de açúcar\n3 - A oração\n4 - As fotografias\n5 - O vestido de veludo\n( ) A narrativa desloca progressivamente a percepção da protagonista, Cristina, uma mulher supersticiosa que se muda para uma casa acreditando absorver a energia de seus antigos moradores. Após a mudança, acontecimentos estranhos passam a influenciar seu comportamento. Aos poucos, ela assume a personalidade da antiga proprietária da residência.\n( ) A construção narrativa retrata a celebração do aniversário de Adriana, jovem que morreu após um longo período de internação. Durante a festa, convidados posam para fotografias como se ela ainda estivesse viva. Apenas, aos poucos, o leitor percebe que se trata de um velório disfarçado. O conto aborda a morte, o luto, a negação e a banalização da perda.\n( ) A caracterização da personagem Laura, uma mulher que alterna gestos de compaixão e de extrema crueldade, é apresentada como alguém que justifica suas ações por meio da religião. Ao esconder Cláudio, um garoto violento, sua vida torna-se ainda mais marcada por conflitos morais. O conto problematiza culpa, hipocrisia, fanatismo religioso e violência.\n( ) A construção narrativa privilegia um narrador que se envolve com Winifred, uma mulher enigmática acompanhada por um menino. Após o desaparecimento dela, ele permanece sozinho com a criança, mergulhado na incerteza. A narrativa combina elementos simbólicos e ambíguos. O conto explora temas como paixão, memória, ausência e mistério.\n( ) A narrativa centra-se na visita a uma cliente, Cordelia, de uma modista, Casilda, que leva um vestido, aparentemente comum, para uma prova de roupa. A peça, porém, torna-se sufocante e leva a mulher à morte. A narradora infantil observa tudo com curiosidade e com naturalidade. O conto explora a tensão entre inocência, estranhamento, morte e fantástico.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "3 – 4 – 2 – 1 – 5.",
+    "5 – 1 – 3 – 2 – 4.",
+    "4 – 2 – 1 – 5 – 3.",
+    "2 – 4 – 3 – 1 – 5.",
+    "1 – 3 – 2 – 5 – 4."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-38",
+   "n": 38,
+   "materia": "Literatura",
+   "conteudo": "Literatura contemporânea",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A partir da leitura integral de O avesso da pele, de Jeferson Tenório, assinale com V (verdadeiro) ou F (falso) as seguintes afirmações a respeito do romance.\n( ) O narrador dirige-se a seu filho, ao reconstruir sua história, sua capacidade de superar o racismo.\n( ) O pai do narrador era um professor idealista, cujo entusiasmo constante contagiava colegas e alunos, e o levava a acreditar na possibilidade de superar as adversidades da escola pública.\n( ) O narrador, ao recontar a história de seus pais, se esforça para que eles se reconciliem como casal.\n( ) As abordagens policiais constituem um tema recorrente no romance e estão relacionadas ao desfecho trágico do pai do narrador.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – V – F.",
+    "F – F – V – V.",
+    "F – F – F – V.",
+    "F – V – V – F.",
+    "V – F – F – V."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-39",
+   "n": 39,
+   "materia": "Literatura",
+   "conteudo": "Literatura africana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com base na leitura integral de Niketche: uma história de poligamia, de Pauline Chiziane, considere as afirmações abaixo.\nI - Rami, ao longo da narrativa, contribui para que as outras mulheres desenvolvam maior autonomia, e, ao final, elas rompem a dependência em relação a Tony, deixando-o em processo de decadência.\nII - “Niketche”, termo que dá título ao livro, refere-se a uma dança de celebração do amor e da feminilidade, a primeira dançada por Rami e Tony, na celebração de seu casamento.\nIII - O romance evidencia o conflito entre culturas do norte e do sul de Moçambique, perceptível nas diferentes formas de educação das mulheres e de compreensão das relações amorosas e familiares.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-40",
+   "n": 40,
+   "materia": "Literatura",
+   "conteudo": "Literatura portuguesa",
+   "texto": [
+    "visao"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com base no texto acima e na leitura integral de A visão das plantas, de Djaimilia Pereira Almeida, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "Capitão Celestino conseguiu o perdão das suas vítimas representadas pelas figuras da menina e da velha negra.",
+    "Padre Alfredo valoriza o jardim cuidado pelo capitão Celestino, obra que permitiu ao “pequeno pirata” recuperar sua pureza infantil.",
+    "O “passado feroz” do capitão de navio negreiro é apagado pela morte de santo, cujos feitos são celebrados pelos pescadores.",
+    "A “visão das plantas”, no olhar do padre “uma aleluia”, reafirma a bondade do capitão, amigo da natureza, das crianças e dos vizinhos.",
+    "O romance apresenta as crueldades do capitão Celestino, mas mostra que, com o passar do tempo, lembravam-no como \"um herói remoto\"."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-41",
+   "n": 41,
+   "materia": "Literatura",
+   "conteudo": "Poesia marginal",
+   "texto": [
+    "conversa"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com base na leitura integral da obra de Ana Cristina César e do poema transcrito, assinale com V (verdadeiro) ou F (falso) as seguintes afirmações.\n( ) O poema, através do diálogo, permite identificar duas senhoras que discutem suas relações afetivas.\n( ) O poema apresenta uma técnica de colagem, recorrente em A teus pés.\n( ) Os versos do poema provêm de um repertório de falas cotidianas.\n( ) “fiquei com o gauche” traz uma das tantas citações de Ana Cristina César, referindo-se, neste caso, a um famoso poema de Manuel Bandeira.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – V – V – F.",
+    "F – F – V – V.",
+    "V – V – F – V.",
+    "F – V – V – F.",
+    "V – F – F – V."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-42",
+   "n": 42,
+   "materia": "Literatura",
+   "conteudo": "Literatura estrangeira",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com base na leitura integral de Mrs. Dalloway, de Virginia Woolf, assinale a alternativa correta a respeito do desfecho do romance."
+    }
+   ],
+   "alternativas": [
+    "Peter Walsh, na festa organizada por Clarissa Dalloway, finalmente declara seu antigo amor por Sally Seton, já na velhice de ambos.",
+    "Clarissa fica abalada ao saber do suicídio de Septimus, ressentindo-se de que Sir William Bradshaw e sua esposa tenham trazido a notícia da morte para a festa.",
+    "Richard Dalloway, após entregar um buquê de rosas a Clarissa, faz uma declaração pública de amor à esposa durante a festa.",
+    "Sally Seton surge inesperadamente na festa e demonstra o mesmo comportamento impulsivo e irreverente da juventude.",
+    "Peter Walsh conclui, sem qualquer ressentimento, que sua decisão de recusar Clarissa e partir para a Índia foi a escolha correta."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-43",
+   "n": 43,
+   "materia": "Literatura",
+   "conteudo": "Realismo",
+   "texto": [
+    "quincas"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com base no trecho acima e na leitura integral da obra de Machado de Assis, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "Quincas Borba usa o episódio da avó para expressar arrependimento e anunciar o abandono de sua filosofia, o humanitismo.",
+    "O relato busca comover Rubião para afastá-lo da filosofia de Quincas Borba e levá-lo a compreender que a vida é breve.",
+    "O narrador condena abertamente o raciocínio de Quincas Borba, apontando-o como o início de um delírio incoerente.",
+    "O humanitismo, exemplificado no relato, que relativiza o sofrimento, é uma paródia de filosofias do século XIX, tais como o cientificismo e o evolucionismo.",
+    "O narrador, no episódio, apresenta sua filosofia, como a expressão mais acabada do cientificismo, capaz de dar sentido à morte de uma pessoa."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-44",
+   "n": 44,
+   "materia": "Literatura",
+   "conteudo": "Modernismo",
+   "texto": [
+    "macunaima"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com base no trecho acima e na leitura integral do trecho e de Macunaíma, considere as afirmações abaixo.\nI - No capítulo 7, “Macumba”, o trecho evidencia um aspecto relevante do romance, a incorporação da cultura popular à trajetória de Macunaíma.\nII - Nascido nas margens do rio Uraricoera, Macunaíma reencontra no Rio de Janeiro, “no zungu de tia Ciata”, suas raízes tipicamente indígenas.\nIII - Na cerimônia, Macunaíma pede a Exu, incorporado na polaca, que fizesse sofrer o gigante Piaimã. O pedido não pode ser atendido, pois Vesceslau estava em São Paulo.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-45",
+   "n": 45,
+   "materia": "Literatura",
+   "conteudo": "Guimarães Rosa",
+   "texto": [
+    "rosa"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Guimarães Rosa, um dos maiores escritores, escreveu obras que se tornaram marcos incontornáveis da leitura brasileira. Com base na leitura do trecho acima, assinale a alternativa correta a respeito da obra do escritor mineiro."
+    }
+   ],
+   "alternativas": [
+    "Guimarães Rosa é um escritor regionalista que apenas reproduz histórias do sertão, de modo fiel à linguagem do sertanejo.",
+    "Guimarães Rosa é um escritor cujo trabalho criativo fez com que contasse histórias inovadoras, sem perder de vista a criação de uma linguagem inventiva.",
+    "O foco de Guimarães Rosa, como se observa em obras como Grande Sertão: Veredas e Primeiras estórias, é exclusivamente contar histórias da tradição popular.",
+    "Guimarães Rosa, como sertanejo, preso à tradição de sua terra, narra suas histórias, evitando diálogo com a modernidade.",
+    "Guimarães Rosa alia duas dimensões em sua obra: recontar contos da tradição sertaneja e recuperar, qual um antropólogo, o falar regional."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-46",
+   "n": 46,
+   "materia": "Geografia",
+   "conteudo": "Cartografia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Uma equipe de geógrafos e cientistas ambientais foi contratada para planejar um corredor ecológico em uma área fragmentada pelo agronegócio. A proposta é conectar três fragmentos florestais (A, B e C), facilitando o deslocamento de espécies animais ameaçadas de extinção. Para executar o projeto, a equipe utilizou três mapas diferentes da mesma região: Mapa 1 (Análise Regional): Escala 1:250.000, usado para mapear as bacias hidrográficas. Mapa 2 (Delimitação dos Distritos): Escala 1:50.000, usado para identificar os limites legais político-administrativos. Mapa 3 (Projeto Executivo): Escala 1:5.000, usado para detalhar o plantio de mudas locais.\nConsidere as afirmações abaixo, sobre as escalas utilizadas no projeto.\nI - Entre os três mapas, o Mapa 3 possui a menor escala cartográfica, o que significa que ele apresenta um menor nível de detalhes e a maior área real representada.\nII - Se a distância real em linha reta entre os fragmentos florestais A e B é de 3 quilômetros, essa mesma distância será representada no Mapa 2 por um segmento de reta de exatamente 6 centímetros.\nIII - Ao passar do Mapa 1 para o Mapa 3, ocorre uma redução do denominador da escala, o que permite enxergar uma área muito maior da superfície terrestre.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "I, II e III."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-47",
+   "n": 47,
+   "materia": "Geografia",
+   "conteudo": "Movimentos da Terra",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A música “Canto Alegretense” transformou a cidade de Alegrete, no Rio Grande do Sul, em símbolo de pertencimento e identidade cultural. Ao responder a pergunta “onde fica o Alegrete”, a canção sugere seguir “o rumo do teu próprio coração”, valorizando a ligação afetiva com o lugar."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d2/q47.webp",
+     "cap": "Disponível em: https://cnm.org.br/comunicacao/noticias/municipios-cortados-pelas-brs-290-e-116-deixarao-de-arrecadar-mais-de-r-5-27-milhoes-de-iss. Acesso em: 16 jul. 2026."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Pra quem chega de Rosário ao fim da tarde",
+      "Ou quem vem de Uruguaiana de manhã",
+      "Tem o Sol como uma brasa que ainda arde",
+      "Mergulhada no Rio Ibirapuitã"
+     ],
+     "src": "Antônio Fagundes Euclides Fagundes Filho"
+    },
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, levando em conta a figura de localização, as coordenadas geográficas (latitude 30° 0’ 48’’ e longitude 51° 13’ 48” que localizam Porto Alegre) e o trecho da canção.\nI - No hemisfério Sul, nessa região subtropical, o sol nasce a Leste, cruza o céu, inclinando-se para o Norte, e se põe a Oeste. Por isso, é possível ver, a partir de Rosário do Sul, o sol brilhar forte em Alegrete ao anoitecer.\nII - No hemisfério Sul, o sol nasce na direção Nordeste-Leste e se põe na direção Oeste; no hemisfério Norte, o sol nasce na direção Sudoeste-Leste e se põe na direção Sul.\nIII - No hemisfério Sul, nessa região subtropical, o sol nasce a Leste, cruza o céu, inclinando-se para o Sul, e se põe a Oeste. Por isso, é possível ver o sol brilhar forte em Alegrete, quando amanhece em Uruguaiana.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-48",
+   "n": 48,
+   "materia": "Geografia",
+   "conteudo": "Mineração e meio ambiente",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A extração mineral altera o ambiente em várias frentes, desde a abertura da mina até o beneficiamento do minério.\nConsidere as afirmações abaixo, sobre as principais alterações da mineração.\nI - A atividade demanda grandes volumes de água, mas rios e poços não secam, porque o nível dos lençóis freáticos permanece estável.\nII - A abertura de minas favorece a supressão da vegetação nativa, destruindo habitats silvestres e forçando evasão ou morte da fauna local.\nIII - A atividade envolve a extração de minerais presentes em rochas profundas, o que mantém o solo protegido contra processos erosivos.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-49",
+   "n": 49,
+   "materia": "Geografia",
+   "conteudo": "Tectônica de placas",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No dia 24 de junho de 2026, milhares de pessoas morreram e ficaram feridas na Venezuela, depois que dois fortes terremotos consecutivos atingiram o país. Os abalos foram sentidos em Caracas, em diversas regiões venezuelanas, na Colômbia e no norte do Brasil.\nConsidere as afirmações abaixo, sobre o contexto geotectônico do evento ocorrido.\nI - O norte da Venezuela situa-se no limite entre as placas litosféricas, que deslizam em direções opostas e acumulam tensão ao longo do tempo, até liberá-la sob a forma de terremotos.\nII - Os abalos sísmicos no norte do Brasil, embora o país se encontre no limite divergente de placas litosféricas, foram leves, devido à distância em relação ao epicentro do terremoto que atingiu a Venezuela.\nIII - O Círculo de Fogo, zona de intensa atividade tectônica que se estende ao redor do Oceano Pacífico, concentra cerca de 90% dos terremotos e 75% dos vulcões ativos da Terra. A Venezuela não se encontra no círculo de Fogo.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-50",
+   "n": 50,
+   "materia": "Geografia",
+   "conteudo": "Biomas",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com relação aos principais biomas mundiais, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "As florestas tropicais, também chamadas de florestas pluviais tropicais, recebem chuvas abundantes e bem distribuídas ao longo do ano, além de abrigarem grande biodiversidade.",
+    "As florestas temperadas distribuem-se nos hemisférios Norte e Sul, em áreas próximas à linha do Equador, onde o clima apresenta uma estação seca bem definida e outra chuvosa.",
+    "As altas montanhas registram algumas das menores temperaturas do planeta, têm baixa pluviosidade e apresentam variação na duração dos dias e das noites conforme a estação: no inverno, as noites são mais longas; no verão, os dias têm maior duração.",
+    "A Taiga ocorre com frequência em áreas de clima subtropical e em relevos marcados pelo predomínio de planícies, e é comumente encontrada nos Estados Unidos, na Austrália e no sul do continente africano.",
+    "As florestas equatoriais localizam-se entre florestas tropicais e áreas de clima árido ou semiárido, em regiões quentes e com grande amplitude térmica, o que influencia diretamente sua vegetação e biodiversidade."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-51",
+   "n": 51,
+   "materia": "Geografia",
+   "conteudo": "Hidrografia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A bacia hidrográfica é um sistema natural dinâmico em que os elementos do relevo, do solo e do clima interagem continuamente. A respeito das características teóricas e das dinâmicas que regem as bacias hidrográficas, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "Os canais de primeira ordem, na classificação da rede de drenagem, correspondem aos rios mais calmos, largos e profundos, localizados na foz da bacia.",
+    "Regiões semiáridas com solos impermeáveis e pouca vegetação impedem a formação de novos canais de drenagem, reduzindo a erosão do relevo.",
+    "Os limites de uma bacia hidrográfica são definidos apenas pela topografia superficial (relevo), coincidindo perfeitamente com os fluxos de água subterrâneos.",
+    "O desmatamento das margens de um rio ajuda a aumentar a infiltração da água da chuva no solo e impede que a bacia sofra em períodos de estiagem.",
+    "O tempo de concentração da água na bacia diminui em áreas urbanizadas, devido à impermeabilização do solo, o que contribui para a ocorrência de enchentes."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-52",
+   "n": 52,
+   "materia": "Geografia",
+   "conteudo": "Mudanças climáticas",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere o quadro abaixo, sobre alguns indicadores de mudanças nas características dos oceanos."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th>Indicador</th><th>Informação</th></tr><tr><td>Conteúdo de calor</td><td>16% do aumento, desde 1955, ocorreu após 2018</td></tr><tr><td>Nível do mar</td><td>&lt; 2,0 mm/ano (antes de 2015) → 4,3 mm/ano (2023)</td></tr><tr><td>Gelo marinho</td><td>Redução contínua no Ártico e na Antártica</td></tr><tr><td>Zonas “mortas” (hipóxicas)</td><td>Expansão de 4,5 milhões de km² em 50 anos</td></tr></table><p class=\"src\">Adaptado de: ORGANIZAÇÃO DAS NAÇÕES UNIDAS. <em>Resumen de la Tercera evaluación mundial de los océanos</em>. [Tradução oficial da ONU]. Nova York: ONU, p. 11. Disponível em: https://docs.un.org/es/A/80/489. Acesso em: 16 jul. 2026.</p>"
+    },
+    {
+     "t": "p",
+     "x": "Os dados do quadro mostram diferentes alterações em algumas características físicas e químicas dos oceanos, associadas às mudanças climáticas."
+    },
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta, considerando as informações constantes no quadro e suas consequências ambientais."
+    }
+   ],
+   "alternativas": [
+    "O aumento da temperatura dos oceanos favorece a maior dissolução de oxigênio na água, reduzindo a ocorrência de zonas hipóxicas.",
+    "A redução da elevação do nível do mar resulta exclusivamente do derretimento das calotas polares, não havendo influência da temperatura da água.",
+    "A redução da cobertura de gelo marinho intensifica a absorção de radiação solar pelos oceanos, reforçando o aquecimento e contribuindo para um mecanismo de retroalimentação climática.",
+    "A expansão das zonas hipóxicas decorre principalmente do aumento da salinidade média global dos oceanos.",
+    "Os dados apresentados indicam uma estabilização recente das alterações físicas dos oceanos em escala global."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-53",
+   "n": 53,
+   "materia": "Geografia",
+   "conteudo": "África",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A participação de Cabo Verde na Copa de 2026 é histórica e demonstra a força de uma seleção organizada diante de equipes tradicionais. A campanha fortaleceu o orgulho nacional e evidenciou o papel do futebol na identidade cultural do país.\nCom relação ao contexto geográfico de Cabo Verde, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "A Diáspora cabo-verdiana, representada pela população descendente de portugueses, residentes no país, tem um papel fundamental no crescimento econômico de Cabo Verde.",
+    "Cabo Verde é um país-arquipélago composto por 10 ilhas principais de origem vulcânica, localizadas na porção sul do Oceano Atlântico, próximas à costa da Namíbia e da África do Sul, no continente africano.",
+    "O turismo, nos últimos anos, cresceu de forma expressiva, impulsionado pelas belezas naturais das ilhas, especialmente pelo turismo de praia e pelo ecoturismo.",
+    "Cabo Verde, influenciado pela alta latitude e pela continentalidade, apresenta clima equatorial, com altas amplitudes térmicas diárias, especialmente nas regiões elevadas.",
+    "As ilhas de Cabo Verde são consideradas ilhas residuais, pois correspondem a áreas continentais isoladas pela erosão e pelo avanço do mar."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-54",
+   "n": 54,
+   "materia": "Geografia",
+   "conteudo": "Europa",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a figura abaixo."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d2/q54.webp"
+    },
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, sobre a integração política, econômica e militar europeia.\nI - Os países assinalados com os números 1 e 2 integram a União Europeia e a Organização do Tratado do Atlântico Norte (OTAN); entretanto, diferenciam-se quanto à moeda, pois o número 1 adota o euro, enquanto o número 2 utiliza outra moeda oficial.\nII - O país assinalado pelo número 3 é o único país que faz parte simultaneamente do Reino Unido e da União Europeia, utilizando a libra esterlina como sua moeda oficial, devido aos acordos políticos do Brexit.\nIII - Os três países assinalados pelos números 1, 2 e 3 entraram em recessão, em 2026, com uma queda média de 3,5% no PIB, enquanto a taxa média de desemprego do bloco disparou para o recorde histórico de 18%, devido ao fechamento em massa de indústrias.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-55",
+   "n": 55,
+   "materia": "Geografia",
+   "conteudo": "Clima",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O Instituto Nacional de Meteorologia (INMET) do Brasil informou, em junho de 2026, que as temperaturas do Pacífico Equatorial indicavam um padrão típico de El Niño, com águas até 2 °C mais quentes perto da América do Sul. Os modelos apontavam mais de 90% de chance de o fenômeno persistir até o início de 2027, com possibilidade de intensidade muito forte entre a primavera e o verão de 2026.\nConsidere as afirmações abaixo, sobre as consequências do El Niño no Brasil.\nI - A possível ocorrência de um El Niño forte torna desnecessária a atuação antecipada dos diferentes níveis de governo para reduzir os impactos do fenômeno sobre a população brasileira.\nII - A previsão climática para julho, agosto e setembro de 2026 indicava chuvas acima da média em áreas da Região Sul e abaixo da média no centro-norte do país.\nIII - Os alertas sobre eventos extremos ligados ao El Niño têm eficácia limitada quando a infraestrutura urbana não está preparada, pois a urbanização brasileira não foi planejada para enfrentar fenômenos climáticos desse tipo.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-56",
+   "n": 56,
+   "materia": "Geografia",
+   "conteudo": "Hidrografia do Brasil",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a figura abaixo que mostra as principais regiões hidrográficas do Brasil."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d2/q56.webp",
+     "cap": "Disponível em: https://conhecimentocientifico.r7.com/bacias-hidrograficas/. Acesso em: 16 jul. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as afirmações relacionadas às regiões hidrográficas brasileiras.\n( ) A região hidrográfica de número 1 concentra 81% da disponibilidade de águas superficiais do país, e cerca de 85% da área permanece com cobertura vegetal nativa.\n( ) A região hidrográfica de número 2 ocupa 7,5% do território brasileiro, abrangendo sete estados: Bahia, Minas Gerais, Pernambuco, Alagoas, Sergipe, Goiás e Distrito Federal.\n( ) A região hidrográfica de número 3 apresenta alta diversidade de atividades econômicas e significativo parque industrial, constituindo-se em uma das regiões mais economicamente desenvolvidas do país.\n( ) A região hidrográfica de número 4 possui grande potencial turístico como o Parque Estadual do Jalapão (TO) e a maior ilha fluvial do mundo (Ilha do Bananal).\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – V – V.",
+    "V – F – F – F.",
+    "V – V – F – V.",
+    "F – V – V – F.",
+    "F – F – V – V."
+   ],
+   "resposta": 4,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d2-57",
+   "n": 57,
+   "materia": "Geografia",
+   "conteudo": "Vegetação",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A figura abaixo mostra uma paisagem vegetal formada por palmeiras nativas da América do Sul."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d2/q57.webp",
+     "cap": "Fonte: HARVEY, Edwin E. <em>Yataí Poñí</em>. 2009. Disponível em: https://www.flickr.com/photos/eeh/3904514398/. Acesso em: 16 jul. 2026."
+    },
+    {
+     "t": "p",
+     "x": "A partir da figura, assinale a alternativa que apresenta corretamente essa formação vegetal e suas características geográficas e seu aproveitamento econômico."
+    }
+   ],
+   "alternativas": [
+    "Os açaizais são formações típicas da Floresta Amazônica, concentrando-se principalmente nos estados do Amazonas e do Pará, onde o principal uso econômico da palmeira é a extração de madeira para a indústria moveleira.",
+    "Os butiazais ocorrem principalmente no sul do Brasil, especialmente no Rio Grande do Sul, em municípios como Tapes e Barra do Ribeiro. Além de seu valor ecológico, fornecem frutos utilizados na produção de sucos, geleias, licores e outros produtos, constituindo uma importante fonte de renda para comunidades locais.",
+    "Os buritizais são palmeiras restritas ao Pampa gaúcho, cultivadas pela resistência a geadas e destinadas à extração industrial de carvão vegetal do tronco, o que impede o aproveitamento de seus frutos.",
+    "Os carnaubais do Nordeste brasileiro se renovam pela pecuária intensiva, pois o pisoteio do gado ajuda na germinação. O eucalipto próximo bloqueia os ventos fortes, preservando a umidade da Caatinga e favorecendo o crescimento de novas palmeiras.",
+    "Os babaçuais são uma formação vegetal de clima temperado que se desenvolve naturalmente nas áreas úmidas do extremo sul do Rio Grande do Sul e nas praias litorâneas de Santa Catarina, onde o frio intenso estimula a produção industrial de seu óleo vegetal."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-58",
+   "n": 58,
+   "materia": "Geografia",
+   "conteudo": "Regiões do Brasil",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A divisão regional oficial do Brasil estabelecida pelo Instituto Brasileiro de Geografia e Estatística (IBGE) divide o território nacional em cinco grandes regiões.\nAssinale com V (verdadeiro) ou F (falso) as afirmações abaixo, sobre as características físicas e socioeconômicas dessas cinco grandes regiões.\n( ) A Região Norte é a maior em extensão territorial, possui a menor população do país e reúne seis estados, incluindo Amazonas, Tocantins e Mato Grosso.\n( ) A rede hidrográfica do interior da Região Nordeste é alimentada por rios perenes, cujas cheias frequentes dificultam a ocorrência de períodos de estiagem no Polígono das Secas.\n( ) Os três estados da Região Sul estão entre os que apresentam os maiores rendimentos domiciliares per capita do país, com médias mensais nominais acima da média nacional.\n( ) A Região Centro-Oeste, apesar do alto PIB per capita, tem forte desigualdade socioeconômica, com concentração de renda e terras ligada ao agronegócio de exportação e bolsões de pobreza nas periferias urbanas.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – V – F – V.",
+    "V – F – V – V.",
+    "V – F – F – F.",
+    "F – F – V – V.",
+    "F – V – V – F."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d2-59",
+   "n": 59,
+   "materia": "Geografia",
+   "conteudo": "Território brasileiro",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A área territorial do Brasil aumentou em 72,2 km² em 2022, segundo levantamento do Instituto Brasileiro de Geografia e Estatística (IBGE). No entanto, não houve mudança de fronteiras, só de mensuração de superfícies em setores fronteiriços.\nConsidere as afirmações abaixo, sobre os limites territoriais do Brasil.\nI - Os setores de cartografia do governo brasileiro, com imagens de satélite atualizadas e ferramentas de geoprocessamento, aperfeiçoam os delineamentos da fronteira internacional.\nII - As fronteiras são divisões geográficas que separam áreas distintas e podem marcar territórios de países.\nIII - A definição de fronteiras internacionais fixa e demarca os limites territoriais entre áreas geográficas. Esse processo deve obedecer a critérios objetivos, como acordos, tratados e convenções internacionais.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d2-60",
+   "n": 60,
+   "materia": "Geografia",
+   "conteudo": "Migrações",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Sobre a migração venezuelana para o Brasil, assinale a alternativa que preenche corretamente as lacunas do enunciado abaixo, na ordem em que aparecem."
+    },
+    {
+     "t": "q",
+     "l": [
+      "A maior parte dos migrantes venezuelanos entra no Brasil pelo estado do/de ........, principalmente pelas cidades de Pacaraima e Boa Vista. No perfil das pessoas que chegam hoje em dia, nota-se uma presença muito forte de mulheres e de ........, que já são o principal grupo de idade dessa migração. Além disso, a viagem dessas pessoas para outras regiões do Brasil não depende só das viagens de avião e ônibus do governo, pois grande parte se muda de forma ........, contando com a ajuda de parentes e amigos."
+     ],
+     "src": "Adaptado de: CAVALCANTI, L.; OLIVEIRA, T.; HACHEM, Z.I.; GONÇALVES, L. <em>Relatório Anual OBMigra2025</em>: políticas migratórias no Brasil: evidências para gestão de fluxos e políticas setoriais. Brasília, DF: Observatório das Migrações Internacionais (OBMigra); Ministério da Justiça e Segurança Pública; Conselho Nacional de Imigração; Coordenação-Geral de Imigração Laboral, 2026."
+    }
+   ],
+   "alternativas": [
+    "Amazonas – idosos – obrigatória",
+    "Amazonas – crianças – controlada",
+    "Roraima – crianças – espontânea",
+    "Roraima – idosos – planejada",
+    "Roraima – adultos – oficial"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  }
+ ]
+}
