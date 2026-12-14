@@ -24,7 +24,7 @@ function html() {
   return `<section class="card estudo" data-caderno>
     <h2 class="h2 serif">Caderno de erros</h2>
     ${!lista.length ? '<p class="muted">Quando uma resposta sair errada, registra aqui o motivo e o que vale lembrar na próxima tentativa.</p>' : `
-    <p class="muted">As questões corrigidas ficam no histórico. Se tu marcou “Chutei”, a causa sugerida é Chute. Tu pode mudar a causa e anotar o que aprendeu.</p>
+    <p class="muted">As questões corrigidas ficam no histórico. A opção “Chutei” sugere a causa Chute. Ajusta a causa e anota o que aprendeste.</p>
     <div class="estudo-acoes">
       ${filtro('data-erro-mat','Matéria do erro',[['','Todas as matérias'], ...materias.map(m => [m,m])])}
       ${filtro('data-erro-prova','Prova do erro',[['','Todas as provas'], ...provas.map(e => [e.id,e.titulo])])}

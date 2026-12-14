@@ -27,6 +27,26 @@ const { chromium, devices, page, U } = require('./lib.js');
       return { a:a.id, b:b.id, c:c.id, mat:a.materia, prova:a.prova, hoje:Store.dayKey(),
         base:JSON.stringify(Store.data.srs), amanha:Store.addDays(Store.dayKey(),1) };
     });
+    const limites = await p.evaluate(() => {
+      const [a] = Store.query();
+      const linha = (dias,ok=true,confianca='certeza') => ({
+        ...a, ok, at: a.at + dias*86400000, day: Store.addDays(a.day,dias), extra:{ confianca }
+      });
+      const base = [linha(0),linha(1),linha(4)];
+      const intervalo = lista => Z.Agenda.calcular(lista,{})[a.qid].proxima;
+      const semana = Z.Plano.gerar({ vest:'UFRGS', data:Store.addDays(a.day,8), dias:[0,1,2,3,4,5,6], minutos:5 },a.day);
+      const ids = semana.plano.flatMap(x=>x.qs);
+      return {
+        cresceu: intervalo(base) === Store.addDays(a.day,11),
+        mesmoDia: intervalo([...base,linha(4)]) === intervalo(base),
+        reiniciou: intervalo([...base,linha(11,false)]) === Store.addDays(a.day,11),
+        chute: intervalo([...base,linha(11,true,'chute')]) === Store.addDays(a.day,12),
+        duvida: intervalo([...base,linha(11,true,'duvida')]) === Store.addDays(a.day,14),
+        semana: semana.plano.length === 7 && new Set(ids).size === ids.length,
+        prova: ids.every(id => Store.byId(id).vest === 'UFRGS')
+      };
+    });
+    for (const [nome, ok] of Object.entries(limites)) assert(ok,nome);
     await go('revisao','[data-ficha]');
     const primeira = el(`[data-ficha="${dados.a}"]`);
     assert.equal(await primeira.locator('[data-causa]').inputValue(),'chute');

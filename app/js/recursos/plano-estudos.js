@@ -14,7 +14,7 @@ function gerar(config, hoje) {
   const tentativas = Store.query({ vest });
   const mapa = Mapa.calcular(tentativas, hoje);
   const niveis = new Map(mapa.map(x => [x.mat + '|' + x.cont, x]));
-  const fila = new Map(Agenda.fila().vencidas.map(x => [x.id, x.proxima]));
+  const fila = new Set(Agenda.fila().vencidas.map(x => x.id));
   const media = Store.analyze(tentativas).avgMs;
   const porQuestao = media ? Math.max(1, Math.round(media/60000)) : 3;
   const limite = Math.max(1, Math.floor(minutos/porQuestao));
@@ -59,7 +59,7 @@ function html() {
         <div class="estudo-acoes">
           ${filtro('name="vest"','Vestibular do plano',[['','Ambos os vestibulares'],['UFRGS','UFRGS'],['PUCRS','PUCRS']],d.vest)}
           <label>Data da prova <input name="data" type="date" min="${Store.addDays(hoje,1)}" value="${esc(data)}" required></label>
-          <label>Minutos por dia <input name="minutos" type="number" min="5" max="480" step="1" value="${d.minutos || 30}" required></label>
+          <label>Minutos por dia <input name="minutos" type="number" min="5" max="480" step="1" value="${esc(d.minutos || 30)}" required></label>
         </div>
         <small data-origem></small>
         <fieldset><legend>Dias de estudo</legend>${semana.map((nome,i) => `<label><input type="checkbox" name="dia" value="${i}" ${(d.dias || [0,1,2,3,4]).includes(i) ? 'checked' : ''}> ${nome}</label>`).join('')}</fieldset>
@@ -94,7 +94,7 @@ function mount(root,ctx) {
       out.innerHTML = '<p class="note">Essa semana terminou. Gera uma nova semana com os dados atualizados.</p>';
       return;
     }
-    out.innerHTML = `<p class="note">${esc(d.vest || 'UFRGS e PUCRS')} · Prova em ${diaCurto(d.data)}/${d.data.slice(0,4)} · ${d.minutos} min por dia · ${d.porQuestao} min por questão ${d.estimado ? '(estimativa inicial)' : '(estimativa pelo teu histórico)'}</p>
+    out.innerHTML = `<p class="note">${esc(d.vest || 'UFRGS e PUCRS')} · Prova em ${diaCurto(d.data)}/${d.data.slice(0,4)} · ${esc(d.minutos)} min por dia · ${esc(d.porQuestao)} min por questão ${d.estimado ? '(estimativa inicial)' : '(estimativa pelo teu histórico)'}</p>
       ${lista.map(x => {
         const qs = x.qs.map(id => Store.byId(id)).filter(Boolean);
         const mats = [...new Set(qs.map(q => q.materia))];

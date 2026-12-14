@@ -148,6 +148,12 @@
 .q-tools .link{color:var(--blue);font-size:14px}
 .q-ferramentas .muted,.q-notas{margin-top:12px}
 .q-tempo{font-size:16px;font-variant-numeric:tabular-nums;margin:0 8px}
+@media(max-width:520px){
+  .q-tools .chip{flex:auto;min-height:44px}
+  .q-tools .q-tempo{order:-1;flex:1 0 auto;text-align:center}
+  .q-tools [data-foco]{order:-2;flex-basis:47%}
+  .q-tools [data-desgrifar]{order:2}
+}
 .q-tempo.pausado::after{content:' · Pausado';color:var(--muted);font-size:14px}
 .q-stem mark{background:var(--t-orange-bg);color:var(--t-orange)}
 .opt.riscada .t{text-decoration:line-through;color:var(--muted);opacity:.65}

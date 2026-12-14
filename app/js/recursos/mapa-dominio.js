@@ -3,7 +3,7 @@
 const Z = window.Z;
 const { BANK, Store, Sess, esc, filtro, bankMats, pct, bar, startSession, nn, diaCurto, qLang } = Z;
 
-const niveis = ['Sem tentativas', 'Poucos dados', 'Reforçar', 'Em prática', 'Bom domínio'];
+const niveis = ['Sem primeira tentativa', 'Poucos dados', 'Reforçar', 'Em prática', 'Bom domínio'];
 const tons = ['blue','purple','orange','teal','green'];
 function calcular(lista, fim) {
   const analise = Store.analyze(lista);
@@ -25,7 +25,7 @@ function html() {
   const prefs = Store.ext('mapa-dominio');
   return `<section class="card estudo" data-mapa>
     <h2 class="h2 serif" data-a>Mapa de domínio</h2>
-    <p class="muted">A taxa usa a primeira tentativa no período e vestibular escolhidos. O total do banco inclui todas as provas e línguas.</p>
+    <p class="muted">A contagem e a taxa usam só a primeira tentativa no período e vestibular escolhidos. O total do banco inclui todas as provas e línguas.</p>
     <div class="estudo-acoes">
       ${filtro('data-mapa-mat','Matéria no mapa',[['','Todas as matérias'],...bankMats().map(m=>[m,m])],prefs.mat)}
       ${filtro('data-mapa-nivel','Nível de domínio',[['','Todos os níveis'],...niveis.map((v,i)=>[String(i),v])],prefs.nivel)}
@@ -45,7 +45,7 @@ function mount(root, ctx) {
       if (!linhas.length) return '';
       const feitas = linhas.filter(x => x.n).length;
       return `<details data-area="${esc(m)}"${materia.value || abertas.has(m) ? ' open' : ''}>
-        <summary>${esc(m)} · ${feitas} de ${nn(linhas.length,'conteúdo','conteúdos')} com primeira tentativa</summary>
+        <summary>${esc(m)} · ${feitas}/${nn(linhas.length,'conteúdo','conteúdos')} com dados</summary>
         ${linhas.map(x => `<div class="estudo-row">
           <div><b>${esc(x.cont)}</b><small>${nn(x.total,'questão no banco','questões no banco')}${x.dia ? ' · Última tentativa em ' + diaCurto(x.dia) + '/' + x.dia.slice(0,4) : ''}</small></div>
           <span class="pill tone t-${tons[x.nivel]}">${niveis[x.nivel]}</span>

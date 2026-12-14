@@ -93,7 +93,7 @@ function mount(root, ctx) {
     if (!id) return;
     marcacoes = { riscos: [], grifos: [], texto: '', ...Store.ext('foco')[id] };
     notas.value = marcacoes.texto;
-    rascunho.textContent = notas.value ? 'Rascunho salvo' : 'Rascunho';
+    rascunho.textContent = notas.value ? (Store.canSave ? 'Rascunho salvo' : 'Rascunho na aba') : 'Rascunho';
     mostrarNotas(false);
     modoRisco(false);
     riscar.hidden = !!respondida;
@@ -161,7 +161,7 @@ function mount(root, ctx) {
   ctx.on(notas,'input',() => {
     marcacoes.texto = notas.value;
     salvar();
-    rascunho.textContent = notas.value ? 'Rascunho salvo' : 'Rascunho';
+    rascunho.textContent = notas.value ? (Store.canSave ? 'Rascunho salvo' : 'Rascunho na aba') : 'Rascunho';
   });
   ctx.on(document,'keydown',e => {
     if (e.key !== 'Escape') return;
