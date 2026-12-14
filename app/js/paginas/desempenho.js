@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  CHEV, MIN_SAMPLE, Mapa, NE, PERIODS, Pages, Perf, Sess, Store, appFoot,
+  Analise, CHEV, MIN_SAMPLE, Mapa, NE, PERIODS, Pages, Perf, Sess, Store, appFoot,
   appHeader, bar, dm, esc, nn, pct, periodRange, rateSub, startSession,
   statCard
 } = Z;
@@ -176,6 +176,7 @@ Pages.desempenho = {
           <p class="note" data-a data-k="pnote">${pr.note}</p>
         </div>
       </section>
+      ${Analise.html()}
       ${Mapa.html()}
     </main>
     ${appFoot()}
@@ -187,6 +188,8 @@ Pages.desempenho = {
     const chartBox = $('chart');
     let p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
 
+    const atualizarAnalise = Analise.mount(root, ctx);
+    atualizarAnalise(p);
     const atualizarMapa = Mapa.mount(root, ctx);
     atualizarMapa(p);
 
@@ -266,6 +269,7 @@ Pages.desempenho = {
     function update() {
       p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
       const swap = (k, h) => { const el = $(k); if (!el) return; el.innerHTML = h; gsap.fromTo(el, { autoAlpha: .2 }, { autoAlpha: 1, duration: .5, ease: 'power2.out' }); };
+      atualizarAnalise(p);
       atualizarMapa(p);
       swap('cards', perfCards(p));
       swap('areas', p.subjects.map(areaRow).join(''));

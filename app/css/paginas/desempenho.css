@@ -22,6 +22,7 @@
 .chart .hover-line{stroke:var(--blue);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .25s}
 .chart-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-135%);transition:opacity .2s}
 
+[data-tempos], [data-tempos] .conf-taxas{margin-top:18px}
 .mapa-taxa{min-width:112px;font-size:15px;font-variant-numeric:tabular-nums}
 .mapa-taxa .bar{margin-top:5px;height:5px}
 .conf-painel .card-h{flex-wrap:wrap;gap:12px}
