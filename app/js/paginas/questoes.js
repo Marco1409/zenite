@@ -1,0 +1,410 @@
+/* ═══════════════════════════════════════════════════════════
+   Zênite — página Questões
+   Gerado a partir do antigo js/pages.js; carregado como script clássico.
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const Z = window.Z;
+const {
+  ARR, BANK, CHECK, CHEV, IMG, KIND_NAME, LANGS, LANG_NAME, LETTERS,
+  Pages, SEARCH, SEP, Sess, Store, YEARS, appFoot, appHeader, bankConts,
+  bankMats, blockHTML, dm, esc, examName, examOf, nn, norm, qLang, qText,
+  resumeSpec, runWord, sessProgress, textHTML
+} = Z;
+
+Pages.questoes = {
+  title: 'Banco de questões — Zênite',
+  html: () => `
+  <div class="page">
+    ${appHeader('questoes')}
+    <main class="wrap">
+      <section class="p-head line">
+        <div>
+          <p class="eyebrow" data-a>${[...new Set(BANK.provas.map(e => e.vestibular))].join(' e ') || 'UFRGS e PUCRS'}${SEP}Vestibular ${YEARS[0]}${YEARS[1] !== YEARS[0] ? ` – ${YEARS[1]}` : ''}${SEP}${BANK.questoes.length} questões</p>
+          <h1 class="p-title serif" data-split>Banco de <em>questões</em></h1>
+        </div>
+        <label class="search" data-a>${SEARCH}<span class="sr">Buscar no enunciado</span><input type="search" placeholder="Buscar no enunciado" data-search></label>
+      </section>
+
+      <div class="qb">
+        <button class="qb-filters-toggle" data-ftoggle aria-expanded="false">Filtros <span>${CHEV.replace('<svg', '<svg style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6"')}</span></button>
+        <aside class="card qb-filters" aria-label="Filtros" data-a>
+          <div class="fl-head"><h2 class="serif">Filtros</h2><button data-clear>Limpar</button></div>
+          <p class="fl-lock" data-flock hidden></p>
+          <div class="fl-group"><p>Vestibular</p>
+            <div class="fl-two"><button class="check-chip on" data-vest="UFRGS" aria-pressed="true">${CHECK}UFRGS</button><button class="check-chip on" data-vest="PUCRS" aria-pressed="true">${CHECK}PUCRS</button></div>
+          </div>
+          <div class="fl-group"><p>Disciplina</p>
+            <div class="select"><select aria-label="Disciplina" data-disc><option value="all">Todas as disciplinas</option>${bankMats().map(m => `<option>${m}</option>`).join('')}</select>${CHEV}</div>
+          </div>
+          <div class="fl-group"><p>Conteúdo</p>
+            <div class="select"><select aria-label="Conteúdo" data-cont></select>${CHEV}</div>
+          </div>
+          <div class="fl-group"><p>Ano do vestibular</p>
+            <div class="range" data-range><span class="trk"></span><span class="fill"></span>
+              <input type="range" min="${YEARS[0]}" max="${YEARS[1]}" value="${YEARS[0]}" aria-label="Ano inicial" data-min>
+              <input type="range" min="${YEARS[0]}" max="${YEARS[1]}" value="${YEARS[1]}" aria-label="Ano final" data-max>
+            </div>
+            <div class="range-labels"><span data-minl>${YEARS[0]}</span><span data-maxl>${YEARS[1]}</span></div>
+            <p class="fl-hint">O ano é o do ingresso: o Vestibular 2027 foi aplicado no fim de 2026.</p>
+          </div>
+          <div class="fl-group"><p>Dificuldade</p>
+            <div class="seg chips" role="group" aria-label="Dificuldade" data-dif>${['Fácil', 'Média', 'Difícil'].map(d => `<button class="chip" data-d="${d}" aria-pressed="false">${d}</button>`).join('')}</div>
+          </div>
+          <div class="fl-group"><p>Língua estrangeira</p>
+            <div class="seg chips" role="group" aria-label="Língua estrangeira" data-lang>${LANGS.map(l => `<button class="chip" data-l="${l}">${LANG_NAME[l]}</button>`).join('')}</div>
+          </div>
+          <div class="checks">
+            ${[['novas', 'Só não respondidas'], ['erradas', 'Só as que errei'], ['salvas', 'Questões salvas']].map(([k, t]) => `<label class="cb"><input type="checkbox" data-chk="${k}"><span class="box">${CHECK}</span>${t}</label>`).join('')}
+          </div>
+        </aside>
+        <section class="card qs" aria-live="polite" data-a>
+          <div class="qs-sess" data-sessbar></div>
+          <p class="qs-avail" data-avail></p>
+          <div class="qs-nav">
+            <div class="qs-nav-t"><b data-pos></b><span data-count-ans></span></div>
+            <div class="qs-nav-bar"><i data-progbar></i></div>
+            <button class="link qs-all" data-pager-toggle aria-expanded="false">Ver todas as questões</button>
+          </div>
+          <div class="pager" aria-label="Questões da sessão" hidden></div>
+          <div class="q-wrap"></div>
+        </section>
+      </div>
+    </main>
+    ${appFoot()}
+  </div>`,
+  mount(root, ctx) {
+    let s = Store.active();
+    const F0 = () => ({ vest: ['UFRGS', 'PUCRS'], mat: 'all', cont: 'all', y0: YEARS[0], y1: YEARS[1], dif: [], chk: [], q: '' });
+    const F = F0();
+    const loadF = () => { Object.assign(F, F0(), s.kind === 'livre' ? (s.filt || {}) : {}, { q: '' }); F.y0 = Math.max(YEARS[0], Math.min(F.y0, YEARS[1])); F.y1 = Math.max(F.y0, Math.min(F.y1, YEARS[1])); };
+    loadF();
+    let list = [], cur = 0, sel = null, busy = false, lastRes = null;
+    const $ = q => root.querySelector(q);
+    const wrapEl = $('.q-wrap'), pager = $('.pager'), countEl = $('[data-count-ans]'), posEl = $('[data-pos]'), barEl = $('[data-progbar]');
+    const sessEl = $('[data-sessbar]'), availEl = $('[data-avail]'), filters = $('.qb-filters'), ptog = $('[data-pager-toggle]');
+    const free = () => s.kind === 'livre';
+    const keep = () => { if (free()) Store.patchSession(s.id, { filt: Object.assign({}, F, { q: '' }) }); };
+    const pickOf = q => (s.picks[q.id] && Store.attById(s.picks[q.id])) || null;
+
+    /* filters of the free bank, and why a question is left out */
+    const words = () => norm(F.q).split(/\s+/).filter(Boolean);
+    const match = (q, skipLang) => (skipLang || qLang(q))
+      && F.vest.includes(q.vest)
+      && (F.mat === 'all' || q.materia === F.mat)
+      && (F.cont === 'all' || q.conteudo === F.cont)
+      && q.ano >= F.y0 && q.ano <= F.y1
+      && (!F.dif.length || F.dif.includes(q.dif))
+      && (!F.chk.includes('novas') || Store.state.answers[q.id] === undefined)
+      && (!F.chk.includes('erradas') || (Store.state.answers[q.id] !== undefined && !Store.isRight(q, Store.state.answers[q.id])))
+      && (!F.chk.includes('salvas') || Store.state.saved[q.id])
+      && (!words().length || (t => words().every(w => t.includes(w)))(qText(q)));
+    const build = () => free() ? BANK.questoes.filter(q => match(q)) : s.qids.map(id => Store.byId(id)).filter(Boolean);
+    const availText = () => {
+      if (!free()) return '';
+      const all = BANK.questoes.filter(q => match(q, true)), byLang = all.length - list.length;
+      const other = [...new Set(all.filter(q => !qLang(q)).map(q => LANG_NAME[q.lingua]))];
+      return `<b>${list.length}</b> de ${BANK.questoes.length} questões disponíveis com os filtros atuais.`
+        + (byLang ? ` ${nn(byLang, 'questão fica', 'questões ficam')} de fora por ser de ${other.join(' ou ').toLowerCase()}: cada prova usa uma língua estrangeira só, e a tua é ${LANG_NAME[Store.state.lang].toLowerCase()}${Store.state.lang !== 'de' && BANK.questoes.some(q => q.lingua === 'de') ? ' (a UFRGS 2027 só tem o caderno de alemão no banco, então ela entra com alemão)' : ''}.` : '');
+    };
+
+    /* the session bar: what this session is, and the other open ones */
+    const paintSess = () => {
+      const open = Store.openSessions();
+      const opts = [Store.livre()].concat(open).map(x => `<option value="${x.id}"${x.id === s.id ? ' selected' : ''}>${esc(x.kind === 'livre' ? 'Banco livre' : `${KIND_NAME[x.kind]}: ${x.title}`)}${x.kind !== 'livre' ? ` (${sessProgress(x).n}/${x.qids.length})` : ''}</option>`).join('');
+      sessEl.innerHTML = `<div class="qs-sess-t"><span class="pill tone t-${{ livre: 'blue', rec: 'purple', revisao: 'orange', prova: 'green', salvas: 'teal', erradas: 'red' }[s.kind]}">${KIND_NAME[s.kind]}</span><b>${esc(free() ? 'Banco livre' : s.title)}</b>${s.sub && !free() ? `<small>${esc(s.sub)}</small>` : ''}</div>
+        <div class="qs-sess-a">
+          ${open.length || !free() ? `<label class="select sess-sel"><span class="sr">Trocar de sessão</span><select data-switch>${opts}</select>${CHEV}</label>` : ''}
+          ${free() ? '' : `<button class="link" data-free>Banco livre</button><button class="link" data-end>Encerrar sessão</button>`}
+          <button class="link qs-pause" data-pause>${Store.clock.paused ? 'Retomar tempo' : 'Pausar tempo'}</button>
+        </div>
+        ${s.note && !free() ? `<p class="qs-note">${esc(s.note)}</p>` : ''}
+        ${s.kind === 'prova' ? `<p class="qs-note">Prova completa, na ordem do caderno, ${(l => l ? `com ${LANG_NAME[l].toLowerCase()} de língua estrangeira` : 'sem língua estrangeira')(Store.langFor(s.eid))}. O progresso desta prova conta só o que tu responde aqui. Termina as ${s.qids.length} e ganha +${Store.XP.prova} XP.</p>` : ''}`;
+      filters.classList.toggle('dim', !free());
+      const lock = $('[data-flock]');
+      lock.hidden = free();
+      lock.textContent = 'Os filtros valem só no banco livre. Esta sessão tem as questões dela.';
+    };
+
+    const paintPager = () => {
+      const done = list.filter(q => s.picks[q.id]).length;
+      pager.querySelectorAll('button').forEach((b, i) => {
+        const q = list[i], a = pickOf(q);
+        b.className = (a ? (a.ok ? 'ok' : 'bad') : Store.latest(q.id) ? 'seen' : '') + (i === cur ? ' cur' : '');
+        b.setAttribute('aria-current', i === cur ? 'step' : 'false');
+      });
+      posEl.textContent = list.length ? `Questão ${cur + 1} de ${list.length}` : 'Nenhuma questão';
+      countEl.textContent = list.length ? `${done} ${done === 1 ? 'respondida' : 'respondidas'} nesta sessão` : '';
+      barEl.style.transform = `scaleX(${list.length ? done / list.length : 0})`;
+    };
+
+    const feedbackHTML = (q, a, res) => {
+      const ok = a.ok, L = LETTERS[q.resposta], e = examOf(q.prova), off = e && e.gabarito === 'oficial';
+      const src = q.anulada ? `Questão anulada pela ${q.vest}: vale como acerto pra todo mundo.` : `Letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}.`;
+      const last = cur >= list.length - 1, rest = list.filter(x => !s.picks[x.id]).length;
+      const next = `<button class="btn btn-blue" data-next>${!last ? 'Próxima questão' : rest ? 'Ir pra que falta' : s.kind === 'prova' ? 'Ver as provas' : s.kind === 'revisao' || s.kind === 'erradas' ? 'Voltar pra revisão' : 'Ver desempenho'} ${ARR}</button>`;
+      const xp = res && res.events.find(ev => ev.reason && ev.reason.startsWith('Acerto'));
+      const xpTag = xp ? `<span class="xp">+${xp.amount} XP</span>` : '';
+      const done = list.filter(x => s.picks[x.id]).map(pickOf), r = done.filter(x => x.ok).length;
+      const redo = !a.first ? `<p class="redo">Tentativa ${Store.history(q.id).indexOf(a) + 1} nesta questão: conta como revisão, não muda a taxa principal${ok && !xp ? '; o XP dela já tinha sido ganho' : ''}.</p>` : '';
+      return ok
+        ? `<div class="feedback right"><div class="tx"><h3>${q.anulada ? 'Questão anulada' : res && res.run >= 2 ? runWord(res.run) : 'Acertou!'}</h3><p>${src}</p>${redo}</div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div>${xpTag}</div>
+           <div class="q-act">${next}<span class="side">${r} de ${done.length} certas nesta sessão</span></div>`
+        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}. Vale rever ${q.conteudo.toLowerCase()}. Ela já está na tua revisão.</p>${redo}</div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
+           <div class="q-act">${next}<button class="side link" data-save-q>${Store.state.saved[q.id] ? 'Salva' : 'Salvar questão'}</button></div>`;
+    };
+
+    const emptyHTML = () => free()
+      ? `<div class="q-empty"><h2 class="serif">Nenhuma questão com esses filtros.</h2><p>Tira algum filtro ou limpa a busca pra ver mais questões.</p><button class="btn btn-blue" data-clear2>Limpar filtros ${ARR}</button></div>`
+      : `<div class="q-empty"><h2 class="serif">Esta sessão ficou sem questões.</h2><p>Volta pro banco livre pra continuar.</p><button class="btn btn-blue" data-free>Banco livre ${ARR}</button></div>`;
+
+    const render = () => {
+      sel = null; busy = false;
+      if (!list.length) { wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
+      const q = list[cur], a = pickOf(q), e = examOf(q.prova), hist = Store.history(q.id);
+      const prevA = !a && hist.length ? hist[hist.length - 1] : null;
+      const texts = q.texto.map(id => BANK.textos[id]).filter(Boolean);
+      wrapEl.innerHTML = `
+        <div class="q-meta"><p class="eyebrow">${q.materia}${SEP}${q.conteudo}${q.sub ? `<span class="q-sub"> › ${q.sub}</span>` : ''}</p><span>${q.dif}<i>/</i>${e ? `${examName(e)} · ${e.edicao}` : q.vest}</span></div>
+        <h2 class="q-title serif">Questão ${q.n}${q.lingua ? `<small>${LANG_NAME[q.lingua]}</small>` : ''}</h2>
+        ${prevA ? `<p class="q-prev">Tu já respondeu essa questão ${prevA.legado ? 'antes' : `em ${dm(prevA.at)}`} e ${prevA.ok ? 'acertou' : 'errou'}. Responder de novo vale como revisão: a primeira tentativa continua guardada.</p>` : ''}
+        ${texts.length ? `<div class="q-texts">${texts.map(t => textHTML(t, texts.length === 1)).join('')}</div>` : ''}
+        <div class="q-stem">${q.enunciado.map(blockHTML).join('')}</div>
+        <div class="opts" role="radiogroup" aria-label="Alternativas">
+          ${q.alternativas.map((t, i) => {
+            let cls = '', msg = '';
+            if (a) {
+              if (q.anulada) { if (i === a.pick) { cls = ' right'; msg = 'Anulada'; } }
+              else if (i === q.resposta) { cls = ' right'; msg = a.pick === q.resposta ? 'Acertou!' : 'Correta'; }
+              else if (i === a.pick) { cls = ' wrong'; msg = 'Tua resposta'; }
+            }
+            return `<button class="opt${cls}${t.startsWith('<img') ? ' opt-img' : ''}" data-i="${i}" role="radio" aria-checked="${!!a && i === a.pick}"${a ? ' disabled' : ''}><span class="l">${LETTERS[i]}</span><span class="t">${t}</span><span class="msg">${msg}</span></button>`;
+          }).join('')}
+        </div>
+        <div class="q-after">${a ? feedbackHTML(q, a, lastRes && lastRes.att === a ? lastRes : null) : `
+          <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${e && e.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
+          <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
+      if (!a && s.sel && s.sel.qid === q.id) select(s.sel.i, true);
+      paintPager();
+      ctx.refresh && ctx.refresh();
+    };
+
+    /* rebuild the list (after a filter change, or a session switch) */
+    const reload = (animate = true) => {
+      list = build();
+      let i = list.findIndex(q => q.id === s.curId);
+      if (i < 0 && !free()) i = list.findIndex(q => !s.picks[q.id]);
+      cur = Math.max(0, i);
+      paintSess();
+      availEl.innerHTML = availText();
+      availEl.hidden = !free();
+      pager.innerHTML = list.map((q, k) => `<button data-q="${k}" aria-label="Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))}">${s.kind === 'prova' ? q.n : k + 1}</button>`).join('');
+      if (list[cur] && s.curId !== list[cur].id) Store.patchSession(s.id, { curId: list[cur].id }, false);
+      if (!animate) return render();
+      gsap.to(wrapEl, { autoAlpha: 0, y: 8, duration: .18, onComplete() {
+        render();
+        gsap.fromTo(wrapEl, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out' });
+      } });
+    };
+
+    const go = n => {
+      if (n === cur || n < 0 || n >= list.length) return;
+      const dir = n > cur ? 1 : -1;
+      gsap.to(wrapEl, { autoAlpha: 0, x: -24 * dir, filter: 'blur(4px)', duration: .26, ease: 'power2.in', onComplete() {
+        cur = n; Store.patchSession(s.id, { curId: list[n].id }); lastRes = null; render();
+        gsap.fromTo(wrapEl, { autoAlpha: 0, x: 24 * dir, filter: 'blur(4px)' }, { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: .7, ease: 'expo.out', clearProps: 'filter' });
+        gsap.from(wrapEl.querySelectorAll('.opt'), { y: 10, autoAlpha: 0, duration: .6, stagger: .04, ease: 'expo.out', delay: .1 });
+        const top = root.querySelector('.qs').getBoundingClientRect().top;
+        if (top < 0) ctx.scrollTo(root.querySelector('.qs'), -110);
+      } });
+    };
+
+    /* picking an option only marks it; nothing is recorded until it is confirmed */
+    function select(i, quiet) {
+      const q = list[cur];
+      if (!q || pickOf(q) || i >= q.alternativas.length) return;
+      sel = i;
+      wrapEl.querySelectorAll('.opt').forEach(o => {
+        const on = +o.dataset.i === i;
+        o.classList.toggle('sel', on);
+        o.setAttribute('aria-checked', String(on));
+        o.querySelector('.msg').textContent = on ? 'Selecionada' : '';
+      });
+      if (!quiet) Store.patchSession(s.id, { sel: { qid: q.id, i } });
+      const btn = wrapEl.querySelector('[data-confirm]');
+      if (btn && btn.disabled) { btn.disabled = false; if (!quiet) gsap.fromTo(btn, { scale: .94 }, { scale: 1, duration: .7, ease: 'elastic.out(1,.5)' }); }
+    }
+
+    const confirm = () => {
+      const q = list[cur];
+      if (busy || sel === null || !q || pickOf(q)) return;
+      busy = true;
+      const btn = wrapEl.querySelector('[data-confirm]');
+      if (btn) btn.disabled = true;
+      const res = Store.answer(q, sel, { sid: s.id });
+      if (res.dup) return;
+      lastRes = res;
+      s = Store.data.sessions[s.id];
+      const opts = wrapEl.querySelectorAll('.opt');
+      opts.forEach(o => { o.disabled = true; o.classList.remove('sel'); o.querySelector('.msg').textContent = ''; });
+      const right = q.anulada ? opts[sel] : opts[q.resposta], picked = opts[sel];
+      if (res.ok) {
+        right.classList.add('right'); right.querySelector('.msg').textContent = q.anulada ? 'Anulada' : 'Acertou!';
+        gsap.fromTo(right, { scale: .98 }, { scale: 1, duration: .9, ease: 'elastic.out(1,.45)' });
+      } else {
+        picked.classList.add('wrong'); picked.querySelector('.msg').textContent = 'Tua resposta';
+        gsap.fromTo(picked, { x: -7 }, { x: 0, duration: .7, ease: 'elastic.out(1,.3)' });
+        setTimeout(() => { right.classList.add('right'); right.querySelector('.msg').textContent = 'Correta'; }, 380);
+      }
+      const after = wrapEl.querySelector('.q-after');
+      gsap.to(after, { autoAlpha: 0, y: 8, duration: .2, onComplete() {
+        after.innerHTML = feedbackHTML(q, res.att, res);
+        gsap.fromTo(after, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .8, ease: 'expo.out' });
+        const fb = after.querySelector('.feedback');
+        gsap.from(fb, { clipPath: 'inset(0 0 100% 0 round 14px)', duration: .9, ease: 'expo.out' });
+        gsap.from(fb.querySelector('.who img'), { yPercent: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', delay: .15 });
+        gsap.from(fb.querySelectorAll('h3, p, .xp'), { y: 12, autoAlpha: 0, duration: .7, stagger: .07, ease: 'expo.out', delay: .1 });
+        if (res.events.length) ctx.reward(res.events, res.ok ? right : picked);
+      } });
+      paintPager();
+      paintSess();
+    };
+
+    const toggleText = h => {
+      const box = h.closest('[data-text]'), open = !box.classList.contains('open');
+      box.classList.toggle('open', open); h.setAttribute('aria-expanded', String(open));
+      if (open) gsap.fromTo(box.querySelector('.q-text-b'), { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out' });
+      ctx.refresh && ctx.refresh();
+    };
+    const switchTo = r => { s = r.s; loadF(); paintFilters(); lastRes = null; reload(); };
+    const nextStep = () => {
+      if (cur < list.length - 1) return go(cur + 1);
+      const k = list.findIndex(x => !s.picks[x.id]);
+      if (k >= 0) return go(k);
+      ctx.go(s.kind === 'prova' ? '#/provas' : s.kind === 'revisao' || s.kind === 'erradas' ? '#/revisao' : '#/desempenho');
+    };
+
+    ctx.on(pager, 'click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.q); });
+    ctx.on(ptog, 'click', () => {
+      const open = pager.hidden;
+      pager.hidden = !open; ptog.setAttribute('aria-expanded', String(open));
+      ptog.textContent = open ? 'Esconder a lista' : 'Ver todas as questões';
+      if (open) gsap.from(pager.children, { autoAlpha: 0, y: 6, duration: .4, stagger: .004, ease: 'expo.out' });
+      ctx.refresh();
+    });
+    ctx.on(wrapEl, 'click', e => {
+      const o = e.target.closest('.opt');
+      if (o && !o.disabled) return select(+o.dataset.i);
+      const h = e.target.closest('[data-text-toggle]');
+      if (h) return toggleText(h);
+      if (e.target.closest('[data-confirm]')) return confirm();
+      if (e.target.closest('[data-clear2]')) return clear();
+      if (e.target.closest('[data-free]')) return switchTo(Sess.free(false));
+      if (e.target.closest('[data-next]')) return nextStep();
+      const sv = e.target.closest('[data-save-q]');
+      if (sv) { const on = Store.toggleSaved(list[cur].id); sv.textContent = on ? 'Salva' : 'Salvar questão'; ctx.toast(on ? 'Questão salva' : 'Tirada das salvas'); }
+    });
+    ctx.on(sessEl, 'change', e => { const sw = e.target.closest('[data-switch]'); if (!sw) return; const x = Store.data.sessions[sw.value]; if (x) switchTo(Store.openSession(resumeSpec(x))); });
+    ctx.on(sessEl, 'click', e => {
+      if (e.target.closest('[data-free]')) return switchTo(Sess.free(false));
+      if (e.target.closest('[data-end]')) { Store.closeSession(s.id); ctx.toast('Sessão encerrada. O que tu respondeu fica no histórico.'); return switchTo(Sess.free(false)); }
+      const p = e.target.closest('[data-pause]');
+      if (p) { if (Store.clock.paused) Store.clock.resume(); else Store.clock.pause(); p.textContent = Store.clock.paused ? 'Retomar tempo' : 'Pausar tempo'; ctx.toast(Store.clock.paused ? 'Tempo pausado' : 'Tempo voltou a contar'); }
+    });
+    ctx.on(document, 'keydown', e => {
+      if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey) return;
+      const k = e.key.toUpperCase();
+      const i = LETTERS.indexOf(k);
+      if (i >= 0 && k.length === 1) { select(i); return; }
+      if (k >= '1' && k <= '5') { select(+k - 1); return; }
+      const q = list[cur];
+      if (e.key === 'Enter' && sel !== null) { e.preventDefault(); confirm(); }
+      if (e.key === 'ArrowRight' && q && pickOf(q)) go(cur + 1);
+      if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+
+    /* time on each question: only while the clock really counts */
+    Store.clock.start('questoes');
+    ctx.cleanup.push(() => Store.clock.stop('questoes'));
+    ctx.cleanup.push(Store.on(ev => { if (ev.type === 'tick' && list[cur]) Store.tickQ(s.id, list[cur].id); }));
+
+    /* filters (free bank only) */
+    const changed = () => {
+      if (!free()) { s = Sess.free(false).s; paintSess(); ctx.toast('Filtros aplicados no banco livre'); }
+      keep(); reload();
+    };
+    const vestBtns = [...root.querySelectorAll('[data-vest]')];
+    const disc = $('[data-disc]'), cont = $('[data-cont]');
+    const fillCont = () => {
+      const cs = bankConts(F.mat);
+      if (!cs.includes(F.cont)) F.cont = 'all';
+      cont.innerHTML = `<option value="all">Todos os conteúdos</option>${cs.map(c => `<option${c === F.cont ? ' selected' : ''}>${c}</option>`).join('')}`;
+    };
+    const difSeg = $('[data-dif]'), langSeg = $('[data-lang]');
+    const rmin = $('[data-min]'), rmax = $('[data-max]');
+    const fill = root.querySelector('.range .fill');
+    const span = Math.max(1, YEARS[1] - YEARS[0]);
+    const paintRange = e => {
+      if (+rmin.value > +rmax.value) { if (e && e.target === rmin) rmin.value = rmax.value; else rmax.value = rmin.value; }
+      const a = (rmin.value - YEARS[0]) / span, b = (rmax.value - YEARS[0]) / span;
+      fill.style.left = `calc(6px + (100% - 12px) * ${a})`;
+      fill.style.width = `calc((100% - 12px) * ${b - a})`;
+      $('[data-minl]').textContent = rmin.value;
+      $('[data-maxl]').textContent = rmax.value;
+    };
+    function paintFilters() {
+      vestBtns.forEach(c => { const on = F.vest.includes(c.dataset.vest); c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+      disc.value = F.mat; fillCont();
+      rmin.value = F.y0; rmax.value = F.y1; paintRange();
+      difSeg.querySelectorAll('.chip').forEach(x => { const on = F.dif.includes(x.dataset.d); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+      langSeg.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.l === Store.state.lang));
+      root.querySelectorAll('[data-chk]').forEach(i => (i.checked = F.chk.includes(i.dataset.chk)));
+      const se = $('[data-search]'); if (se && !F.q) se.value = '';
+    }
+    vestBtns.forEach(c => ctx.on(c, 'click', () => {
+      const v = c.dataset.vest, on = !F.vest.includes(v);
+      if (!on && F.vest.length === 1) { ctx.toast('Deixa pelo menos um vestibular marcado'); return; }
+      F.vest = on ? [...F.vest, v] : F.vest.filter(x => x !== v);
+      paintFilters(); changed();
+    }));
+    ctx.on(disc, 'change', () => { F.mat = disc.value; fillCont(); changed(); });
+    ctx.on(cont, 'change', () => { F.cont = cont.value; changed(); });
+    ctx.on(rmin, 'input', paintRange); ctx.on(rmax, 'input', paintRange);
+    const yearsDone = () => { F.y0 = +rmin.value; F.y1 = +rmax.value; changed(); };
+    ctx.on(rmin, 'change', yearsDone); ctx.on(rmax, 'change', yearsDone);
+    ctx.on(difSeg, 'click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      const d = b.dataset.d;
+      F.dif = F.dif.includes(d) ? F.dif.filter(x => x !== d) : [...F.dif, d];
+      paintFilters(); changed();
+    });
+    ctx.on(langSeg, 'click', e => {
+      const b = e.target.closest('.chip'); if (!b || b.dataset.l === Store.state.lang) return;
+      Store.setLang(b.dataset.l); paintFilters(); changed();
+      ctx.toast(`Língua estrangeira: ${LANG_NAME[Store.state.lang].toLowerCase()}`);
+    });
+    root.querySelectorAll('[data-chk]').forEach(i => ctx.on(i, 'change', () => {
+      F.chk = i.checked ? [...F.chk, i.dataset.chk] : F.chk.filter(x => x !== i.dataset.chk);
+      changed();
+    }));
+    function clear() {
+      Object.assign(F, F0());
+      paintFilters(); changed();
+      ctx.toast('Filtros limpos');
+    }
+    ctx.on($('[data-clear]'), 'click', clear);
+    const ft = $('[data-ftoggle]');
+    ctx.on(ft, 'click', () => { const o = !filters.classList.contains('open'); filters.classList.toggle('open', o); ft.setAttribute('aria-expanded', String(o)); if (o) gsap.fromTo(filters, { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out' }); });
+    let tSearch = 0;
+    ctx.on($('[data-search]'), 'input', e => { clearTimeout(tSearch); tSearch = setTimeout(() => { F.q = e.target.value.trim(); if (!free()) { s = Sess.free(false).s; paintSess(); } reload(); }, 220); });
+
+    paintFilters();
+    reload(false);
+  },
+};
+
+Object.assign(Z, {
+  
+});
+})();

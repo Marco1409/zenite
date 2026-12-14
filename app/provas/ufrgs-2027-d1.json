@@ -1,0 +1,2075 @@
+{
+ "prova": {
+  "id": "ufrgs-2027-d1",
+  "vestibular": "UFRGS",
+  "ano": 2027,
+  "edicao": "1º dia",
+  "curso": "Todos os cursos",
+  "data": "2026-11-28",
+  "titulo": "UFRGS 2027 · 1º dia",
+  "pdf": "provas/pdf/ufrgs-2027-1o-dia.pdf",
+  "gabarito": "zenite"
+ },
+ "textos": {},
+ "questoes": [
+  {
+   "id": "ufrgs-2027-d1-1",
+   "n": 1,
+   "materia": "Matemática",
+   "conteudo": "Potências e radicais",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O valor da expressão 3 · √3 · <sup>4</sup>√3 · <sup>8</sup>√3 · ⋯ é"
+    }
+   ],
+   "alternativas": [
+    "<sup>12</sup>√3.",
+    "<sup>10</sup>√3.",
+    "3.",
+    "6.",
+    "9."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-2",
+   "n": 2,
+   "materia": "Matemática",
+   "conteudo": "Números naturais",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as seguintes afirmações sobre números naturais.\nI. A soma do quadrado de dois números naturais consecutivos é sempre um número natural par.\nII. A soma de três números naturais consecutivos é sempre um número múltiplo de três.\nIII. O produto de cinco números naturais distintos é sempre par.\nQuais são corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-3",
+   "n": 3,
+   "materia": "Matemática",
+   "conteudo": "Logaritmos",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O produto das raízes da equação 2<sup>log(<i>x</i>² − <i>x</i> − 19)</sup> = 1 é"
+    }
+   ],
+   "alternativas": [
+    "−20.",
+    "−19.",
+    "1.",
+    "19.",
+    "20."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-4",
+   "n": 4,
+   "materia": "Matemática",
+   "conteudo": "Sequências",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere o padrão de construção com palitos, representados nas etapas indicadas, nas figuras abaixo."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q04.webp"
+    },
+    {
+     "t": "p",
+     "x": "O número de palitos usados para construir a figura da etapa 50 é"
+    }
+   ],
+   "alternativas": [
+    "20.",
+    "24.",
+    "54.",
+    "104.",
+    "204."
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-5",
+   "n": 5,
+   "materia": "Matemática",
+   "conteudo": "Frações",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em uma fazenda, <span class=\"fr\"><span>1</span><span>3</span></span> dos animais se alimentam exclusivamente com a ração do tipo A. Do restante, <span class=\"fr\"><span>2</span><span>5</span></span> dos animais se alimentam exclusivamente com a ração do tipo B."
+    },
+    {
+     "t": "p",
+     "x": "A razão que representa os animais dessa fazenda que não se alimentam com a ração do tipo A nem com a ração do tipo B é"
+    }
+   ],
+   "alternativas": [
+    "<span class=\"fr\"><span>4</span><span>15</span></span>.",
+    "<span class=\"fr\"><span>1</span><span>3</span></span>.",
+    "<span class=\"fr\"><span>2</span><span>3</span></span>.",
+    "<span class=\"fr\"><span>2</span><span>5</span></span>.",
+    "<span class=\"fr\"><span>3</span><span>5</span></span>."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-6",
+   "n": 6,
+   "materia": "Matemática",
+   "conteudo": "Geometria plana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na figura abaixo, os quadriláteros <i>ABCD</i> e <i>BEFG</i> são quadrados de lados 1 e 2, respectivamente."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q06.webp"
+    },
+    {
+     "t": "p",
+     "x": "A área do triângulo <i>AFC</i> é"
+    }
+   ],
+   "alternativas": [
+    "0,2.",
+    "0,5.",
+    "1.",
+    "√2.",
+    "<span class=\"fr\"><span>√2</span><span>2</span></span>."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-7",
+   "n": 7,
+   "materia": "Matemática",
+   "conteudo": "Polígonos regulares",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na figura abaixo, <i>ABCDEF</i> é um hexágono regular, e <i>EDGHI</i> é um pentágono regular."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q07.webp"
+    },
+    {
+     "t": "p",
+     "x": "A medida do ângulo <i>F</i><i>Ĉ</i><i>G</i> é"
+    }
+   ],
+   "alternativas": [
+    "88°.",
+    "86°.",
+    "84°.",
+    "82°.",
+    "78°."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-8",
+   "n": 8,
+   "materia": "Matemática",
+   "conteudo": "Geometria plana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na figura abaixo, <i>ABCDEF</i> é um hexágono regular de lado <i>a</i>. Os seis círculos são tangentes entre si dois a dois e tangentes aos lados do hexágono regular."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q08.webp"
+    },
+    {
+     "t": "p",
+     "x": "A área da região sombreada é"
+    }
+   ],
+   "alternativas": [
+    "<span class=\"fr\"><span>π<i>a</i>²</span><span>18</span></span>.",
+    "<span class=\"fr\"><span>π<i>a</i>²</span><span>6</span></span>.",
+    "<span class=\"fr\"><span>π<i>a</i>²</span><span>3</span></span>.",
+    "<span class=\"fr\"><span>π<i>a</i>²</span><span>2</span></span>.",
+    "π<i>a</i>²."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-9",
+   "n": 9,
+   "materia": "Matemática",
+   "conteudo": "Geometria espacial",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na figura abaixo, <i>ABCD</i> é um tetraedro regular de lado <i>a</i>. Os pontos <i>E</i> e <i>F</i> são pontos médios dos lados <span class=\"ov\"><i>BC</i></span> e <span class=\"ov\"><i>AC</i></span>, respectivamente."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q09.webp"
+    },
+    {
+     "t": "p",
+     "x": "O volume do sólido <i>ABEFD</i> é"
+    }
+   ],
+   "alternativas": [
+    "<span class=\"fr\"><span><i>a</i>³√2</span><span>48</span></span>.",
+    "<span class=\"fr\"><span><i>a</i>³√2</span><span>24</span></span>.",
+    "<span class=\"fr\"><span><i>a</i>³√2</span><span>16</span></span>.",
+    "<span class=\"fr\"><span><i>a</i>³√2</span><span>12</span></span>.",
+    "<span class=\"fr\"><span><i>a</i>³√2</span><span>6</span></span>."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-10",
+   "n": 10,
+   "materia": "Matemática",
+   "conteudo": "Geometria espacial",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A figura abaixo mostra a vista superior de uma pirâmide <i>ABCDE</i>. A projeção ortogonal do vértice <i>E</i> sobre o plano da base é o ponto médio do lado <span class=\"ov\"><i>AB</i></span>."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q10.webp"
+    },
+    {
+     "t": "p",
+     "x": "Sabendo que as medidas de <span class=\"ov\"><i>AB</i></span>, <span class=\"ov\"><i>BC</i></span> e <span class=\"ov\"><i>CE</i></span> são, respectivamente, 2, 1 e √3, o volume da pirâmide <i>ABCDE</i> é"
+    }
+   ],
+   "alternativas": [
+    "<span class=\"fr\"><span>2</span><span>3</span></span>.",
+    "<span class=\"fr\"><span>2√3</span><span>3</span></span>.",
+    "<span class=\"fr\"><span>√3</span><span>3</span></span>.",
+    "2.",
+    "3."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-11",
+   "n": 11,
+   "materia": "Matemática",
+   "conteudo": "Funções quadráticas",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na figura abaixo, <i>ABCD</i>, <i>AEFG</i> e <i>FHCJ</i> são quadrados. A medida do segmento <span class=\"ov\"><i>AB</i></span> é <i>a</i>, a medida do segmento <span class=\"ov\"><i>AE</i></span> é <i>x</i>, e <i>A</i>(<i>x</i>) representa a soma das áreas dos retângulos sombreados."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q11.webp"
+    },
+    {
+     "t": "p",
+     "x": "É correto afirmar que a função <i>A</i>(<i>x</i>) é crescente no intervalo"
+    }
+   ],
+   "alternativas": [
+    "(0, <i>a</i>).",
+    "(0, <span class=\"fr\"><span><i>a</i></span><span>2</span></span>).",
+    "(0, <span class=\"fr\"><span><i>a</i>² − 4<i>a</i></span><span>2</span></span>).",
+    "(<span class=\"fr\"><span><i>a</i></span><span>2</span></span>, 0).",
+    "(<span class=\"fr\"><span><i>a</i>² − 4<i>a</i></span><span>2</span></span>, 0)."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-12",
+   "n": 12,
+   "materia": "Matemática",
+   "conteudo": "Funções quadráticas",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Abaixo estão representados os gráficos das funções quadráticas <i>f</i> e <i>g</i>, definidas por <i>f</i>(<i>x</i>) e <i>g</i>(<i>x</i>), com <i>f</i>(<i>x</i>) = <i>x</i>²."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q12.webp"
+    },
+    {
+     "t": "p",
+     "x": "Considerando que o gráfico de <i>g</i>(<i>x</i>) foi obtido a partir do gráfico de <i>f</i>(<i>x</i>) por meio de transformações, entre as alternativas, é correto afirmar que"
+    }
+   ],
+   "alternativas": [
+    "<i>g</i>(<i>x</i>) = <span class=\"fr\"><span>1</span><span>2</span></span><i>f</i>(<i>x</i> − 3) + 1.",
+    "<i>g</i>(<i>x</i>) = 2<i>f</i>(<i>x</i> + 3) + 1.",
+    "<i>g</i>(<i>x</i>) = <span class=\"fr\"><span>1</span><span>2</span></span><i>f</i>(<i>x</i> + 3) + 1.",
+    "<i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i> − 3) + 1.",
+    "<i>g</i>(<i>x</i>) = 2<i>f</i>(<i>x</i> − 3) + 1."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-13",
+   "n": 13,
+   "materia": "Matemática",
+   "conteudo": "Porcentagem e gráficos",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O gráfico abaixo apresenta as taxas de fecundidade no Brasil e no Rio Grande do Sul, entre os anos de 1970 e 2020. A fecundidade é entendida como o número médio de filhos que uma mulher teria ao longo de seu período reprodutivo."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q13.webp",
+     "cap": "Fonte: IBGE/ Indicadores implícitos na Projeção da População - 2010-2060 Disponível em: https://atlassocioeconomico.rs.gov.br/crescimento-populacional. Acesso em: 15 jul. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Com base nos dados representados no gráfico, considere as seguintes afirmações.\nI - A taxa de fecundidade no Brasil diminuiu mais de 40% de 1970 a 2020.\nII - A taxa de fecundidade no Rio Grande do Sul diminuiu menos de 50% de 1970 a 2020.\nIII - A queda da taxa de fecundidade foi maior no Rio Grande do Sul, se comparada à queda no Brasil, em termos percentuais, entre os anos de 1980 e 2000.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-14",
+   "n": 14,
+   "materia": "Matemática",
+   "conteudo": "Análise combinatória",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O número de anagramas da palavra VESTIBULAR em que as letras V, E, S e T aparecem juntas é"
+    }
+   ],
+   "alternativas": [
+    "10!.",
+    "7!.",
+    "7! + 4!.",
+    "7! · 4!.",
+    "<span class=\"fr\"><span>7!</span><span>4!</span></span>."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-15",
+   "n": 15,
+   "materia": "Matemática",
+   "conteudo": "Probabilidade",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Uma urna não transparente e fechada contém cartões de mesmo peso e tamanho, numerados com os números naturais de 1 até 999. A escrita desses números naturais não considera zeros à esquerda. A probabilidade de se retirar dessa urna um cartão que contenha um número em que apareça, pelo menos uma vez, o algarismo zero é"
+    }
+   ],
+   "alternativas": [
+    "<span class=\"fr\"><span>2</span><span>111</span></span>.",
+    "<span class=\"fr\"><span>10</span><span>111</span></span>.",
+    "<span class=\"fr\"><span>20</span><span>111</span></span>.",
+    "<span class=\"fr\"><span>30</span><span>111</span></span>.",
+    "<span class=\"fr\"><span>1</span><span>999</span></span>."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-16",
+   "n": 16,
+   "materia": "Física",
+   "conteudo": "Lançamento horizontal",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A figura abaixo mostra um projétil lançado horizontalmente do topo de uma estrutura de altura <i>H</i>, com velocidade com módulo <i>v</i><sub>0</sub>. Simultaneamente, um alvo circular e de raio <i>R</i>, inicialmente em repouso a uma distância horizontal <i>D</i> do ponto de lançamento, cai em queda livre a partir da mesma altura <i>H</i>."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q16.webp"
+    },
+    {
+     "t": "p",
+     "x": "Desprezando a resistência do ar e considerando a aceleração da gravidade <i>g</i>, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "O projétil atinge o alvo durante a queda para qualquer valor de <i>v</i><sub>0</sub>, desde que <i>v</i><sub>0</sub> ≥ <i>D</i> (<i>g</i>/(2(<i>H</i> − <i>R</i>)))<sup>1/2</sup>.",
+    "O projétil atinge o alvo durante a queda apenas se <i>v</i><sub>0</sub> = (<i>gDR</i>/(2<i>H</i>))<sup>1/2</sup>.",
+    "O projétil atinge o alvo durante a queda apenas se <i>v</i><sub>0</sub> = (<i>gD</i>)<sup>1/2</sup>.",
+    "O projétil nunca atinge o alvo, pois ambos caem com a mesma aceleração.",
+    "O projétil atinge o alvo durante a queda para qualquer valor de <i>v</i><sub>0</sub>, desde que <i>v</i><sub>0</sub> &lt; <i>D</i> (<i>gH</i>/(2(<i>H</i> − <i>R</i>)))<sup>1/2</sup>."
+   ],
+   "resposta": 0,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-17",
+   "n": 17,
+   "materia": "Física",
+   "conteudo": "Gravitação",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Um satélite artificial de massa m descreve uma órbita circular ao redor de um planeta de massa M, com M ≫ m.\nConsidere que a única força relevante sobre o satélite é a força gravitacional exercida pelo planeta. A figura abaixo representa três possíveis órbitas circulares, não em escala, do satélite:\n- órbita I: raio r;\n- órbita II: raio 2r;\n- órbita III: raio 4r."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q17.webp"
+    },
+    {
+     "t": "p",
+     "x": "Para que o satélite permaneça em cada uma dessas órbitas circulares, sua velocidade deve ser ajustada de acordo com o raio da órbita.\nCom base nas leis da Gravitação Universal e do movimento circular uniforme, considere as afirmações abaixo.\nI - Quanto maior o raio da órbita, menor deve ser a velocidade orbital do satélite.\nII - Na órbita de raio 2r, a velocidade orbital é metade daquela na órbita de raio r.\nIII - Na órbita de raio 4r, a velocidade orbital corresponde à metade daquela na órbita de raio r.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-18",
+   "n": 18,
+   "materia": "Física",
+   "conteudo": "Impulso e trabalho",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Dois corpos A e B, de massas diferentes, inicialmente em repouso, são submetidos a forças resultantes de mesmo módulo, durante o mesmo intervalo de tempo. Em ambos os casos, as forças possuem a mesma direção e o mesmo sentido dos respectivos deslocamentos. Devido às diferentes massas, os corpos percorrem deslocamentos diferentes durante esse intervalo de tempo.\nSobre o impulso da força resultante e o trabalho realizado sobre os corpos, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "Os impulsos e os trabalhos são iguais para os dois corpos.",
+    "Os impulsos são diferentes, e os trabalhos são iguais.",
+    "Os impulsos são iguais, mas os trabalhos são diferentes.",
+    "Tanto os impulsos quanto os trabalhos dependem apenas do módulo da força.",
+    "O impulso depende do deslocamento, enquanto o trabalho depende apenas do intervalo de tempo."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-19",
+   "n": 19,
+   "materia": "Física",
+   "conteudo": "Pêndulo simples",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Conta-se que Galileu Galilei, ainda jovem, teria observado a oscilação de lustres na catedral de Pisa. Sem dispor de instrumentos precisos, ele usou os batimentos do próprio pulso como referência para estudar a relação entre comprimento e período do pêndulo.\nConsidere dois pêndulos simples, A e B, submetidos ao mesmo campo gravitacional de módulo <i>g</i>. O pêndulo A tem comprimento <i>L</i>, e o pêndulo B tem comprimento <i>L</i>/4. Ambos oscilam com pequenas amplitudes, de modo que a fórmula do período para pequenas oscilações é válida. Suponha que os batimentos cardíacos sejam periódicos e que o pêndulo A complete uma oscilação em 4 batimentos.\nCom base nessas informações, o pêndulo B completa uma oscilação em"
+    }
+   ],
+   "alternativas": [
+    "2 batimentos.",
+    "4 batimentos.",
+    "8 batimentos.",
+    "1 batimento.",
+    "16 batimentos."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-20",
+   "n": 20,
+   "materia": "Física",
+   "conteudo": "Ondas sonoras",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em um experimento, um tubo sonoro fechado em uma das extremidades (por exemplo, por um nível de água ajustável) permite que a altura da coluna de ar seja variada.\nConsidere que, na condição de ressonância, forma-se um nó de deslocamento na superfície da água e um ventre na extremidade aberta do tubo.\nAo ressoar um diapasão, ouve-se o primeiro reforço sonoro (primeira ressonância), quando a coluna de ar tem 17 cm.\nQual deve ser a altura da coluna de ar para que se ouça o segundo reforço sonoro (segunda ressonância)?"
+    }
+   ],
+   "alternativas": [
+    "59,5 cm.",
+    "51 cm.",
+    "42,5 cm.",
+    "34 cm.",
+    "25,5 cm."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-21",
+   "n": 21,
+   "materia": "Física",
+   "conteudo": "Termodinâmica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Uma usina termoelétrica opera segundo um ciclo de Carnot entre uma fonte quente a 600 K (vapor superaquecido) e uma fonte fria a 300 K (água de resfriamento). A máquina recebe 2 kJ da fonte quente em cada ciclo.\nCom base nessas informações, considere as afirmações abaixo.\nI - A eficiência da máquina é de 1/2, independentemente da substância de trabalho.\nII - O trabalho realizado pela máquina em cada ciclo é de 1 kJ.\nIII - A eficiência passaria a ser de 2/3, se a temperatura da fonte fria fosse reduzida para 200 K, mantendo-se a fonte quente a 600 K.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-22",
+   "n": 22,
+   "materia": "Física",
+   "conteudo": "Termodinâmica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Qual dos seguintes processos é compatível com as Leis da Termodinâmica?"
+    }
+   ],
+   "alternativas": [
+    "Um ciclo cujo único efeito seja transformar integralmente calor em trabalho.",
+    "Um ciclo cujo único efeito seja transferir calor espontaneamente de uma fonte fria para uma fonte quente.",
+    "Uma expansão isotérmica de um gás ideal, na qual todo o calor recebido pelo gás seja convertido em trabalho.",
+    "Um gás, ocupando inicialmente todo um recipiente isolado, se comprime espontaneamente para uma região menor do recipiente, sem trocar calor com ambiente e sem receber trabalho externo.",
+    "Um ciclo térmico que converte integralmente em trabalho o calor recebido de uma única fonte."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-23",
+   "n": 23,
+   "materia": "Física",
+   "conteudo": "Óptica geométrica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Sobre a formação de imagens em espelhos e lentes, na convenção cartesiana (ou de Gauss) de sinais, é correto afirmar que"
+    }
+   ],
+   "alternativas": [
+    "toda imagem virtual é invertida e tem altura negativa.",
+    "uma lente convergente pode formar uma imagem virtual e direita.",
+    "uma distância de imagem negativa indica sempre imagem real.",
+    "uma lente divergente nunca forma imagem virtual.",
+    "um espelho convexo só forma imagem real."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-24",
+   "n": 24,
+   "materia": "Física",
+   "conteudo": "Eletrostática",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No contexto da Eletrostática, considere as afirmações abaixo, sobre linhas de campo elétrico e superfícies equipotenciais.\nI - As linhas de campo elétrico são sempre perpendiculares às superfícies equipotenciais e apontam no sentido dos potenciais elétricos crescentes.\nII - As superfícies equipotenciais, em uma região onde o campo elétrico é uniforme, são planos paralelos entre si, perpendiculares ao campo elétrico e igualmente espaçados para diferenças iguais de potencial.\nIII - O trabalho realizado pela força elétrica para deslocar uma carga de prova entre dois pontos de uma mesma superfície equipotencial é sempre nulo, independentemente da trajetória percorrida.\nCom base nos conceitos de Eletrostática, quais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-25",
+   "n": 25,
+   "materia": "Física",
+   "conteudo": "Circuitos elétricos",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na figura abaixo, quatro lâmpadas idênticas, representadas por sua resistência elétrica constante <i>R</i>, ligadas a uma fonte ideal de tensão constante <i>V</i>, estão arranjadas em três circuitos distintos, (I), (II) e (III)."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q25.webp"
+    },
+    {
+     "t": "p",
+     "x": "Considerando a potência total dissipada por cada arranjo, assinale a alternativa que ordena corretamente os arranjos, da menor para a maior potência dissipada."
+    }
+   ],
+   "alternativas": [
+    "I &lt; II = III.",
+    "I &lt; III &lt; II.",
+    "III &lt; I = II.",
+    "II = III &lt; I.",
+    "III &lt; II &lt; I."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-26",
+   "n": 26,
+   "materia": "Física",
+   "conteudo": "Magnetismo",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Três regiões adjacentes e bem delimitadas do espaço contêm campos magnéticos uniformes, perpendiculares ao plano da página, com módulos e sentidos que podem ser diferentes, conforme mostrado na figura."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q26.webp"
+    },
+    {
+     "t": "p",
+     "x": "Uma carga elétrica positiva, com velocidade de módulo constante e paralela ao plano desta página, penetra na região de <b>B</b><sub>1</sub>, e segue pela trajetória também mostrada na figura, até emergir da região de <b>B</b><sub>3</sub>."
+    },
+    {
+     "t": "p",
+     "x": "Considerando que a força magnética é a única força atuando sobre a partícula, e que a trajetória na região 1 é no sentido anti-horário e na região 3 no sentido anti-horário, e que o raio na região 2 é maior que na região 1, assinale a alternativa que preenche corretamente as lacunas do enunciado abaixo, na ordem em que aparecem."
+    },
+    {
+     "t": "p",
+     "x": "<em>O campo magnético <b>B</b><sub>1</sub> está ........ plano da página. O módulo de <b>B</b><sub>2</sub> é ........ do que o módulo de <b>B</b><sub>1</sub>, e o sentido de <b>B</b><sub>3</sub> é ........ ao de <b>B</b><sub>1</sub>.</em>"
+    }
+   ],
+   "alternativas": [
+    "entrando no – menor – oposto",
+    "entrando no – menor – mesmo",
+    "entrando no – maior – mesmo",
+    "saindo do – maior – mesmo",
+    "saindo do – menor – oposto"
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-27",
+   "n": 27,
+   "materia": "Física",
+   "conteudo": "Indução eletromagnética",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O carregador por indução, amplamente utilizado em <em>smartphones</em> e <em>smartwatches</em>, baseia-se na Lei de Faraday-Lenz da indução eletromagnética. Considere um carregador composto por duas bobinas planas, circulares e coaxiais, separadas por uma distância <i>d</i>, conforme representado na figura."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q27.webp"
+    },
+    {
+     "t": "p",
+     "x": "A bobina emissora (primária) é conectada a uma fonte de tensão alternada que produz uma corrente <i>i</i>(<i>t</i>) = <i>I</i><sub>0</sub> sen(<i>ωt</i>), onde <i>I</i><sub>0</sub> é a amplitude da corrente, e <i>ω</i> é a frequência de oscilação da tensão da fonte. A bobina receptora (secundária), presente no dispositivo a ser carregado, possui <i>N</i> espiras, área <i>A</i> e resistência total <i>R</i>. O acoplamento magnético entre as bobinas é máximo quando estão perfeitamente alinhadas e próximas."
+    },
+    {
+     "t": "p",
+     "x": "Sobre o funcionamento desse carregador, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "Uma corrente contínua e constante na bobina primária produz uma tensão induzida constante na bobina secundária.",
+    "Mantendo a amplitude da corrente primária constante, a amplitude da tensão induzida diminui quando a frequência da corrente aumenta.",
+    "O acoplamento magnético entre as bobinas aumenta quando a distância entre elas aumenta.",
+    "A corrente induzida na bobina secundária independe do alinhamento entre as bobinas.",
+    "Mantendo constantes a amplitude da corrente primária e o acoplamento magnético, a amplitude da tensão induzida é proporcional à frequência da corrente alternada."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-28",
+   "n": 28,
+   "materia": "Física",
+   "conteudo": "Radiação de corpo negro",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O gráfico abaixo mostra a radiância espectral I(λ) emitida por um corpo negro em função do comprimento de onda λ, para três temperaturas absolutas distintas T1 < T2 < T3. Cada curva apresenta um único máximo, localizado em λ1, λ2 e λ3, respectivamente. A área mais escura representa a região da luz visível."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q28.webp"
+    },
+    {
+     "t": "p",
+     "x": "Com base na análise do gráfico e nos conhecimentos sobre radiação térmica, é correto afirmar que"
+    }
+   ],
+   "alternativas": [
+    "à medida que a temperatura do corpo aumenta, o comprimento de onda correspondente ao máximo de emissão também aumenta, pois o corpo emite radiação de menor energia por fóton.",
+    "a área sob cada curva, que representa a potência total emitida por unidade de área, é a mesma para as três temperaturas, variando apenas a distribuição espectral.",
+    "a potência total irradiada por unidade de área independe da temperatura do corpo negro, dependendo apenas de sua composição química.",
+    "um corpo negro à temperatura T1 emite radiação exclusivamente na faixa do espectro visível, enquanto à temperatura T3 emite exclusivamente na faixa do ultravioleta.",
+    "o deslocamento do pico de emissão para comprimentos de onda menores, com o aumento da temperatura, é descrito pela lei de Wien, segundo a qual λ<sub>máx</sub>T = b, sendo b uma constante."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-29",
+   "n": 29,
+   "materia": "Física",
+   "conteudo": "Física moderna",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No modelo de Bohr, os elétrons de um átomo de hidrogênio podem ocupar apenas determinados níveis de energia, dados por <i>E<sub>n</sub></i> ≅ −13,60/<i>n</i>² eV, sendo n um número inteiro. Quando um elétron passa de um nível de maior energia para outro de menor energia, o átomo emite um fóton cuja energia é igual à diferença entre os níveis inicial e final, <i>E</i><sub>fóton</sub> ≅ <i>E</i><sub>inicial</sub> − <i>E</i><sub>final</sub>. O diagrama ao lado representa alguns níveis de energia do átomo de hidrogênio. As setas A e B representam duas possíveis transições eletrônicas, no vácuo, entre esses níveis."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q29.webp"
+    },
+    {
+     "t": "p",
+     "x": "Sendo a constante de Planck h ≅ 4,14 × 10⁻¹⁵ eV·s e o módulo da velocidade da luz no vácuo c ≅ 3,00 × 10⁸ m/s, considere as seguintes afirmações sobre essas transições.\nI - Se um átomo excitado no nível n = 4 sofrer a transição A e, em seguida, a transição B, a energia total emitida será maior do que se ele sofresse a transição direta n = 4 → n = 1.\nII - O fóton emitido na transição A tem energia de 2,55 eV e comprimento de onda de 4870 Å, sendo visível ao olho humano.\nIII - O fóton emitido na transição B tem energia de 10,2 eV e comprimento de onda de 1217 Å, sendo classificado como ultravioleta.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-30",
+   "n": 30,
+   "materia": "Física",
+   "conteudo": "Radioatividade",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O césio-137 (<sup>137</sup><sub>55</sub>Cs), que esteve na origem da contaminação radioativa ocorrida no acidente de Goiânia, em 1987, possui meia-vida de aproximadamente 30 anos. De forma simplificada, o césio-137 sofre a seguinte transformação nuclear:"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\"><span class=\"nuc\"><sup>137</sup><sub>55</sub></span>Cs → <span class=\"nuc\"><sup>137</sup><sub>56</sub></span>Ba<sup>*</sup> + <i>X</i></p>"
+    },
+    {
+     "t": "p",
+     "x": "em que <sup>137</sup><sub>56</sub>Ba<sup>*</sup> indica o núcleo de bário-137 excitado, que posteriormente decai por emissão γ, e <i>X</i> representa o produto emitido no processo de decaimento radiativo."
+    },
+    {
+     "t": "p",
+     "x": "Considere uma região que, imediatamente após o acidente, apresentasse N<sub>0</sub> = 1,6 × 10<sup>21</sup> núcleos de césio-137. Admita que não tenha ocorrido remoção ou migração do material radioativo dessa região."
+    },
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que preenche corretamente as lacunas do texto abaixo, na ordem em que aparecem."
+    },
+    {
+     "t": "p",
+     "x": "<em>Com base nas informações fornecidas, 90 anos após o acidente ainda estarão presentes aproximadamente ........ átomos de césio-137. Além disso, analisando a conservação do número de massa e do número atômico na equação nuclear, identifica-se como uma emissão ........ .</em>"
+    }
+   ],
+   "alternativas": [
+    "2,0 × 10<sup>20</sup> – β<sup>−</sup>",
+    "2,0 × 10<sup>20</sup> – β<sup>+</sup>",
+    "5,3 × 10<sup>20</sup> – β<sup>+</sup>",
+    "5,3 × 10<sup>20</sup> – β<sup>−</sup>",
+    "8,0 × 10<sup>20</sup> – β<sup>−</sup>"
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-31",
+   "n": 31,
+   "materia": "Química",
+   "conteudo": "Misturas e soluções",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A figura abaixo mostra um copo contendo refrigerante guaraná gaseificado com CO<sub>2</sub> e gelo."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q31.webp"
+    },
+    {
+     "t": "p",
+     "x": "Sobre o sistema contido no copo, considere as afirmações abaixo.\nI - O sistema é uma mistura heterogênea constituída de três fases: líquida, sólida e gasosa.\nII - O refrigerante diminui de temperatura, porque há um fluxo de energia da fase sólida para a fase líquida.\nIII - O gás carbônico, parcialmente dissolvido na fase líquida aquosa, forma H<sub>2</sub>CO<sub>3</sub>, causando a diminuição do pH do refrigerante.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-32",
+   "n": 32,
+   "materia": "Química",
+   "conteudo": "Tabela periódica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as seguintes afirmações, referentes aos elementos químicos pertencentes até o quinto período do grupo dos halogênios na tabela periódica.\n( ) Esses elementos são representativos do grupo 17 da tabela periódica.\n( ) Esses elementos, como substâncias simples, a 25 °C e 1 atm, apresentam-se na forma de moléculas diatômicas, com ligação química covalente simples, e no estado gasoso.\n( ) Esses elementos formam hidrácidos cujas polaridades moleculares crescem com o aumento da eletronegatividade do halogênio.\n( ) Os ânions não oxigenados desses elementos são isoeletrônicos, e seus raios iônicos diminuem com o aumento da carga nuclear.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – V – F – F.",
+    "V – F – V – F.",
+    "V – F – F – V.",
+    "F – V – V – F.",
+    "F – V – F – V."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-33",
+   "n": 33,
+   "materia": "Química",
+   "conteudo": "Tabela periódica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "As chamadas “terras raras” não são “terras” nem mesmo “raras”, no sentido de escassas. Na realidade, são elementos metálicos estratégicos para o desenvolvimento de novas tecnologias nas áreas de telefonia celular, computadores, carros elétricos e catalisadores.\nSobre esses metais, considere as afirmações abaixo.\nI - Todos os metais da série dos lantanídeos fazem parte das “terras raras”.\nII - Esses metais estão distribuídos na natureza, na forma de óxidos e de sais minerais misturados entre si e em baixa concentração.\nIII - Esses metais apresentam propriedades químicas muito semelhantes e, por isso, podem ser facilmente separados, concentrados e purificados por tecnologias tradicionais de beneficiamento mineral de baixo custo.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-34",
+   "n": 34,
+   "materia": "Química",
+   "conteudo": "Química ambiental",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A poluição ambiental é causada por diversos processos químicos e físicos resultantes da ação humana.\nAssinale a alternativa correta que exemplifica um processo químico e um processo físico de degradação do ambiente, nessa ordem."
+    }
+   ],
+   "alternativas": [
+    "Poluição atmosférica e eutrofização das águas.",
+    "Poluição sonora e degelo das calotas polares.",
+    "Derramamento de petróleo no mar e contaminação de efluentes por metais.",
+    "Entupimento de tubulação de efluentes e uso inadequado de agrotóxicos.",
+    "Chuva ácida e assoreamento de rios devido ao desmatamento."
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-35",
+   "n": 35,
+   "materia": "Química",
+   "conteudo": "Termoquímica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O processo de fotossíntese, catalisado por enzimas, é representado pela reação química"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">6 CO<sub>2</sub> (g) + 6 H<sub>2</sub>O (l) → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (s) + 6 O<sub>2</sub> (g)</p>"
+    },
+    {
+     "t": "p",
+     "x": "Sabendo que a entalpia molar padrão de combustão (Δ<i>H</i>°<sub>combustão</sub>) da glicose é −2808 kJ mol<sup>−1</sup> e que a fração molar do gás CO<sub>2</sub> no ar é 0,00041, a entalpia da reação de fotossíntese, a partir do gás CO<sub>2</sub> contido em 298 L de ar a 1 atm e a 25 °C, é"
+    }
+   ],
+   "alternativas": [
+    "2,34 kJ.",
+    "14,04 kJ.",
+    "27,90 kJ.",
+    "2808 kJ.",
+    "5707 kJ."
+   ],
+   "resposta": 0,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-36",
+   "n": 36,
+   "materia": "Química",
+   "conteudo": "Soluções e solubilidade",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A tabela a seguir apresenta a solubilidade e a entalpia de solubilização de sais em água, nas condições padrão."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th>Sal</th><th>Solubilidade<br>(g/100 mL H<sub>2</sub>O)</th><th>Δ<i>H</i>°<sub>solubilização</sub><br>kJ mol<sup>−1</sup></th></tr><tr><td>AgI</td><td>2,1 × 10<sup>−7</sup></td><td>+ 65</td></tr><tr><td>Li<sub>2</sub>SO<sub>4</sub></td><td>35</td><td>− 30</td></tr><tr><td>KBr</td><td>54</td><td>+ 19</td></tr><tr><td>NH<sub>4</sub>Cl</td><td>37</td><td>+ 15</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Com base nas informações da tabela e nas propriedades físico-químicas desses compostos, assinale com V (verdadeiro) ou F (falso) as afirmações abaixo.\n( ) A solução de cloreto de amônio é ácida, e a solução de brometo de potássio é neutra.\n( ) O sulfato de lítio é mais solúvel em água a 50 °C do que a 25 °C.\n( ) A solubilidade do cloreto de amônio, em uma solução de sulfato de amônio, é maior do que em água pura.\n( ) O produto de solubilidade (K<sub>PS</sub>) do iodeto de prata é igual a 8,1 × 10<sup>−17</sup>, considerando que a densidade da solução saturada é 1,0 g mL<sup>−1</sup>.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – F – F.",
+    "V – F – F – V.",
+    "F – V – V – F.",
+    "F – V – V – V.",
+    "F – F – V – V."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-37",
+   "n": 37,
+   "materia": "Química",
+   "conteudo": "Reações químicas",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Entre as reações químicas abaixo, assinale qual delas não ocorre."
+    }
+   ],
+   "alternativas": [
+    "2 Na (s) + 2 H<sub>2</sub>O (l) → 2 NaOH (aq) + H<sub>2</sub> (g)",
+    "H<sub>2</sub>SO<sub>4</sub> (aq) + CaO (s) → CaSO<sub>4</sub> (aq) + H<sub>2</sub>O (l)",
+    "BaCl<sub>2</sub> (aq) + K<sub>2</sub>CO<sub>3</sub> (aq) → BaCO<sub>3</sub> (s) + 2 KCl (aq)",
+    "CH<sub>3</sub>CH<sub>2</sub>COOH (aq) + KOH (aq) → CH<sub>3</sub>CH<sub>2</sub>COOK (aq) + H<sub>2</sub>O (l)",
+    "MgSO<sub>4</sub> (aq) + CuCl<sub>2</sub> (aq) → MgCl<sub>2</sub> (aq) + CuSO<sub>4</sub> (aq)"
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-38",
+   "n": 38,
+   "materia": "Química",
+   "conteudo": "Química orgânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O Prêmio Nobel de Química de 2025 foi concedido aos cientistas Susumu Kitagawa, Richard Robson e Omar Yaghi pelo desenvolvimento de estruturas metal-orgânicas (MOFs, do inglês Metal-Organic Frameworks). Uma MOF é constituída por moléculas orgânicas ligadas entre si por meio de íons metálicos, permitindo a obtenção de estruturas sólidas, com poros de forma e tamanho controlados, o que confere a esses materiais uma ampla variedade de aplicações. Na síntese da MOF HKUST-1, empregada na remoção de poluentes da água, o ácido trimésico reage com os ânions CH<sub>3</sub>COO<sup>−</sup>, gerando íons carboxilato, conforme representado a seguir:"
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q38.webp"
+    },
+    {
+     "t": "p",
+     "x": "Sobre essa síntese e os compostos envolvidos, considere as seguintes afirmações.\nI - O ácido trimésico, denominado pela IUPAC de ácido benzeno-1,3,5-tricarboxílico, é sólido à temperatura ambiente e possui três grupos carboxila simetricamente dispostos.\nII - A cadeia do ácido trimésico é aromática, ramificada e heterogênea.\nIII - Os íons acetato são bases de Brønsted-Lowry, e os cátions Cu<sup>2+</sup> são ácidos de Lewis.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-39",
+   "n": 39,
+   "materia": "Química",
+   "conteudo": "Química orgânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Os ácidos desoxirribonucleicos (DNA) são macromoléculas constituídas por unidades estruturais chamadas de nucleotídeos, as quais são compostas por um grupo fosfato, um açúcar (pentose) e uma base nitrogenada. No modelo da dupla hélice do DNA, a parte externa de cada fita de nucleotídeo é constituída por desoxirribose-fosfato e, na parte interna, encontram-se as bases nitrogenadas, cuja função é armazenar toda a informação genética dos seres vivos. A seguir, estão expostas representações das estruturas do DNA e de seus constituintes."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q39.webp"
+    },
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as seguintes afirmações, relativas às estruturas acima representadas.\n( ) As bases nitrogenadas, no modelo da dupla hélice do DNA, estão unidas entre si por ligações covalentes.\n( ) As funções orgânicas éter e álcool são encontradas em todas as estruturas químicas dos nucleotídeos do DNA.\n( ) As funções orgânicas amina e amida são encontradas em todas as bases nitrogenadas.\n( ) A parte externa da dupla hélice do DNA é hidrofóbica.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "F – V – F – F.",
+    "F – V – V – F.",
+    "F – F – V – V.",
+    "V – V – F – V.",
+    "V – F – F – V."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-40",
+   "n": 40,
+   "materia": "Química",
+   "conteudo": "Isomeria",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A Cannabis sativa é uma planta formada por mais de 500 substâncias químicas, entre as quais encontram-se o canabidiol (CBD) e o tetrahidrocanabinol (THC)."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q40.webp"
+    },
+    {
+     "t": "p",
+     "x": "Sabendo que a fórmula molecular dos dois compostos é C<sub>21</sub>H<sub>30</sub>O<sub>2</sub>, é correto afirmar que"
+    }
+   ],
+   "alternativas": [
+    "são isômeros constitucionais de cadeia.",
+    "apresentam as mesmas temperaturas de fusão e ebulição.",
+    "o CBD possui dois carbonos assimétricos, enquanto o THC possui três carbonos assimétricos.",
+    "cada um deles possui dois pares de enantiômeros.",
+    "constituem uma mistura racêmica, quando misturados em quantidades equimolares (50% de CBD e 50% de THC)."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-41",
+   "n": 41,
+   "materia": "Química",
+   "conteudo": "Óxidos",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na coluna da esquerda abaixo, estão listados diferentes óxidos; na coluna da direita, propriedades físico-químicas desses óxidos a 25 °C e 1 atm."
+    },
+    {
+     "t": "p",
+     "x": "Associe adequadamente as duas colunas."
+    },
+    {
+     "t": "html",
+     "x": "<table class=\"assoc\"><tr><td>(1) TiO<sub>2</sub><br>(2) CO<sub>2</sub><br>(3) CaO<br>(4) SiO<sub>2</sub><br>(5) ClO<sub>2</sub></td><td>( ) Óxido gasoso, ácido, covalente, com molécula angular e polar.<br>( ) Óxido sólido, básico, iônico, com estrutura cristalina.<br>( ) Óxido gasoso, ácido, covalente, com molécula linear e apolar.<br>( ) Óxido sólido, ácido, covalente, com estrutura cristalina ou amorfa.<br>( ) Óxido sólido, anfótero, iônico, com estrutura cristalina.</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "A sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "2 – 4 – 5 – 3 – 1.",
+    "2 – 4 – 1 – 5 – 3.",
+    "4 – 2 – 1 – 5 – 3",
+    "5 – 3 – 2 – 1 – 4.",
+    "5 – 3 – 2 – 4 – 1."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-42",
+   "n": 42,
+   "materia": "Química",
+   "conteudo": "Equilíbrio químico",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em um reator de paredes fixas, foi colocado N<sub>2</sub>O<sub>4</sub> gasoso na pressão de 1,00 atm, permitindo sua decomposição de acordo com a reação química reversível:"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">N<sub>2</sub>O<sub>4</sub> (g) ⇌ 2 NO<sub>2</sub> (g)</p>"
+    },
+    {
+     "t": "p",
+     "x": "O gráfico a seguir mostra a variação da pressão dos gases no reator, ao longo do tempo. No intervalo de tempo t<sub>0</sub> a t<sub>4</sub>, a reação ocorreu a 100 °C. O sistema foi então resfriado, e, entre t<sub>4</sub> e t<sub>6</sub>, a reação ocorreu a 50 °C."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q42.webp"
+    },
+    {
+     "t": "p",
+     "x": "A partir da análise do gráfico, assinale com V (verdadeiro) ou F (falso) as seguintes afirmações sobre esse sistema.\n( ) A constante de equilíbrio químico K<sub>P</sub> dessa reação, na temperatura de 100 °C, é 12,8.\n( ) A retirada de NO<sub>2</sub> do reator, no tempo t<sub>2</sub>, provocou um deslocamento do equilíbrio químico no sentido direto da reação.\n( ) Essa reação é exotérmica, no sentido direto.\n( ) O uso de um catalisador, a 50 °C, diminui o valor de t<sub>5</sub>.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – V – F – V.",
+    "V – V – F – F.",
+    "F – F – V – F.",
+    "F – F – V – V.",
+    "F – F – F – V."
+   ],
+   "resposta": 0,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-43",
+   "n": 43,
+   "materia": "Química",
+   "conteudo": "Soluções",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Quantos litros de solução aquosa de nitrato de potássio 0,5 mol L<sup>−1</sup> podem ser obtidos a partir da mistura de duas soluções <b>A</b> e <b>B</b> desse sal, abaixo representadas?"
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q43.webp"
+    }
+   ],
+   "alternativas": [
+    "3,0.",
+    "3,5.",
+    "4,0.",
+    "4,5.",
+    "5,0."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-44",
+   "n": 44,
+   "materia": "Química",
+   "conteudo": "Cinética química",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A velocidade inicial (v<sub>0</sub>) da reação química entre o brometo de terc-butila e o íon hidroxila, abaixo representada, foi determinada experimentalmente em diferentes concentrações iniciais de reagentes em solvente orgânico e em temperatura constante."
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">(CH<sub>3</sub>)<sub>3</sub>CBr + OH<sup>−</sup> → (CH<sub>3</sub>)<sub>3</sub>COH + Br<sup>−</sup></p>"
+    },
+    {
+     "t": "p",
+     "x": "A tabela a seguir apresenta os resultados obtidos."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th>Experimento</th><th>[(CH<sub>3</sub>)<sub>3</sub>CBr]<sub>0</sub><br>(mol L<sup>−1</sup>)</th><th>[OH<sup>−</sup>]<sub>0</sub><br>(mol L<sup>−1</sup>)</th><th>v<sub>0</sub><br>(mol L<sup>−1</sup> s<sup>−1</sup>)</th></tr><tr><td>1</td><td>0,10</td><td>0,10</td><td>1,2 × 10<sup>−3</sup></td></tr><tr><td>2</td><td>0,10</td><td>0,20</td><td>1,2 × 10<sup>−3</sup></td></tr><tr><td>3</td><td>0,20</td><td>0,10</td><td>2,4 × 10<sup>−3</sup></td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Sobre a cinética dessa reação, considere as seguintes afirmações.\nI - Essa reação é de primeira ordem global com constante cinética igual a 0,012 s<sup>−1</sup>.\nII - Essa reação ocorre em uma única etapa elementar.\nIII - A velocidade dessa reação independe da concentração do íon hidroxila.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas I e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-45",
+   "n": 45,
+   "materia": "Química",
+   "conteudo": "Eletroquímica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Os telefones celulares utilizam baterias de lítio como fonte de energia para o seu funcionamento. Elas são constituídas por um eletrodo de carbono grafite hexagonal com Li metálico intercalado em sua rede (LiC<sub>6</sub>), e outro eletrodo de CoO<sub>2</sub> sólido, ambos inseridos em um eletrólito de LiClO<sub>4</sub> dissolvido em solvente não aquoso. A reação química reversível dessa bateria pode ser representada, de forma simplificada, como:"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">LiC<sub>6</sub> (s) + CoO<sub>2</sub> (s) ⇌ LiCoO<sub>2</sub> (s) + C<sub>6</sub> (s) &nbsp;&nbsp; E<sub>bateria</sub> = +4,0 V</p>"
+    },
+    {
+     "t": "p",
+     "x": "Considerando os processos eletroquímicos de descarga e de carga de um telefone celular que utiliza essa bateria, assinale com V (verdadeiro) ou F (falso) as seguintes afirmações.\n( ) Durante a descarga do telefone celular, o Li metálico se oxida a cátion Li<sup>+</sup>, e o Co<sup>4+</sup> se reduz a Co<sup>3+</sup>, produzindo o óxido duplo LiCoO<sub>2</sub>, em um processo espontâneo.\n( ) Durante a carga do telefone celular, o cátion Li<sup>+</sup> se reduz a Li metálico, e o Co<sup>3+</sup> se oxida a Co<sup>4+</sup>, originando novamente LiC<sub>6</sub> e CoO<sub>2</sub>, em um processo eletrolítico que utiliza uma fonte de energia externa.\n( ) Tanto na carga quanto na descarga do telefone celular, o eletrodo de LiC<sub>6</sub> é o ânodo, e o eletrodo de CoO<sub>2</sub> é o cátodo dos processos eletroquímicos.\n( ) Devido à alta reatividade do Li metálico com a água, o meio eletrolítico da bateria de lítio não pode ser aquoso.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "F – V – F – F.",
+    "V – V – F – V.",
+    "V – F – V – F.",
+    "F – F – V – F.",
+    "F – F – V – V."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-46",
+   "n": 46,
+   "materia": "Biologia",
+   "conteudo": "Saúde e vacinação",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "Após a confirmação recente de cinco casos de sarampo em São Paulo, a Diretoria de Vigilância em Saúde, vinculada à Secretaria de Saúde de Porto Alegre (SMS), emitiu nesta quinta-feira um alerta epidemiológico à rede da Capital. Não há casos confirmados na cidade."
+     ],
+     "src": "Disponível em: https://gauchazh.clicrbs.com.br/saude/noticia/2026/07/casos-de-sarampo-em-sp-e-rj-o-que-voce-precisa-saber-para-se-proteger-cmr51svb100vb01i24za68ksr.html. Acesso em: 10 ago. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, quanto a fatores relacionados ao sarampo.\nI - O aumento no número de casos da doença, no Brasil, está associado à queda na cobertura vacinal contra o sarampo na população brasileira.\nII - O vírus do sarampo, apesar de ter baixo índice de transmissão, é bastante persistente no ambiente, o que leva à existência de grande número de pessoas portadoras assintomáticas.\nIII - O uso de antibióticos de amplo espectro para o tratamento de infecções infantis está diretamente associado ao aumento da ocorrência de casos de sarampo no Brasil.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-47",
+   "n": 47,
+   "materia": "Biologia",
+   "conteudo": "Ecologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "A temporada de incêndios florestais que assola a Europa já é a maior da história da França e da Espanha, e as novas ondas de calor previstas para esta semana mantêm as autoridades em alerta."
+     ],
+     "src": "Disponível em: https://g1.globo.com/mundo/noticia/2026/07/30/intensidade-de-bomba-atomica-pior-crise-desde-a-2a-guerra-a-luta-da-europa-para-conter-incendios-devastadores.ghtml. Acesso em: 10 ago. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Em relação às alterações climáticas e aos grandes incêndios que se tornaram mais comuns durante os verões europeus, é correto afirmar que"
+    }
+   ],
+   "alternativas": [
+    "o uso sistemático de plantio de espécies exóticas, como eucaliptos, em grandes áreas, favorece o combate aos grandes incêndios, pois torna a dinâmica desses eventos mais previsível.",
+    "o aumento na atividade vulcânica, exemplificado pela recente fase ativa do Monte Etna na Itália e pelas erupções na Península de Reykjanes na Islândia, favorece as grandes ondas de calor no verão europeu.",
+    "os fenômenos regionais, como o El Niño, têm consequências restritas ao continente americano e são incapazes de afetar o clima europeu, devido ao distanciamento geográfico.",
+    "a fumaça derivada de grandes incêndios reduz a qualidade do ar e provoca um aumento de internações, por problemas respiratórios, nas regiões afetadas, além de favorecer a dispersão de micro-organismos potencialmente patogênicos.",
+    "a perda de biodiversidade, observada localmente após grandes incêndios, é compensada pela introdução natural de novas espécies adaptadas aos novos nichos ecológicos, gerados no ambiente."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-48",
+   "n": 48,
+   "materia": "Biologia",
+   "conteudo": "Genética molecular",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a sequência parcial de nucleotídeos abaixo como representando uma porção de fita molde (ou antissenso) de um éxon de um determinado gene, que será totalmente transcrita, independentemente de incluir uma região promotora.\n5’ TGACGTATGCTCGAG 3’\nAssinale com V (verdadeiro) ou F (falso) as afirmações abaixo, baseadas na sequência de DNA fornecida acima.\n( ) A fita codificante correspondente ao fragmento acima ilustrado apresentará a sequência 5’ CTCGAGCATACGTCA 3’.\n( ) A existência de um códon de terminação (stop códon) na fita molde, representada acima, impede a transcrição de RNA.\n( ) A fita de RNA, transcrita a partir do fragmento ilustrado, apresentará a sequência 5’ACUGCAUACGAGCUC 3’.\n( ) A fita codificante de DNA (ou senso) não será totalmente lida pela RNA polimerase, atuando no processo de transcrição apenas como suporte, proteção e referência.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – V – F.",
+    "F – V – F – V.",
+    "V – F – F – V.",
+    "F – F – V – F.",
+    "V – V – V – F."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-49",
+   "n": 49,
+   "materia": "Biologia",
+   "conteudo": "Zoologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "As aves apresentam diversas adaptações.\nConsidere as afirmações abaixo, referentes às características das aves.\nI - Os ossos pneumáticos das aves, além de serem importantes adaptações para o voo, contêm grande quantidade de tecido hematopoiético, essencial para a produção de células sanguíneas.\nII - Os ovos das aves são geralmente revestidos por uma casca protetora relativamente resistente, rica em carbonato de cálcio, que contém microporos que permitem trocas gasosas e a respiração do embrião em desenvolvimento.\nIII - As aves são animais endotérmicos, ou seja, utilizam e dependem da temperatura do ambiente para regular sua temperatura corporal interna.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-50",
+   "n": 50,
+   "materia": "Biologia",
+   "conteudo": "Genética",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A genética dos gatos Manx é um exemplo fascinante de alelo letal no reino animal. A principal característica da raça – a ausência ou redução drástica da cauda – é causada por uma variante genética natural que afeta o desenvolvimento da coluna vertebral. Dois pontos essenciais devem ser salientados. O primeiro é que a característica Manx (ausência ou redução drástica da cauda) é resultante de um alelo variante M, o qual é dominante sobre o alelo m (presença e tamanho normal da cauda). O segundo ponto é que essa variante é letal em homozigose, ou seja, homozigotos dominantes sofrem malformações tão graves na coluna vertebral e no sistema nervoso durante seu desenvolvimento, que morrem como embriões, ainda no útero. Observação: há ainda uma possibilidade de expressividade variável do alelo dominante M, levando a variações desde a total ausência da cauda até caudas quase normais, mas essa particularidade não deve ser considerada na presente questão.\nConsiderando o cruzamento entre um gato macho, que apresenta o fenótipo Manx, e uma fêmea, que apresenta tamanho normal da cauda, é correto afirmar que"
+    }
+   ],
+   "alternativas": [
+    "toda a prole apresentará a característica Manx, devido à dominância do alelo M.",
+    "apenas os filhotes machos herdarão o alelo dominante M paterno, e todas as fêmeas assemelham-se fenotipicamente à mãe.",
+    "dois terços dos filhotes nascidos vivos apresentarão genótipo mm, independentemente do sexo dos indivíduos.",
+    "50% dos filhotes nascidos vivos apresentarão a característica Manx, e 50% apresentarão tamanho normal da cauda, independentemente do sexo dos indivíduos.",
+    "a proporção esperada para os filhotes que nascem vivos é de 2/3 de filhotes Manx para 1/3 de filhotes normais, devido à alta letalidade uterina."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-51",
+   "n": 51,
+   "materia": "Biologia",
+   "conteudo": "Evolução",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A mucopolissacaridose tipo VI (MPS VI), ou síndrome de Maroteaux-Lamy, é uma doença rara de depósito lisossômico, de herança autossômica recessiva, causada pela deficiência da enzima arilsulfatase B. Embora sua frequência mundial seja geralmente inferior a 1 caso a cada 1.000.000 de recém-nascidos, no município de Monte Santo, na Bahia, estima-se uma prevalência de aproximadamente 1 caso a cada 5.000 recém-nascidos. Em uma investigação realizada nessa população, foram identificados 13 indivíduos com MPS VI, pertencentes a 11 famílias, todos homozigotos para a variante p.H178L no gene ARSB. Posteriormente, a análise de 236 familiares não afetados revelou que 41,5% eram heterozigotos para essa mesma variante.\nConsiderando os mecanismos evolutivos que podem alterar as frequências alélicas em populações, a elevada frequência da variante p.H178L, nessa população, é mais bem explicada por"
+    }
+   ],
+   "alternativas": [
+    "vantagem adaptativa, conferida pelo alelo aos indivíduos heterozigotos, favorecendo sua manutenção pela seleção natural.",
+    "aumento da taxa de mutação do gene ARSB, em resposta às condições ambientais da região.",
+    "efeito fundador, no qual um alelo presente nos indivíduos que deram origem à população atingiu elevada frequência, em decorrência da composição genética inicial desse grupo.",
+    "casamentos consanguíneos, que promovem o surgimento de novos alelos recessivos e, consequentemente, aumentam sua frequência na população.",
+    "seleção natural favorável aos indivíduos homozigotos para o alelo p.H178L, aumentando a frequência do alelo ao longo das gerações."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-52",
+   "n": 52,
+   "materia": "Biologia",
+   "conteudo": "Ecologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No bloco superior abaixo, estão listados diferentes tipos de interações ecológicas interespecíficas; no inferior, situações referentes a essas interações.\nAssocie adequadamente o bloco inferior ao superior.\n1 - Parasitismo\n2 - Comensalismo\n3 - Mutualismo\n4 - Competição\n5 - Predação\n( ) Uma abelha mamangava visita as flores do maracujazeiro em busca de néctar e, durante essas visitas, transfere grãos de pólen entre flores de diferentes indivíduos.\n( ) Um urubu alimenta-se de restos de uma presa, abandonados por uma onça-pintada.\n( ) Um graxaim-do-campo captura e ingere pequenos roedores, como preás, como fonte de alimento.\n( ) As araras-azuis-grandes e as araras-vermelhas utilizam cavidades de tamanhos similares em árvores para nidificação. Em locais onde essas cavidades são limitadas, a presença de uma espécie pode reduzir a disponibilidade de locais de reprodução para a outra.\n( ) Um artrópode vive sobre a superfície corporal de um vertebrado, do qual obtém nutrientes, causando prejuízos ao hospedeiro sem necessariamente levá-lo à morte.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "3 – 2 – 5 – 4 – 1.",
+    "2 – 4 – 3 – 5 – 1.",
+    "2 – 3 – 1 – 4 – 5.",
+    "3 – 2 – 4 – 1 – 5.",
+    "1 – 2 – 5 – 3 – 4."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-53",
+   "n": 53,
+   "materia": "Biologia",
+   "conteudo": "Botânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, sobre a origem, a organização e as adaptações das raízes das plantas.\nI - A raiz primária origina-se da radícula do embrião e pode persistir como eixo principal do sistema radicular. No sistema axial (ou pivotante), entretanto, seu crescimento é progressivamente superado pelo das raízes laterais, que passam a constituir os principais eixos do sistema.\nII - A raiz primária, no sistema radicular fasciculado, apresenta desenvolvimento limitado, e o sistema passa a ser constituído predominantemente por numerosas raízes adventícias de calibre semelhante, que, em geral, se desenvolvem a partir da região basal do caule.\nIII - Certas raízes, em algumas plantas que vivem em solos alagados e pobres em oxigênio, apresentam crescimento em direção à superfície e estruturas que favorecem as trocas gasosas com o ambiente.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-54",
+   "n": 54,
+   "materia": "Biologia",
+   "conteudo": "Embriologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale com V (verdadeiro) ou F (falso) as afirmações abaixo, sobre processos que ocorrem nas etapas iniciais do desenvolvimento embrionário dos animais.\n( ) A quantidade e a distribuição do vitelo no ovo influenciam o padrão de clivagem, contribuindo para as diferenças observadas nas etapas iniciais do desenvolvimento, entre diferentes grupos de animais.\n( ) Os movimentos morfogenéticos, como invaginação, durante a gastrulação, promovem o deslocamento e a reorganização das células embrionárias, contribuindo para o estabelecimento dos folhetos germinativos e do plano corporal.\n( ) A restrição da clivagem à região apical da mórula modifica a distribuição inicial dos blastômeros e, consequentemente, determina a formação dos folhetos germinativos antes do início da gastrulação.\n( ) O aumento do número de blastômeros, durante a clivagem, ocorre geralmente sem aumento proporcional do volume do embrião, enquanto, na gastrulação, mudanças na posição e nas interações entre as células contribuem para a organização das diferentes regiões embrionárias.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – V – F.",
+    "F – F – V – V.",
+    "F – V – F – F.",
+    "F – V – V – F.",
+    "V – V – F – V."
+   ],
+   "resposta": 4,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-55",
+   "n": 55,
+   "materia": "Biologia",
+   "conteudo": "Citologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, sobre a mitocôndria.\nI - As mitocôndrias multiplicam-se por crescimento e fissão de organelas preexistentes e, na maioria dos animais, apresentam transmissão predominantemente uniparental, resultando em um padrão de herança do DNA mitocondrial, distinto daquele dos genes nucleares.\nII - Os neurônios são particularmente vulneráveis a danos causados por disfunções mitocondriais, pois apresentam elevada demanda energética e dependem fortemente da produção de ATP para manter suas funções celulares.\nIII - O DNA mitocondrial está protegido dos efeitos das espécies reativas de oxigênio produzidas durante a cadeia respiratória, por estar associado a histonas e por estar fisicamente distante dos complexos da cadeia transportadora de elétrons.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-56",
+   "n": 56,
+   "materia": "Biologia",
+   "conteudo": "Fisiologia humana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere o laudo laboratorial hipotético abaixo."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th colspan=\"3\">LAUDO DE DOSAGEM VITAMÍNICA – PERFIL HIDROSSOLÚVEL E LIPOSSOLÚVEL</th></tr><tr><th>Vitamina</th><th>Resultado obtido</th><th>Valores de referência</th></tr><tr><td>Vitamina B1</td><td>79,0 ng/mL</td><td>28 a 85 ng/mL</td></tr><tr><td>Vitamina B6</td><td>45,0 nmol/L</td><td>30 a 100 nmol/L</td></tr><tr><td>Vitamina B12</td><td>138 pg/mL</td><td>200 a 900 pg/mL</td></tr><tr><td>Vitamina A</td><td>45,0 µg/dL</td><td>20 a 50 µg/dL</td></tr><tr><td>Vitamina D</td><td>24 ng/mL</td><td>acima de 20 ng/mL para pacientes com menos de 60 anos<br>acima de 30 ng/mL para pacientes com 60 anos ou mais</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Dados do paciente: indivíduo do sexo feminino com idade de 62 anos."
+    },
+    {
+     "t": "p",
+     "x": "Com base nos resultados acima e no papel das vitaminas, considere as seguintes afirmações.\nI - O paciente apresenta deficiência de vitaminas B12 e D.\nII - A deficiência de vitaminas B12 e D pode levar a quadros de anemia e predisposição à osteoporose, respectivamente.\nIII - A suplementação com vitamina D pode auxiliar no tratamento da osteoporose, uma vez que impede a excreção renal de minerais essenciais à mineralização dos ossos, como cálcio e fósforo.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-57",
+   "n": 57,
+   "materia": "Biologia",
+   "conteudo": "Citologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A compartimentalização celular consiste na divisão do espaço intracelular em compartimentos especializados - as organelas. Tal organização permite que as células eucarióticas estabeleçam ambientes funcionais distintos, ampliando sua superfície membranar e compartimentalizando processos bioquímicos essenciais.\nSobre a compartimentalização celular, assinale com V (verdadeiro) ou F (falso) as afirmações abaixo.\n( ) A síntese mitocondrial de ATP é catalisada predominantemente por enzimas localizadas na membrana mitocondrial interna.\n( ) O complexo de Golgi consiste em diversas pilhas de compartimentos em forma de disco; sua função é receber vesículas da mitocôndria e núcleo, contendo lipídios e proteínas, e enviá-las ao retículo endoplasmático rugoso.\n( ) Células produtoras de hormônios peptídicos - como as endócrinas - apresentam um retículo endoplasmático rugoso pouco desenvolvido, uma adaptação à sua reduzida atividade de síntese proteica.\n( ) O núcleo, que abriga a maior parte do genoma celular, é revestido por uma dupla membrana, na qual complexos de poros nucleares regulam as trocas de substâncias entre o núcleo e o citoplasma.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – F – V.",
+    "V – V – F – V.",
+    "F – V – V – F.",
+    "F – V – F – F.",
+    "V – F – V – V."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-58",
+   "n": 58,
+   "materia": "Biologia",
+   "conteudo": "Fisiologia vegetal",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a tirinha abaixo."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q58.webp",
+     "cap": "MERLIN, Marco; DRAGÕES DE GARAGEM. <em>Cientirinhas #104</em>. Disponível em: https://dragoesdegaragem.com/cientirinhas. Acesso em: 08 ago. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Baseado no diálogo acima, assinale com V (verdadeiro) ou F (falso) as afirmações abaixo.\n( ) Os cloroplastos do girassol são capazes de sintetizar moléculas orgânicas simples, como por exemplo monossacarídeos, utilizando CO<sub>2</sub>, H<sub>2</sub>O, nutrientes do solo e energia luminosa.\n( ) As reações químicas do ciclo de Calvin, em plantas carnívoras com metabolismo fotossintético CAM, ocorrem somente à noite, evitando assim a perda de água por transpiração estomática.\n( ) A síntese de ATP, em tecidos vegetais não-fotossintéticos, é dependente da respiração celular, processo que pode utilizar carboidratos como substrato.\n( ) As plantas carnívoras podem complementar sua nutrição mineral mediante a captura de insetos, obtendo assim macro e micronutrientes essenciais à fotossíntese.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – F – F – V.",
+    "V – V – F – V.",
+    "F – V – V – F.",
+    "F – V – F – F.",
+    "V – F – V – V."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-59",
+   "n": 59,
+   "materia": "Biologia",
+   "conteudo": "Fisiologia animal",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Observe o quadro abaixo, sobre as formas predominantes de excreção de compostos nitrogenados em animais."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th rowspan=\"2\">Característica</th><th colspan=\"3\">Resíduo nitrogenado excretado</th></tr><tr><th>Amônia</th><th>Ureia</th><th>Ácido úrico</th></tr><tr><td>Toxicidade</td><td>Alta</td><td>Moderada</td><td>Baixa</td></tr><tr><td>Solubilidade em água</td><td>Alta</td><td>Moderada</td><td>Baixa</td></tr><tr><td>Classificação</td><td>Amoniotélicos</td><td>Ureotélicos</td><td>Uricotélicos</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Com base nas informações apresentadas no quadro, assinale a alternativa que indica, correta e respectivamente, exemplos de animais predominantemente amoniotélicos, ureotélicos e uricotélicos."
+    }
+   ],
+   "alternativas": [
+    "peixes ósseos – insetos – anfíbios adultos.",
+    "peixes cartilaginosos – mamíferos – moluscos.",
+    "crustáceos – répteis terrestres – anfíbios adultos.",
+    "peixes cartilaginosos – répteis terrestres – moluscos.",
+    "peixes ósseos – mamíferos – aves."
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-60",
+   "n": 60,
+   "materia": "Biologia",
+   "conteudo": "Fisiologia humana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A manutenção da homeostase corporal depende de uma complexa rede de integração entre tecidos, órgãos e sistemas. A regulação da pressão arterial é um exemplo. Em resposta a uma queda abrupta da pressão arterial sistêmica, o organismo aciona o sistema renina-angiotensina-aldosterona como mecanismo compensatório.\nAssinale a alternativa que descreve corretamente os órgãos e a sequência de eventos envolvidos nesse mecanismo."
+    }
+   ],
+   "alternativas": [
+    "Fígado (secreção de renina) → Rins (conversão de angiotensinogênio em angiotensina II) → Pulmões (ativação da aldosterona) → Adrenais (conversão de angiotensina I em angiotensina II) → Rins (reabsorção de sódio e água).",
+    "Rins (secreção de renina) → Fígado (clivagem do angiotensinogênio em angiotensina I) → Pulmões (conversão de angiotensina I em angiotensina II) → Adrenais (liberação de aldosterona) → Rins (aumento da reabsorção de sódio e água).",
+    "Pulmões (produção de angiotensinogênio) → Rins (secreção de renina) → Adrenais (clivagem do angiotensinogênio em angiotensina I) → Fígado (conversão de angiotensina I em angiotensina II) → Rins (aumento da reabsorção de sódio e água).",
+    "Rins (liberação de aldosterona) → Fígado (síntese de renina) → Pulmões (conversão de angiotensina I em angiotensina II) → Adrenais (liberação de cortisol) → Rins (aumento da reabsorção de sódio e água).",
+    "Fígado (secreção de renina) → Pulmões (clivagem do angiotensinogênio em angiotensina I) → Adrenais (conversão de angiotensina I em angiotensina II) → Rins (aumento da reabsorção de sódio e água)."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-61",
+   "n": 61,
+   "materia": "História",
+   "conteudo": "Antiguidade",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O filme “A Odisseia”, em cartaz nos cinemas em 2026, é uma adaptação do poema épico de mesmo título atribuído a um poeta de nome Homero. O poema tem sua redação estimada por volta do século VIII ou VII a.C.\nAssinale a alternativa correta sobre características gerais da sociedade grega no período."
+    }
+   ],
+   "alternativas": [
+    "A sociedade era organizada em um governo central baseado em genos, que eram grupos que se dividiam em diferentes partes da pólis.",
+    "A religiosidade era praticada em cultos dedicados a diferentes deuses e controlada por uma instituição religiosa.",
+    "A atividade mercantil marítima era a única fonte de riqueza e poder.",
+    "A atividade agrícola e o uso do gado eram fontes de riqueza.",
+    "A viagem tratada no poema é um acontecimento verídico na história grega."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-62",
+   "n": 62,
+   "materia": "História",
+   "conteudo": "Idade Média",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta sobre as Universidades na Idade Média Europeia."
+    }
+   ],
+   "alternativas": [
+    "O funcionamento dos cursos dependia exclusivamente da autorização do Papa.",
+    "O direito à greve, à redação de estatutos próprios, à definição da sequência adequada dos cursos e dos critérios para concessão de títulos está no cerne do processo formativo das Universidades.",
+    "O funcionamento dos cursos dependia exclusivamente da autorização dos Reis.",
+    "As greves universitárias do século XIII aconteciam necessariamente em quatro etapas: realização de eventos públicos, interrupção parcial das atividades, realização de cultos religiosos e interrupção total das atividades.",
+    "O estatuto próprio de cada universidade era elaborado conforme a necessidade de que, para a concessão dos títulos, houvesse aprovação final das autoridades jurídicas de cada cidade."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-63",
+   "n": 63,
+   "materia": "História",
+   "conteudo": "Brasil Colônia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Leia a declaração abaixo, acerca da escrita da história pelos indígenas brasileiros e sobre a lei que sancionou a criação da Universidade Federal Indígena do Brasil, em maio de 2026."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Cada historiador escreve as histórias que são importantes para seu povo. Na história do Brasil que a gente lê nos livros, os índios não são registrados exatamente como eles são. A história que a gente vê escrita só registra os acontecimentos dos povos dos historiadores, dos brancos, para dizer que são os poderosos. Por isso, é muito importante que os próprios índios continuem a pesquisar e a escrever sobre a história de seus povos."
+     ],
+     "src": "Pianko (povo Asheninka) e Joaquim Maná (povo Kaxinawá) [1998] apud BERGAMASCHI, M. A.; MEDEIROS, J. S. História, memória e tradição na educação escolar indígena: o caso de uma escola Kaingang. <em>Revista Brasileira de História</em>. São Paulo, v. 30, n. 60, p. 55-75, 2010. p. 64."
+    },
+    {
+     "t": "q",
+     "l": [
+      "O presidente Luiz Inácio Lula da Silva sancionou nesta quinta-feira (28) a lei que cria a Universidade Federal Indígena (Unind), primeira instituição federal de ensino superior voltada exclusivamente aos povos indígenas no Brasil. A medida é considerada um marco histórico para a educação indígena e uma reivindicação antiga de lideranças e organizações dos povos originários."
+     ],
+     "src": "Mídia Indígena, 1º de junho de 2026. Disponível em: https://midiaindigena.com.br/sem-categoria/01/06/2026/presidente-lula-sanciona-lei-que-cria-a-primeira-universidade-indigena-federal-do-pais/. Acesso em: 15 jul. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Com relação ao papel da educação na compreensão das dinâmicas da colonização e da resistência dos povos originários no Brasil, assinale com V (verdadeiro) ou F (falso) as afirmações abaixo.\n( ) A educação escolar indígena, imposta aos povos originários no Brasil, foi uma estratégia de catequização e civilização adotada desde o início da colonização.\n( ) A educação escolar indígena, imposta pela colonização aos povos originários no Brasil, não foi capaz de eliminar os modos próprios de educação concebidos pelos indígenas.\n( ) A educação escolar indígena inviabilizou a manutenção de memórias, tradições e cosmologias em geral dos povos originários durante a colonização.\n( ) A educação escolar indígena, imposta pela Companhia de Jesus, teve início no Império, com o intuito de cristianizar os gentios.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "F – V – V – V.",
+    "V – V – F – F.",
+    "V – F – V – F.",
+    "V – F – F – F.",
+    "F – V – F – V."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-64",
+   "n": 64,
+   "materia": "História",
+   "conteudo": "Idade Moderna",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta sobre a Inquisição Espanhola, entre os séculos XVI e XIX."
+    }
+   ],
+   "alternativas": [
+    "A tolerância em relação a práticas judaizantes pode ser considerada uma característica do período.",
+    "A perseguição a ideais protestantes e iluministas não ocorreu, já que o foco era exclusivo na perseguição a judeus e cristãos-novos.",
+    "A captura e o julgamento de cristãos-novos portugueses na Espanha ocorreram durante o período da União Ibérica (1580-1640).",
+    "A estrutura institucional dos instrumentos de perseguição era composta pelo Tribunal do Santo Ofício, que encaminhava os condenados para cumprimento de sentença em Roma.",
+    "A estrutura institucional dos instrumentos de perseguição não se expandiu para os domínios espanhóis, no continente americano."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-65",
+   "n": 65,
+   "materia": "História",
+   "conteudo": "Revolução Industrial",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta sobre as consideradas diferentes ondas da Revolução Industrial."
+    }
+   ],
+   "alternativas": [
+    "A mecanização do setor têxtil é considerada um dos avanços significativos na Inglaterra, no século XVIII.",
+    "O desenvolvimento de maquinários hidráulicos e a vapor contribuiu para as melhorias das condições de trabalho e para as garantias de direitos da classe trabalhadora, no século XVIII.",
+    "A Segunda Revolução Industrial, caracterizada pelas linhas de montagem, teve início com o fim do dito Estado de bem-estar social.",
+    "A Terceira Revolução Industrial, caracterizada pelos avanços em áreas como microeletrônica e robótica na segunda metade do século XX, pode ser considerada como o momento em que os conglomerados econômicos mundiais perderam influência e poder.",
+    "A “pejotização”, considerada uma das características da Quarta Revolução Industrial ou da Indústria 4.0, ampliou as garantias trabalhistas e a arrecadação junto à Previdência Social."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-66",
+   "n": 66,
+   "materia": "História",
+   "conteudo": "América no século XIX",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Leia o texto abaixo."
+    },
+    {
+     "t": "q",
+     "l": [
+      "A Guerra da Tríplice Aliança associa-se também a diversos conflitos simultâneos nos Estados Unidos e no México, configurando o que alguns historiadores consideram a ‘Sangrenta Década de 1860’, derivando de uma crise federativa continental. A Guerra Civil Americana, a Guerra da Reforma no México e a Guerra do Paraguai permitiram aos grupos, operando a partir de regiões mais orientadas para o mercado (e mais institucionalizadas politicamente), a oportunidade de estender o controle do poder central sobre as periferias territoriais, cristalizando o Estado nacional como a principal fonte de soberania. Esse movimento expressou um novo modo de nacionalismo, emergindo das revoluções europeias de 1848, que vinculava a ideia de nação a certa uniformidade linguística e constitucional, ainda que questões relativas à participação política e à inclusão dos despossuídos ficassem em segundo plano nos países sul-americanos."
+     ],
+     "src": "IZECKSOHN, V. Guerra do Paraguai. São Paulo: Contexto, 2025. p. 153."
+    },
+    {
+     "t": "p",
+     "x": "Considerando os conflitos mencionados pelo autor, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "As revoluções americanas do século XIX podem ser consideradas conflitos que impediram os processos de centralização política, aboliram a escravidão e instauraram regimes republicanos no continente.",
+    "A Guerra Civil Americana pode ser considerada um conflito em que a discriminação racial no Sul dos Estados Unidos foi abolida.",
+    "A Guerra da Reforma no México pode ser considerada um conflito em que, ao final, os liberais saíram derrotados pelos conservadores.",
+    "A Guerra do Paraguai pode ser considerada um conflito em que apenas Brasil e Paraguai estiveram envolvidos.",
+    "As revoluções europeias de 1848, na França, podem ser consideradas um conflito em que houve a deposição da monarquia, a instauração de uma república e um golpe que restaurou um regime imperial."
+   ],
+   "resposta": 4,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-67",
+   "n": 67,
+   "materia": "História",
+   "conteudo": "Escravidão no Brasil",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Leia o fragmento abaixo, sobre depósitos, na Caixa Econômica Federal, realizados por pessoas escravizadas."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Lydia, lavadeira do Rio de Janeiro, “escrava de Maria Carlota Fortuna”, residente na Rua da Saúde, 281. Em 1903, Lydia tinha 303.071 mil-réis. Com a adição de juros de 6% a cada seis meses, em dezembro de 1931 somava 1.052.094 mil-réis. Como muitos libertos poupadores, Lydia não fez nenhum depósito após 1888 e nunca retirou seu dinheiro. Ela é uma das 24 pessoas diretamente identificadas nos documentos da Caixa como “escravos” ou “negros livres” (pretos livres). Também há outras cujas ligações anteriores com a escravidão não são claras, mas que podem muito bem existir, como Raimundo Leite, solteiro, de 36 anos, entalhador, residente na Rua Nova de Príncipe, em Pernambuco; ou Silvana Santos, de 50 anos, engomadeira, residente na Rua dos Andradas, no Rio de Janeiro. O que aconteceu com as economias de Lydia?"
+     ],
+     "src": "GRINBERG, K. Que fim levou a poupança de Lydia? Revista <em>Piauí</em>, 22 de maio de 2026."
+    },
+    {
+     "t": "p",
+     "x": "A partir do fragmento e dos conhecimentos consolidados sobre a escravidão no Brasil, considere as seguintes afirmações.\nI - O trabalho de ganho era uma característica da escravidão brasileira, a partir do qual pessoas escravizadas conseguiam ter algum dinheiro para depositar na Caixa, principalmente para comprar alforria.\nII - Os escravizados podiam ser alugados a outros senhores, que, por sua vez, os colocavam para trabalhar ao ganho, tendo os escravizados que repassar parte de seus ganhos ao senhor que os alugou.\nIII - O escravo de ganho é uma marca da escravidão brasileira, inexistindo exemplos em outras colônias, o que corrobora a tese de que o sistema no Brasil era mais benévolo, se comparado com os Estados Unidos.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas III.",
+    "Apenas I e II.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-68",
+   "n": 68,
+   "materia": "História",
+   "conteudo": "Independências na América",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na coluna da esquerda abaixo, estão listados eventos vinculados ao contexto das emancipações políticas na América Latina; na da direita, características desses eventos."
+    },
+    {
+     "t": "p",
+     "x": "Associe adequadamente a coluna da direita à da esquerda."
+    },
+    {
+     "t": "html",
+     "x": "<table class=\"assoc\"><tr><td>(1) Batalha de Maipu<br>(2) Carta da Jamaica<br>(3) Batalha de Carabobo<br>(4) Grito de Dolores</td><td>( ) Consolidou a independência do Chile.<br>( ) Marcou a conquista da independência da Venezuela.<br>( ) Foi marcada pelo ideal de unidade Americana.<br>( ) Marcou a Proclamação da Independência Mexicana.</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "A sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "3 – 1 – 2 – 4.",
+    "3 – 4 – 1 – 2.",
+    "2 – 4 – 1 – 3.",
+    "1 – 3 – 2 – 4.",
+    "1 – 3 – 4 – 2."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-69",
+   "n": 69,
+   "materia": "História",
+   "conteudo": "Rio Grande do Sul",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta sobre o Partido Republicano Riograndense (PRR)."
+    }
+   ],
+   "alternativas": [
+    "O PRR fez uso do futebol para reforçar a autonomia política e a identidade rio-grandenses; para tanto, incentivou a criação de clubes de futebol e viu a prática do esporte se espalhar pelo território.",
+    "O PRR opôs-se fortemente à prática do futebol, desenvolvido no Rio de Janeiro por ser um esporte eminentemente negro.",
+    "O PRR, criado em 1903, adotou como ideologia o positivismo, caracterizado pelo lema Ordem e Progresso.",
+    "Júlio de Castilhos e Borges de Medeiros foram os líderes do PRR que incentivaram fortemente a prática do futebol no Estado, a qual, acreditavam, auxiliaria na integração de indígenas, como prezava a noção de autoritarismo democrático.",
+    "A prática do futebol foi plenamente defendida pelo PRR, devido à justificativa de favorecer a livre economia e o republicanismo autoritário."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-70",
+   "n": 70,
+   "materia": "História",
+   "conteudo": "Segunda Guerra Mundial",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em 23 de junho de 2026, foi realizada a cerimônia de entrada do historiador Marc Bloch e sua esposa, Simonne Vidal, no Panteão dos heróis da pátria francesa. Além de suas contribuições no campo dos estudos medievais e da teoria da história, Marc Bloch teve sua trajetória brutalmente interrompida durante a Segunda Guerra Mundial.\nAssinale a alternativa correta sobre as relações entre França e Alemanha nesse conflito."
+    }
+   ],
+   "alternativas": [
+    "O regime francês, sediado na cidade de Vichy, que colaborou com o regime nazista, adotou o lema “Trabalho, Família, Pátria”.",
+    "O regime francês, sediado na cidade de Vichy, colaborou com a fiscalização de documentos e proibiu o envio de pessoas aos campos de extermínio.",
+    "A Resistência Francesa consistiu numa série de movimentos organizados, geralmente na clandestinidade, para fortalecer as ações do Eixo durante a Segunda Guerra.",
+    "A Resistência Francesa foi um movimento reconhecido como organização do governo francês, no período de colaboração com o regime nazista.",
+    "O regime francês, sediado na cidade de Vichy, proibiu o ensino religioso nas escolas públicas."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-71",
+   "n": 71,
+   "materia": "História",
+   "conteudo": "Ditadura militar",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que indica alguns dos mecanismos de sustentação do poder durante a ditadura militar no Brasil (1964-1985)."
+    }
+   ],
+   "alternativas": [
+    "A Aliança Renovadora Nacional compunha o único partido de oposição permitido pelo regime ditatorial.",
+    "A Lei de Segurança Nacional caracteriza o Ato Institucional I e marca a primeira ação da Junta Militar.",
+    "O Serviço Nacional de Informações, criado durante o governo de Emílio Garrastazu Médici, foi o responsável pelo controle da Lei da Censura.",
+    "O governo de Arthur da Costa e Silva foi caracterizado pela restrição de investimentos públicos e aumento das agitações populares, como o episódio Sexta-feira Sangrenta, que marca o início da reabertura democrática.",
+    "A defesa da segurança nacional foi um pretexto para o combate ao comunismo e ao inimigo interno, bem como às violações aos direitos humanos e à violência contra cidadãos."
+   ],
+   "resposta": 4,
+   "dif": "Fácil"
+  },
+  {
+   "id": "ufrgs-2027-d1-72",
+   "n": 72,
+   "materia": "História",
+   "conteudo": "História contemporânea",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Leia os fragmentos abaixo."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Mas antes de pensar em futebol, a seleção haitiana teve que resolver outro problema: dias antes da estreia no torneio, a Fifa proibiu, em cima da hora, a camisa que o time usaria na competição. O motivo era uma ilustração discreta, posicionada perto do quadril direito do uniforme. Ela mostrava silhuetas de combatentes erguendo a bandeira do Haiti – uma representação da Batalha de Vertières, o confronto de 1803 que selou a independência do país."
+     ],
+     "src": "Disponível em: https://www.bbc.com/portuguese/articles/c3dy4klv0nmo. Acesso em: 12 ago. 2026."
+    },
+    {
+     "t": "q",
+     "l": [
+      "A faixa com a frase \"As Malvinas são argentinas\", erguida por vários jogadores da seleção argentina após a semifinal da Copa do Mundo contra a Inglaterra na quarta-feira (15/07), em Atlanta, pode gerar uma punição da Fifa à equipe comandada por Lionel Scaloni. [...] No passado, disputas sobre Gibraltar, Kosovo ou os territórios palestinos também geraram controvérsia e, em algumas ocasiões, multas e sanções."
+     ],
+     "src": "Disponível em: https://www.bbc.com/portuguese/articles/cy07r0dqd0lo. Acesso em 12 ago. 2026."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Quem acompanhar os jogos da República Democrática do Congo durante a Copa do Mundo 2026 deve se deparar com Michel Kuka Mboladinga. Vestido com as cores da bandeira do país, imóvel durante toda a partida e com braço erguido, o torcedor se tornou um dos principais símbolos da seleção congolesa por homenagear um herói nacional morto há mais de seis décadas. [...] A pose reproduz a imagem de Patrice Lumumba, líder da independência da República Democrática do Congo e considerado um dos principais símbolos da luta anticolonial na África."
+     ],
+     "src": "Disponível em: https://g1.globo.com/mundo/noticia/2026/06/17/quem-e-o-torcedor-da-rd-congo-que-fica-imovel-durante-os-jogos-da-copa-para-homenagear-um-dos-maiores-herois-da-africa.ghtml. Acesso em: 12 ago. 2026."
+    },
+    {
+     "t": "html",
+     "x": "<p>Os fragmentos abordam situações relacionadas à última Copa do Mundo de Futebol masculino, torneio da FIFA, realizado em 2026, com sede no Canadá, Estados Unidos e México. Esses trechos também mencionam conflitos que foram alvo de protestos em outros torneios. Os conflitos e contextos aos quais os fragmentos fazem menção ocorreram em tempos e locais distintos e por motivos distintos.</p><p>A partir dessas informações e dos conhecimentos consolidados sobre os assuntos, associe a coluna da esquerda com as informações da coluna da direita.</p><table class=\"assoc\"><tr><td>(1) Independência do Haiti<br>(2) Guerra das Malvinas<br>(3) Guerra do Kosovo<br>(4) Independência do Congo</td><td>( ) Um dos desdobramentos foi o sequestro e assassinato do líder por forças rebeldes apoiadas pelos Estados Unidos, Bélgica e França.<br>( ) Um dos desdobramentos foi a abolição da escravidão no país.<br>( ) Um dos desdobramentos foi o apoio da OTAN e posterior declaração “unilateral” de independência.<br>( ) Um dos desdobramentos foi o fortalecimento do Partido Conservador no país vencedor.</td></tr></table><p>A sequência correta de preenchimento dos parênteses, de cima para baixo, é</p>"
+    }
+   ],
+   "alternativas": [
+    "3 – 2 – 4 – 1.",
+    "4 – 1 – 3 – 2.",
+    "1 – 3 – 4 – 2.",
+    "2 – 3 – 1 – 4.",
+    "1 – 4 – 2 – 3."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "ufrgs-2027-d1-73",
+   "n": 73,
+   "materia": "História",
+   "conteudo": "Oriente Médio",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta sobre o Irã, entre as décadas de 1970-1980."
+    }
+   ],
+   "alternativas": [
+    "O movimento islâmico que derrubou o governo do Xá Pahlavi foi apoiado pelos EUA.",
+    "O movimento islâmico que derrubou o governo do Xá Pahlavi é de orientação Sunita.",
+    "O movimento islâmico que derrubou o governo do Xá Pahlavi condenou a invasão soviética ao Afeganistão.",
+    "O movimento islâmico que derrubou o governo do Xá Pahlavi também foi destituído do poder na guerra contra o Iraque.",
+    "O movimento islâmico que derrubou o governo do Xá Pahlavi implementou um regime político de abertura ao Ocidente."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-74",
+   "n": 74,
+   "materia": "História",
+   "conteudo": "Movimentos sociais",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Leia o fragmento abaixo."
+    },
+    {
+     "t": "q",
+     "l": [
+      "O Grupo Palmares [...] de certa forma nasceu na turma do Teatro da Sociedade Floresta Aurora. Mas para não comprometer a entidade em plenos “anos de chumbo do país”, resolvemos criá-lo fora de lá. [...] Passamos a dizer não ao 13 de maio da Princesa Isabel e sim ao 20 de novembro de Zumbi dos Palmares. Isso ocorreu em maio de 1971. A notícia ganhou corpo ao ser veiculada no Jornal do Brasil do RJ: Negros universitários sul-rio-grandenses contestavam o 13 de maio."
+     ],
+     "src": "FISCHER, L.A.; CÔRTES. A.C. A favor da negritude, sua cultura e seus valores. <em>Revista Parêntese</em>, Matinal Jornalismo (RS), 5 de junho de 2021."
+    },
+    {
+     "t": "p",
+     "x": "Observe a imagem abaixo."
+    },
+    {
+     "t": "img",
+     "src": "provas/ufrgs-2027-d1/q74.webp",
+     "cap": "Figura 1: João Loureiro, <em>JAZ</em>, 2007. Disponível em: https://sp1-object.adentro.com.br/sites/420/Conteudos/2510/x42gwg9sdg5gi2rxbpgc_IMG_9161_260R.JPG. Acesso em: 12 ago. 2026."
+    },
+    {
+     "t": "p",
+     "x": "Considere as afirmações abaixo, sobre movimentos sociais na Nova República.\nI - O movimento social negro brasileiro consolidou o 20 de novembro como data de conscientização sobre a realidade das pessoas negras no Brasil.\nII - O monumento JAZ apresenta um contraponto ao mito dos bandeirantes como heróis nacionais.\nIII - Os 300 anos da morte de Zumbi dos Palmares foi marcado por uma Marcha contra o racismo, em Brasília, em favor da luta por respeito e reconhecimento do povo negro no Brasil.\nQuais estão corretas?"
+    }
+   ],
+   "alternativas": [
+    "Apenas I.",
+    "Apenas II.",
+    "Apenas I e III.",
+    "Apenas II e III.",
+    "I, II e III."
+   ],
+   "resposta": 4,
+   "dif": "Média"
+  },
+  {
+   "id": "ufrgs-2027-d1-75",
+   "n": 75,
+   "materia": "História",
+   "conteudo": "Movimento operário",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considerando a história do movimento operário e sua relação com a consolidação da sociedade capitalista, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "O movimento operário é caracterizado por um conjunto de sindicatos, voltado para a negociação entre patrões e proletários.",
+    "O movimento operário é caracterizado por ações patronais, em defesa da manutenção do trabalho.",
+    "O movimento operário é caracterizado por um conjunto de organizações da classe operária e de lutas coletivas por melhores condições de vida e de trabalho.",
+    "O movimento operário é caracterizado por um conjunto de sindicatos, voltado aos direitos trabalhistas consolidados no século XIX.",
+    "O movimento operário é caracterizado por uma composição exclusiva de trabalhadores industriais, os quais vendem sua força de trabalho e se organizam em sindicatos."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  }
+ ]
+}

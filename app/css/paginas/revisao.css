@@ -1,0 +1,28 @@
+/* ───────── Revisão ───────── */
+.rev-banner{display:grid;grid-template-columns:61.7% 1fr;height:clamp(280px,25.8vw,372px);border-radius:var(--r-banner);overflow:hidden}
+.rev-banner .navy-panel{padding:clamp(30px,4vw,58px) clamp(28px,3.9vw,56px) 0}
+.rev-banner .navy-panel h2{margin-top:26px}
+.rev-banner .navy-panel p:not(.eyebrow){margin-top:20px;font-size:19px}
+.rev-banner .acts{display:flex;align-items:center;gap:26px;margin-top:34px}
+.rev-banner .acts .btn{width:199px}
+.rev-banner .acts .xp{font-size:17px;font-weight:500;color:var(--navy-sub)}
+.rev-img{border-radius:0}
+.rev-img .kid{left:0;right:0;width:auto;aspect-ratio:auto;height:91%;display:flex;justify-content:center;padding-right:4%}
+.rev-img .kid img{width:auto;aspect-ratio:1}
+.next-card{margin-top:clamp(16px,1.5vw,22px)}
+.next-head{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+.next-head .h2{margin-top:16px}
+.goal{width:min(372px,100%)}
+.goal .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:14px}
+.goal .row span:first-child{color:var(--muted)}
+.goal .bar{height:4px}
+.next-list{margin-top:30px}
+.next-list li{display:grid;grid-template-columns:94px 1fr 170px 200px 120px auto;align-items:center;height:100px;border-top:1px solid var(--line);border-radius:10px;transition:background-color .4s var(--ease)}
+.next-list li:hover{background:var(--opt)}
+.next-list .n{font-size:15px;font-weight:500;color:var(--blue)}
+.next-list h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.15vw,31px);letter-spacing:-.025em}
+.next-list .d{font-size:17px;color:var(--muted)}
+.next-list .dif{justify-self:start;height:43px;padding:0 22px;border-radius:22px;font-size:15px}
+.next-list .e{font-size:16px;color:var(--muted)}
+.next-list .link-ne{gap:30px;padding-right:4px}
+

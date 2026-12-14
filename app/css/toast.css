@@ -1,0 +1,7 @@
+/* ───────── Toast ───────── */
+.toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:26px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;transform:translate(-50%,calc(100% + 60px));visibility:hidden;transition:transform .6s var(--ease-out),visibility 0s .6s;pointer-events:none}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .6s var(--ease-out),visibility 0s}
+.toast svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}
+
+.split-line{display:block}
+

@@ -2,3 +2,12 @@
 *.log
 .claude/settings.local.json
 node_modules/
+__pycache__/
+*.pyc
+testes/saida/
+testes/node_modules/
+test-results/
+playwright-report/
+.vscode/
+.idea/
+*.zip

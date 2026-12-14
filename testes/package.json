@@ -1,0 +1,19 @@
+{
+  "name": "zenite-testes",
+  "private": true,
+  "description": "Servidor local e testes do Zênite. O site em si não tem build nem dependências.",
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node executar.js",
+    "rapido": "node executar.js --rapido",
+    "modulos": "node modulos.js",
+    "auditoria": "node auditoria.js",
+    "contratos": "node contratos.js",
+    "fluxos": "node fluxos.js",
+    "responsivo": "node responsivo.js",
+    "instalar-navegador": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

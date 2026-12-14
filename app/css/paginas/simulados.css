@@ -1,0 +1,24 @@
+/* ───────── Simulados ───────── */
+.sim-banner{height:clamp(300px,25vw,360px)}
+.sim-banner .kid{right:11.5%;height:96%}
+.sim-banner .b-copy{top:22%}
+.sim-banner .b-title{margin-top:26px;font-size:clamp(46px,4.58vw,66px)}
+.sim-banner .b-sub{margin-top:26px;font-size:clamp(16px,1.32vw,19px);max-width:none}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,489px);gap:clamp(18px,2vw,30px);margin-top:clamp(16px,1.5vw,22px);margin-inline:calc(-1 * var(--out));align-items:start}
+.sim-grid>.card{margin-inline:0}
+.cfg{margin-top:24px}
+.cfg-row{display:grid;grid-template-columns:255px 1fr;align-items:center;min-height:76px;border-top:1px solid var(--line)}
+.cfg-row:last-child{border-bottom:1px solid var(--line)}
+.cfg-row b{font-size:18px;font-weight:500}
+.sum{border-radius:var(--r-card);padding:clamp(30px,3.6vw,52px) clamp(26px,2.4vw,34px);background:var(--t-blue-bg)}
+.sum .eyebrow{color:var(--t-blue)}
+.sum h2{margin-top:28px;font-size:clamp(40px,3.61vw,52px);line-height:1;letter-spacing:-.03em}
+.sum .v{margin-top:14px;font-size:18px;font-weight:500}
+.sum hr{border:0;border-top:1px solid color-mix(in srgb,var(--t-blue) 18%,transparent);margin:30px 0 24px}
+.sum ul{display:grid;gap:12px;font-size:18px}
+.sum .avg{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--muted)}
+.sum .avg b{font-size:18px;font-weight:500;color:var(--ink)}
+.sum .btn{margin-top:30px}
+.sum .reward{margin-top:14px;font-size:14px;color:var(--t-blue);text-align:center}
+.swap{display:inline-block}
+

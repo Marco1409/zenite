@@ -1,0 +1,2393 @@
+{
+ "prova": {
+  "id": "pucrs-2026-verao",
+  "vestibular": "PUCRS",
+  "ano": 2026,
+  "edicao": "Verão",
+  "curso": "Medicina",
+  "data": "2025-11-22",
+  "titulo": "PUCRS Verão 2026 · Medicina",
+  "gabarito": "oficial"
+ },
+ "textos": {
+  "es-t1": {
+   "id": "es-t1",
+   "label": "Texto 1",
+   "lang": "es",
+   "lines": [
+    "María Juana Moliner Ruiz, filóloga y lexicóloga,",
+    "nació en Paniza, Zaragoza, el 30 de marzo de 1900.",
+    "Después del abandono de su padre, quien se instaló",
+    "en Argentina tras obtener una plaza de médico en",
+    "la marina, ella contribuyó al sustento de su familia",
+    "impartiendo clases particulares de latín, historia",
+    "y matemáticas. En 1921 se licenció en Historia,",
+    "obteniendo el Premio Extraordinario por sus excelentes",
+    "notas.",
+    "______ a trabajar en la Biblioteca Nacional de",
+    "España, en el Archivo General de Simancas y en",
+    "las Delegaciones de Hacienda de Murcia y Valencia.",
+    "También ______ a dar clases en la Universidad",
+    "de Murcia en 1924, convirtiéndose en la primera",
+    "mujer en el cuadro docente de dicha facultad.",
+    "Además, se integró en las Misiones Pedagógicas",
+    "organizadas por la Segunda República. Se trataba",
+    "de un programa destinado a dotar a cada pueblo de",
+    "España de una pequeña biblioteca, y gracias a él se",
+    "lograron abrir más de 5.500 en todo el país. También",
+    "escribió ineludiblemente, por sus características",
+    "de investigadora, textos reflexionando sobre estos",
+    "lugares de estudio y lectura. Dirigió la Biblioteca de",
+    "la Universidad de Valencia y ______ a la difusión",
+    "internacional de libros editados en España, entre otras",
+    "actividades. Estudió inglés y alemán, y más tarde se",
+    "incorporó a la Biblioteca de la Escuela Técnica Superior",
+    "de Ingenieros Industriales de Madrid.",
+    "En 1952, conoció el impresionante Learner’s",
+    "Dictionary of Current English, de A. S. Hornby, lo",
+    "que le despertó las ganas de mejorar el ya existente",
+    "Diccionario de la lengua española. María Moliner pensó",
+    "en trabajar en “un pequeño diccionario” durante dos",
+    "años, sin ser consciente de que estaba comenzando a",
+    "elaborar el Diccionario de uso del español. La obra le",
+    "______ 15 años de trabajo desde el salón de su casa,",
+    "en las horas libres de su trabajo, redactando a mano",
+    "sobre papel, con la ayuda de su pluma Mont Blanc y",
+    "de su máquina de escribir Olivetti. El diccionario acabó",
+    "teniendo 3 mil páginas, divididas en dos volúmenes,",
+    "que incluían definiciones, expresiones, sinónimos,",
+    "frases hechas y familias de palabras, además de",
+    "anticipar el uso de palabras aún no aceptadas por",
+    "la Real Academia Española, aportar novedades en",
+    "gramática y sintaxis y proponer una nueva ordenación",
+    "de las letras."
+   ],
+   "numbered": true,
+   "src": "Disponible en: https://www.rtve.es. Consultado el: 10 sept. 2025. (Adaptado)"
+  },
+  "es-t2": {
+   "id": "es-t2",
+   "label": "Texto 2",
+   "lang": "es",
+   "title": "LA MUJER QUE ESCRIBIÓ UN DICCIONARIO",
+   "author": "Por Gabriel García Márquez, El País, febrero de 1981",
+   "lines": [
+    "María Moliner calculó que terminaría",
+    "su diccionario en dos años, y cuando",
+    "llevaba diez todavía andaba por la",
+    "mitad. “Siempre le faltaban dos años",
+    "para terminar”, me dijo su hijo menor.",
+    "Al principio le dedicaba dos o tres",
+    "horas diarias, pero a medida que los",
+    "hijos se casaban y se iban de la casa",
+    "le quedaba más tiempo disponible,",
+    "hasta que llegó a trabajar diez horas",
+    "al día, además de las cinco de la",
+    "biblioteca. En 1967 –presionada",
+    "sobre todo por la Editorial Gredos,",
+    "que la esperaba desde hacía cinco",
+    "años– dio el diccionario por",
+    "terminado. Pero siguió haciendo",
+    "fichas, y en el momento de morir",
+    "tenía varios metros de palabras",
+    "nuevas que esperaba ver incluidas",
+    "en las futuras ediciones.",
+    "En realidad, lo que esa mujer de",
+    "fábula había emprendido era una",
+    "carrera de velocidad y resistencia",
+    "contra la vida. María Moliner tenía",
+    "un método infinito: pretendía",
+    "agarrar al vuelo todas las palabras",
+    "de la vida. “Sobre todo las que",
+    "encuentro en los periódicos”, dijo en",
+    "una entrevista. “Porque allí viene el",
+    "idioma vivo, el que se está usando,",
+    "las palabras que tienen que",
+    "inventarse al momento por",
+    "necesidad”."
+   ],
+   "numbered": true,
+   "src": "Disponible en: https://elpais.com/diario/1981/02/10/opinion/350607617_850215.html. Consultado el: 10 sept. 2025. (Adaptado)"
+  },
+  "en-t1": {
+   "id": "en-t1",
+   "label": "Text 1",
+   "lang": "en",
+   "lines": [
+    "How a Brazilian newspaper has turned a city’s",
+    "rough sleepers into journalists",
+    "Constance Malleret | May 2025",
+    "Every Tuesday afternoon, Vasconcelos goes",
+    "to an open-air market in Porto Alegre, his backpack",
+    "full of newspapers to sell. “I used to steal and deal",
+    "drugs,” says Vasconcelos, who ended up living on",
+    "the streets due to a family fall out. It was there that",
+    "he got involved, nearly 10 years ago, with the project",
+    "Boca de Rua (Word on the Street) and became, in his",
+    "own words, a paperboy and journalist. “Now, I steal",
+    "people’s attention and deal in information,” he says,",
+    "flashing a smile.",
+    "Boca de Rua is one of more than 90 such",
+    "newspapers which are typically sold by people",
+    "experiencing poverty or homelessness. Boca de Rua",
+    "stands out as perhaps the only street newspaper",
+    "which has the people selling it also responsible for",
+    "putting it together. Participants have a meeting every",
+    "week to collectively write the articles. Attendance at",
+    "the meetings is a prerequisite for selling the paper,",
+    "but otherwise, anyone is welcome. For most, the",
+    "newspaper does much more than provide a small",
+    "income: it gives them a voice.",
+    "“We weren’t seen,” says Michelle Marques dos",
+    "Santos, who has been involved in the paper on and",
+    "off since Boca de Rua was launched 25 years ago.",
+    "“Boca has helped people on the street become visible,",
+    "given us a voice,” she says.",
+    "_____ a recent weekly meeting held, a dozen",
+    "people are discussing their coverage _____ a fire at a",
+    "state-funded homeless shelter, which killed 11 people",
+    "in April last year. Boca de Rua has reported tirelessly",
+    "_____ the aftermath of the fire, with a public inquiry",
+    "into possible negligence now _____ way. Its work",
+    "denouncing poor conditions in the city’s shelters was",
+    "picked up by the mainstream press.",
+    "“We’ve done the most extensive coverage on",
+    "this fire, and on the floods that devastated the city last",
+    "year,” the paper’s co-founder, Rosina Duarte, tells the",
+    "group. A journalist by trade, she says that about 400",
+    "people have worked at the newspaper.",
+    "Her co-founder, Cristina Pozzobon, does the",
+    "lay-out, but her work is hands-off, leaving members",
+    "to manage editorial decisions and organise their",
+    "community.",
+    "“As a group they have an impressive capacity to",
+    "find solutions to problems that seem insurmountable,”",
+    "says Duarte. Duarte describes Boca de Rua as a",
+    "newspaper made by people “with a trajectory of",
+    "homelessness”, as most of the 30-odd participants",
+    "have managed to leave the streets, although she",
+    "stresses that is not the paper’s objective.",
+    "Despite the recognition Boca de Rua has gained",
+    "locally, members still face rejection and prejudice. “But",
+    "you can’t let that upset your work,” says Vasconcelos,",
+    "who has moved back to his home neighbourhood.",
+    "Marques dos Santos, meanwhile, rents a flat",
+    "with her partner after overcoming a long struggle with",
+    "drug addiction. She remains closely involved with the",
+    "newspaper that has given her a sense of pride – and",
+    "inspired her to write a book about her life, due to be",
+    "published this year."
+   ],
+   "numbered": true,
+   "src": "Source: https://www.theguardian.com/global-development/2025/may/12/brazil-homeless-porto-alegre-boca-de-rua-street-paper-addiction-drugs-media (adapted)."
+  },
+  "en-t2": {
+   "id": "en-t2",
+   "label": "Text 2",
+   "lang": "en",
+   "lines": [
+    "Invisible Homeless",
+    "This life size glass sleeping figure was made to",
+    "highlight the growing number of hidden and invisible",
+    "homeless people there now are. Shrouded in a blanket",
+    "made of glass, the ghost-like figure, which has no gender,",
+    "is a vulnerable and fragile form.",
+    "Artist Luke Jerram explains: “For every person you",
+    "see sleeping on the streets of Bristol, there are many",
+    "others sleeping in hostels, squats and other forms of",
+    "unsatisfactory and insecure accommodation. I was",
+    "interested to see whether the sculpture would be ignored",
+    "and treated like street furniture as homeless people often",
+    "are in a city. I hope the artwork will raise awareness of",
+    "the problem and that the public will feel moved to support",
+    "the charity, to make a difference.",
+    "When you are homeless you are invisible – you",
+    "have no home, nothing to do, no money, no one asks your",
+    "name or how you got there. People stop seeing you as a",
+    "human being – you’re just a thing slumped on the floor.”"
+   ],
+   "numbered": true,
+   "src": "Source: https://www.lukejerram.com/invisible-homeless/ (adapted)."
+  },
+  "pt-t1": {
+   "id": "pt-t1",
+   "label": "Texto 1",
+   "intro": "Em 1932, a Liga das Nações, por meio de seu Instituto Internacional de Cooperação Intelectual, propôs a Einstein que convidasse alguém de sua preferência para um debate sobre o tema que desejasse. Einstein escolheu Freud para discutir sobre a inclinação humana para a guerra.",
+   "nota": "¹ Elite intelectual de um país.",
+   "title": "CARTA DE EINSTEIN",
+   "lines": [
+    "Com isso, chegamos à nossa última questão. É",
+    "possível controlar a evolução da mente do homem,",
+    "de modo a torná-lo à prova das psicoses do ódio",
+    "e da destrutividade? Aqui não me estou referindo",
+    "tão somente às chamadas massas incultas. A",
+    "experiência prova que é, antes de todas, a chamada",
+    "“Intelligentsia”¹ a mais inclinada a ceder a essas",
+    "desastrosas sugestões coletivas, de vez que o",
+    "intelectual não tem contato direto com o lado rude da",
+    "vida, mas o encontra em sua forma sintética mais fácil",
+    "na página impressa.",
+    "Para concluir: até aqui somente falei das guerras",
+    "entre nações, aquelas que se conhecem como",
+    "conflitos internacionais. Estou, porém, bem consciente",
+    "de que o instinto agressivo opera sob outras formas",
+    "e em outras circunstâncias. (Penso nas guerras civis,",
+    "por exemplo, devidas à intolerância religiosa, em",
+    "tempos precedentes, hoje em dia, contudo, devidas",
+    "a fatores sociais; ademais, também nas perseguições",
+    "a minorias raciais.)"
+   ],
+   "numbered": true,
+   "src": "Um diálogo entre Einstein e Freud: por que a guerra? Apresentação de Deisy de Freitas Lima Ventura, Ricardo Antônio Silva Seitenfus. Santa Maria: FADISMA, 2005, p. 25. Disponível em: https://library.fes.de/pdf-files/bueros/brasilien/05620.pdf. Acesso em: 01 mai. 2025. (Adaptado)"
+  },
+  "pt-t2": {
+   "id": "pt-t2",
+   "label": "Texto 2",
+   "intro": "Em 1932, a Liga das Nações, por meio de seu Instituto Internacional de Cooperação Intelectual, propôs a Einstein que convidasse alguém de sua preferência para um debate sobre o tema que desejasse. Einstein escolheu Freud para discutir sobre a inclinação humana para a guerra.",
+   "title": "CARTA DE FREUD",
+   "lines": [
+    "Dentre as características psicológicas da",
+    "civilização, duas aparecem como as mais",
+    "importantes: o fortalecimento do intelecto, que",
+    "está começando a governar a vida do instinto, e a",
+    "internalização dos impulsos agressivos com todas as",
+    "suas consequentes vantagens e perigos. Ora, a guerra",
+    "se constitui na mais óbvia oposição à atitude psíquica",
+    "que nos foi incutida pelo processo de civilização, e por",
+    "esse motivo não podemos evitar de nos rebelar contra",
+    "ela; simplesmente não podemos mais nos conformar",
+    "com ela. Isto não é apenas um repúdio intelectual e",
+    "emocional. Nós, os pacifistas, temos uma intolerância",
+    "constitucional à guerra, digamos, uma idiossincrasia",
+    "exacerbada no mais alto grau.",
+    "Realmente, parece que o rebaixamento dos",
+    "padrões estéticos na guerra desempenha um papel",
+    "dificilmente menor em nossa revolta do que as suas",
+    "crueldades.",
+    "E quanto tempo teremos de esperar até que o",
+    "restante da humanidade também se torne pacifista?",
+    "Não há como ______. Mas pode não ser utópico",
+    "esperar que esses dois fatores, a atitude cultural",
+    "e o justificado medo das consequências de uma",
+    "guerra futura, venham a resultar, dentro de um tempo",
+    "previsível, em que se ponha um término ______",
+    "ameaça de guerra.",
+    "Por quais caminhos ou ______ atalhos isto",
+    "se realizará, não podemos adivinhar. Mas uma coisa",
+    "podemos dizer: tudo o que estimula o crescimento da",
+    "civilização trabalha simultaneamente contra a guerra."
+   ],
+   "numbered": true,
+   "src": "Um diálogo entre Einstein e Freud: por que a guerra? Apresentação de Deisy de Freitas Lima Ventura, Ricardo Antônio Silva Seitenfus. Santa Maria: FADISMA, 2005, p. 25. Disponível em: https://library.fes.de/pdf-files/bueros/brasilien/05620.pdf. Acesso em: 01 mai. 2025. (Adaptado)"
+  },
+  "pt-t3": {
+   "id": "pt-t3",
+   "label": "Texto 3",
+   "lines": [
+    "Risco de conflito?",
+    "As tensões entre a Índia e o Paquistão se",
+    "intensificaram desde a semana passada, após um",
+    "ataque terrorista matar 26 pessoas, em sua maioria",
+    "turistas hindus, na Caxemira, região disputada",
+    "por ambos os países. Nova Délhi acusa o país",
+    "vizinho de apoiar o grupo responsável pela ação,",
+    "autodenominado “Resistência da Caxemira”."
+   ],
+   "numbered": true,
+   "src": "Disponível em: https://veja.abril.com.br/mundo/risco-de-conflito-entenda-as-novas-tensoes-entre-india-e-paquistao/. Acesso em: 01 mai. 2025. (Adaptado)"
+  },
+  "lit-qd": {
+   "id": "lit-qd",
+   "label": "Quarto de despejo",
+   "intro": "Trechos relativos ao ano de 1956 da obra Quarto de despejo: diário de uma favelada (1960), de Carolina Maria de Jesus (1914-1977).",
+   "lines": [
+    "9 de maio",
+    "[...] Eu cato papel, mas não gosto. Então eu penso: Faz de conta que eu estou sonhando.",
+    "12 de junho",
+    "Eu deixei o leito as 3 da manhã porque quando a gente perde o sono começa pensar nas miserias que nos rodeia. [...] Deixei o leito para escrever. Enquanto escrevo vou pensando que resido num castelo cor de ouro que reluz na luz do sol. Que as janelas são de prata e as luzes de brilhantes. Que a minha vista circula no jardim e eu contemplo as flores de todas as qualidades. [...] É preciso criar este ambiente de fantasia, para esquecer que estou na favela.",
+    "Fiz o café e fui carregar agua. Olhei o céu, a estrela Dalva já estava no céu. Como é horrivel pisar na lama.",
+    "As horas que sou feliz é quando estou residindo nos castelos imaginarios.",
+    "11 de julho",
+    "Deixei o leito as 5 e meia. Já estava cansada de escrever e com sono. Mas aqui na favela não se pode dormir, porque os barracões são umidos, e a Neide tosse muito, e desperta-me. Fui buscar agua e a fila já estava enorme. Que coisa horrivel é ficar na torneira. Sai briga ou alguem quer saber a vida dos outros. Ao redor da torneira amanhece cheio de bosta. E quem limpa sou eu. Porque as outras não interessam.",
+    "[...] Quando cheguei na favela estava indisposta e com dor nas pernas. A minha enfermidade é física e moral."
+   ],
+   "numbered": false,
+   "src": "JESUS, Carolina Maria de. Quarto de despejo: diário de uma favelada. São Paulo: Ática, 2020. p. 34, 59-60 e 85-86."
+  }
+ },
+ "questoes": [
+  {
+   "id": "pucrs-2026-verao-es1",
+   "n": 1,
+   "materia": "Espanhol",
+   "conteudo": "Verbos",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Las palabras que rellenan correctamente las lagunas entre las líneas 10 y 36 son, respectivamente,"
+    }
+   ],
+   "alternativas": [
+    "Ha continuado – seguirá – frecuentaba – tomara",
+    "Fue – estuvo – incitaría – habrá resultado",
+    "Intentó – ha iniciado – comprendió – traje",
+    "Empezó – comenzó – ayudó – llevó"
+   ],
+   "resposta": 3,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es2",
+   "n": 2,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A lo largo de la lectura, la única afirmación que NO tiene relación con el texto es la siguiente:"
+    }
+   ],
+   "alternativas": [
+    "Se expone la trayectoria personal y académica de María Moliner.",
+    "Se resaltan los principales aspectos de la actuación profesional de la filóloga y lexicóloga.",
+    "Se contextualiza el proceso de creación del Diccionario de uso del español.",
+    "Se explica la exclusión de Moliner como académica en la Real Academia Española."
+   ],
+   "resposta": 3,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es3",
+   "n": 3,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "De acuerdo con el texto, es posible decir que, para la construcción del Diccionario de uso del español, fue necesario"
+    }
+   ],
+   "alternativas": [
+    "ser imparcial para obtener éxito.",
+    "esforzarse para cumplir el proyecto.",
+    "escribir y publicar compendios explicativos.",
+    "considerar la búsqueda de todos los léxicos existentes."
+   ],
+   "resposta": 1,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es4",
+   "n": 4,
+   "materia": "Espanhol",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "La palabra “ineludiblemente” (línea 21) transmite la idea de algo"
+    }
+   ],
+   "alternativas": [
+    "inevitable.",
+    "imposible.",
+    "fortuito.",
+    "casual."
+   ],
+   "resposta": 0,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es5",
+   "n": 5,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere el siguiente trecho: “En 1952, conoció el impresionante Learner’s Dictionary of Current English, de A. S. Hornby, lo que le despertó las ganas de mejorar el ya existente Diccionario de la lengua española” (líneas 29 a 32). En el texto se observa\nI. la presencia de un elemento valorativo.\nII. la construcción del sentido a partir de metáforas.\nIII. una enumeración descriptiva de los hechos propuestos.\nIV. el uso de hipérbole y anáforas para refuerzo del mensaje.\nEstá(n) correcta(s) solamente"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "II y III.",
+    "III y IV.",
+    "I, II y IV."
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es6",
+   "n": 6,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Sobre el texto, es posible afirmar que María Moliner"
+    }
+   ],
+   "alternativas": [
+    "tuvo ayuda de otros lexicógrafos y, sobre todo, de la editorial Gredos para la finalización y edificación de su obra.",
+    "compartió los créditos finales de su proyecto con sus hijos, resaltando el papel fundamental que tenían en su vida.",
+    "consideraba que la prensa encarnaba un idioma en movimiento, renovado constantemente, mediante el uso y la creación de palabras.",
+    "utilizó las palabras como referencia comparativa a partir de otros diccionarios, con el fin de establecer un marco sólido para la elaboración de nuevas definiciones."
+   ],
+   "resposta": 2,
+   "dif": "Fácil",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es7",
+   "n": 7,
+   "materia": "Espanhol",
+   "conteudo": "Conectivos",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "La expresión “a medida que” (línea 07) puede ser reemplazada, sin pérdida de sentido, por"
+    }
+   ],
+   "alternativas": [
+    "a condición de que",
+    "a pesar de que",
+    "a fin de que",
+    "al paso que"
+   ],
+   "resposta": 3,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es8",
+   "n": 8,
+   "materia": "Espanhol",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "De acuerdo con el texto, es posible decir que la expresión “agarrar al vuelo” (línea 26) indica una"
+    }
+   ],
+   "alternativas": [
+    "forma de adversidad.",
+    "manera de ejecutar la acción.",
+    "intención que conlleva una condición.",
+    "comparación entre el hecho principal y el subsecuente."
+   ],
+   "resposta": 1,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es9",
+   "n": 9,
+   "materia": "Espanhol",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere la entrada “todavía” tal como aparece registrada en el Diccionario de uso del español, de María Moliner."
+    },
+    {
+     "t": "q",
+     "l": [
+      "1. adv. Sirve para expresar que hasta el momento actual o hasta cierto momento que se expresa sigue ocurriendo o no ha ocurrido algo que se dice: ‘Todavía está enfermo’.",
+      "2. Sirve para aplicar a cierto caso, con mayor intensidad o en mayor grado algo que se da como existente en otro: ‘Él es todavía más inteligente que su hermano’.",
+      "3. inf. Tiene valor adversativo en frases en que se expresa una cosa que se considera injusta dado el antecedente a que se contrapone: ‘He trabajado más que nadie y todavía me riñe’. ≈ Aún, encima."
+     ],
+     "title": "todavía (de toda y vía)"
+    },
+    {
+     "t": "p",
+     "x": "En la línea 03 del texto 2, “todavía” se relaciona con lo que se describe en"
+    }
+   ],
+   "alternativas": [
+    "1, solamente.",
+    "1 y 2, solamente.",
+    "2 y 3, solamente.",
+    "1, 2 y 3."
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-es10",
+   "n": 10,
+   "materia": "Espanhol",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "es-t1",
+    "es-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere las afirmativas a continuación.\nI. Los textos 1 y 2 alternan información sobre María Moliner, una de las figuras más destacadas de la lexicografía hispánica, quien erigió un diccionario que reúne rigor científico e innovación semántica.\nII. El texto 1 presenta datos descriptivos que facilitan la comprensión del lector, mientras que el texto 2 adopta un tono más poético, abriendo espacio para la formación de imágenes.\nIII. El texto 1 se caracteriza, con relación a su contenido, como expositivo-explicativo, y el texto 2 como instruccional.\nEstá(n) correcta(s) solamente"
+    }
+   ],
+   "alternativas": [
+    "II.",
+    "III.",
+    "I y II.",
+    "I y III."
+   ],
+   "resposta": 2,
+   "dif": "Média",
+   "lingua": "es"
+  },
+  {
+   "id": "pucrs-2026-verao-en1",
+   "n": 1,
+   "materia": "Inglês",
+   "conteudo": "Preposições",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "The four missing prepositions in paragraph 4 are, respectively:"
+    }
+   ],
+   "alternativas": [
+    "at – of – on – under",
+    "after – to – through – off",
+    "by – for – along – around",
+    "in – about – before – over"
+   ],
+   "resposta": 0,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en2",
+   "n": 2,
+   "materia": "Inglês",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Which question CANNOT be answered by the text?"
+    }
+   ],
+   "alternativas": [
+    "How many people have worked at the newspaper from the start?",
+    "Does Boca de Rua receive funding from international organizations?",
+    "What are the necessary requirements to become a permanent editor at Boca de Rua?",
+    "Have members of Boca de Rua contributed to denouncing the dire conditions of homeless people?"
+   ],
+   "resposta": 1,
+   "dif": "Difícil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en3",
+   "n": 3,
+   "materia": "Inglês",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Duarte describes the group’s ability to find solutions to problems that seem “insurmountable” (line 48). Which of the following best captures the meaning of “insurmountable” in this context?"
+    }
+   ],
+   "alternativas": [
+    "Affairs that are misrepresented.",
+    "Matters requiring external intervention.",
+    "Problems that appear too great to be overcome.",
+    "Misdealt issues that are likely to be solved with minimal efforts."
+   ],
+   "resposta": 2,
+   "dif": "Fácil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en4",
+   "n": 4,
+   "materia": "Inglês",
+   "conteudo": "Pronomes relativos",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Consider the following words:\nI. “which” (line 15)\nII. “which” (line 18)\nIII. “who” (line 26)\nWhich one(s) can be replaced by “that” without changing the meaning or the structure of the sentence?"
+    }
+   ],
+   "alternativas": [
+    "I, only.",
+    "I and III, only.",
+    "II and III, only.",
+    "I, II, and III."
+   ],
+   "resposta": null,
+   "dif": "Difícil",
+   "anulada": true,
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en5",
+   "n": 5,
+   "materia": "Inglês",
+   "conteudo": "Phrasal verbs",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Match the expressions from the text to their respective meanings.\n1. ended up (line 7)\n2. fall out (line 8)\n3. stands out (line 17)\n4. picked up (line 37)\n( ) to retrieve or acquire\n( ) to arrive at a result or a place\n( ) to be noticeable or prominent\n( ) to have a dispute or an argument\nThe top-down order of the answers is"
+    }
+   ],
+   "alternativas": [
+    "2 – 4 – 3 – 1",
+    "3 – 1 – 2 – 4",
+    "1 – 2 – 4 – 3",
+    "4 – 1 – 3 – 2"
+   ],
+   "resposta": 3,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en6",
+   "n": 6,
+   "materia": "Inglês",
+   "conteudo": "Semântica",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "The word pair steal/deal is used twice in text 1:\nI. “I used to steal and deal drugs,” says Vasconcelos. (lines 6-7)\nII. “Now, I steal people’s attention and deal in information,” he says, flashing a smile. (lines 11-13)\nMark the statements below T (true) or F (false) according to the meaning of the words in the two quotes.\n( ) The second quote metaphorically subverts the negative connotations of steal/deal, while the first retains their literal meanings.\n( ) The words steal/deal function as puns in both contexts, blurring the line between literal and figurative.\n( ) Both examples use literal criminal terminology to emphasise the speaker’s context.\nThe top-down order of the answers is"
+    }
+   ],
+   "alternativas": [
+    "F – T – F",
+    "F – T – T",
+    "T – F – F",
+    "T – F – T"
+   ],
+   "resposta": 2,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en7",
+   "n": 7,
+   "materia": "Inglês",
+   "conteudo": "Vocabulário",
+   "texto": [
+    "en-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "The occurrences of “due to” (lines 8 and 62) can be replaced by _________ and _________, respectively."
+    }
+   ],
+   "alternativas": [
+    "on account of – owing to",
+    "whereas – planned to",
+    "because of – set to",
+    "despite – aimed to"
+   ],
+   "resposta": 2,
+   "dif": "Média",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en8",
+   "n": 8,
+   "materia": "Inglês",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "The sculpture suggests that there is a sleeping figure under a white blanket in order to"
+    }
+   ],
+   "alternativas": [
+    "denounce that the homeless are invisible as ghosts for society.",
+    "show that any space on the street is a space for homeless people.",
+    "highlight the dreadful conditions of homeless people on the streets.",
+    "make the homeless leave the streets and move to other forms of accommodation."
+   ],
+   "resposta": 0,
+   "dif": "Fácil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en9",
+   "n": 9,
+   "materia": "Inglês",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "en-t1",
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "How can the newspaper Boca de Rua in text 1 be compared to the sculpture in text 2?"
+    }
+   ],
+   "alternativas": [
+    "Both initiatives aim primarily to provide job training and housing for homeless people.",
+    "Boca de Rua and the sculpture both focus on offering emergency shelter solutions.",
+    "The newspaper empowers homeless people economically, while the sculpture encourages them to become artists.",
+    "While Boca de Rua provides a platform for the homeless to share their stories, the sculpture represents the way they are seen."
+   ],
+   "resposta": 3,
+   "dif": "Fácil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-en10",
+   "n": 10,
+   "materia": "Inglês",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "en-t1",
+    "en-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Consider the statements about texts 1 and 2.\nI. Boca de Rua allows homeless individuals to participate in journalism, giving them a sense of purpose and public voice.\nII. The sculpture Invisible Homeless was created to foster long-term housing solutions for people on the streets.\nIII. Both the newspaper and the sculpture seek to raise awareness about how society often overlooks homeless individuals.\nThe correct statement(s) is/are"
+    }
+   ],
+   "alternativas": [
+    "I, only.",
+    "I and III, only.",
+    "II and III, only.",
+    "I, II, and III."
+   ],
+   "resposta": 1,
+   "dif": "Fácil",
+   "lingua": "en"
+  },
+  {
+   "id": "pucrs-2026-verao-11",
+   "n": 11,
+   "materia": "Matemática",
+   "conteudo": "Função quadrática",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em um experimento com gravidade artificial constan-te, um objeto foi deixado cair do topo de uma torre. Por meio de sensores, os cientistas mediram as posições deste objeto em relação ao solo em três momentos da queda e registraram os dados na tabela que segue."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th>Tempo decorrido (segundos)</th><th>Posição do objeto (metros)</th></tr><tr><td>1</td><td>80</td></tr><tr><td>2</td><td>60</td></tr><tr><td>4</td><td>8</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Com base em conhecimentos de Física, que estabelecem que a posição em queda livre de um objeto em relação ao solo relaciona-se com o tempo por uma função quadrática, a altura da torre em metros é"
+    }
+   ],
+   "alternativas": [
+    "108",
+    "100",
+    "96",
+    "90"
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-12",
+   "n": 12,
+   "materia": "Matemática",
+   "conteudo": "Probabilidade",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Cinco dígitos são retirados, aleatoriamente, do palíndromo 1001001. A probabilidade de os dois dígitos restantes serem zero e um, em qualquer ordem, é"
+    }
+   ],
+   "alternativas": [
+    "2/7",
+    "3/7",
+    "1/2",
+    "4/7"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-13",
+   "n": 13,
+   "materia": "Matemática",
+   "conteudo": "Logaritmos e exponenciais",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Duas cidades turísticas, aqui denominadas Hortênsia e Girassol, apresentaram, a partir de 1950, crescimentos exponenciais anuais na ordem de, respectivamente, <i>x(n) = 1024(10)<sup>cn</sup></i>, sendo <b><i>c</i></b> positivo, e <i>y(n) = 3125(2)<sup>n</sup></i>, onde <b><i>n</i></b> denota cada ano passado desde 1950. Se, em 1955, a população de Hortênsia era a metade da população de Girassol, qual é o valor de <b><i>c</i></b>? (Considere que log representa o logaritmo decimal.)"
+    }
+   ],
+   "alternativas": [
+    "5 − 9 log(2)",
+    "5 − 11 log(2)",
+    "1 − (9/5) log(2)",
+    "1 − (11/5) log(2)"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-14",
+   "n": 14,
+   "materia": "Matemática",
+   "conteudo": "Geometria espacial",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "As esferas produzidas por uma metalúrgica são retiradas de um forno e colocadas para esfriar em um tanque cilíndrico de 120 cm de diâmetro. Quando uma esfera é colocada no tanque, o nível da água aumenta em 10 cm. Ao ser retirada do tanque, sem que sua dimensão e forma tenham sido alteradas, a esfera é embalada em uma caixa cúbica, de modo que a superfície esférica encoste, sem folgas, nas paredes da caixa. A medida, em centímetros, da aresta interna dessa caixa é"
+    }
+   ],
+   "alternativas": [
+    "30",
+    "60",
+    "30∛9",
+    "60∛9"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-15",
+   "n": 15,
+   "materia": "Matemática",
+   "conteudo": "Determinantes e progressões",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considerando o determinante"
+    },
+    {
+     "t": "html",
+     "x": "<span class=\"mat\"><i>A</i><sub>1</sub> = <table class=\"det\"><tr><td>1</td><td>4</td><td>6</td></tr><tr><td>0</td><td>1/2</td><td>5</td></tr><tr><td>0</td><td>0</td><td>1/3</td></tr></table></span>"
+    },
+    {
+     "t": "p",
+     "x": "e a sequência definida por"
+    },
+    {
+     "t": "html",
+     "x": "<span class=\"mat\"><i>A</i><sub>n+1</sub> = <table class=\"det\"><tr><td><i>A</i><sub>n</sub></td><td>4</td><td>6</td></tr><tr><td>0</td><td>1/2</td><td>5</td></tr><tr><td>0</td><td>0</td><td>1/3</td></tr></table></span>"
+    },
+    {
+     "t": "p",
+     "x": "para n = 1, 2, 3, ..., são feitas as seguintes afirmações:\nI. A sequência assim construída é uma PG.\nII. O inverso do sexto termo desta sequência é igual ao produto de 64 pelo cubo de 9.\nIII. A soma dos infinitos termos desta sequência é igual a 6/5.\nEstão corretas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-16",
+   "n": 16,
+   "materia": "Matemática",
+   "conteudo": "Funções e gráficos",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O gráfico da função <i>f(x)</i> está representado na figura a seguir:"
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q16.webp"
+    },
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que apresenta um esboço do gráfico de |3<i>f</i>(<i>x</i> + 2)| − 1."
+    }
+   ],
+   "alternativas": [
+    "<img src=\"provas/pucrs-2026-verao/q16a.webp\" alt=\"Gráfico A\">",
+    "<img src=\"provas/pucrs-2026-verao/q16b.webp\" alt=\"Gráfico B\">",
+    "<img src=\"provas/pucrs-2026-verao/q16c.webp\" alt=\"Gráfico C\">",
+    "<img src=\"provas/pucrs-2026-verao/q16d.webp\" alt=\"Gráfico D\">"
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-17",
+   "n": 17,
+   "materia": "Matemática",
+   "conteudo": "Trigonometria",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Na figura a seguir vemos um triângulo isósceles no qual são marcados três pontos, A, B e C."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q17.webp"
+    },
+    {
+     "t": "p",
+     "x": "O lado do triângulo oposto a A mede α cm e os pontos B e C estão colocados sobre os dois lados congruentes do triângulo a uma distância de α cm do ponto A. O ângulo interno A mede 2θ. A razão entre as áreas do triângulo ABC e do triângulo desenhado é"
+    }
+   ],
+   "alternativas": [
+    "2 cos(θ)",
+    "2 tg(θ)",
+    "4",
+    "4 sen²(θ)"
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2026-verao-18",
+   "n": 18,
+   "materia": "Matemática",
+   "conteudo": "Porcentagem",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Uma fazenda de gado de corte trabalha com as raças Nelore e Hereford. Nessa fazenda, 40% do total do gado é macho e 60% do total do gado é da raça Nelore. Se 30% das fêmeas são Hereford, a proporção entre machos Hereford e fêmeas Nelore é"
+    }
+   ],
+   "alternativas": [
+    "11/21",
+    "7/12",
+    "1",
+    "11/9"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-19",
+   "n": 19,
+   "materia": "Matemática",
+   "conteudo": "Geometria analítica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "No plano cartesiano são colocados os pontos A(3,3), B(6,3), C(5,1) e D(2,1). Considere as seguintes afirmações:\nI. O polígono ABCD é um paralelogramo.\nII. A área deste polígono é igual a 6.\nIII. As diagonais deste polígono têm a mesma medida, que é igual a 2√5.\nEstão corretas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-20",
+   "n": 20,
+   "materia": "Matemática",
+   "conteudo": "Estatística",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Segundo o Relatório de Curso do Exame Nacional de Desempenho dos Estudantes (ENADE) de 2023, 102 estudantes de Medicina da PUCRS realizaram a prova, dentro de um universo de 1.613 estudantes de Medicina de todo o estado do Rio Grande do Sul e 4.529 estudantes de Medicina da Região Sul. O gráfico de barras a seguir mostra a distribuição porcentual das notas dos estudantes no componente de Conhecimento Específico, agrupadas de dez em dez, em relação à instituição de ensino, ao estado e à região."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q20.webp",
+     "cap": "Disponível em: https://enade.inep.gov.br/enade/#!/relatorioCursos. Acesso em: 15 ago. 2025. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Com base nesses dados, considere as afirmações:\nI. O número de estudantes da PUCRS que obtiveram notas entre 80 e 90 é menor do que vinte e nove.\nII. Aproximadamente 15% dos estudantes do Rio Grande do Sul que obtiveram notas entre 90 e 100 são da PUCRS.\nIII. Mais estudantes do Rio Grande do Sul tiveram notas entre 70 e 80 do que estudantes da Região Sul obtiveram notas entre 80 e 90.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "II.",
+    "I e III.",
+    "II e III."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2026-verao-21",
+   "n": 21,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "De acordo com o texto 1, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "O intelectual não aceita o lado rude da vida.",
+    "As “massas incultas” são as únicas atingidas pelas “psicoses do ódio e da destrutividade”.",
+    "As guerras civis de antigamente foram substituídas pelas de caráter religioso.",
+    "O instinto agressivo está presente tanto nas guerras internacionais quanto nas civis."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-22",
+   "n": 22,
+   "materia": "Português",
+   "conteudo": "Conectivos e coesão",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O termo “de vez que” (linha 08) pode ser corretamente substituído pelos conectores a seguir, EXCETO"
+    }
+   ],
+   "alternativas": [
+    "já que.",
+    "por sua vez.",
+    "uma vez que.",
+    "na medida em que."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-23",
+   "n": 23,
+   "materia": "Português",
+   "conteudo": "Coesão e referenciação",
+   "texto": [
+    "pt-t1"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Sobre a composição do texto, afirma-se:\nI. “Todas” (linha 06) tem como referente “psicoses do ódio e da destrutividade” (linhas 03-04).\nII. “Aqui” (linhas 04 e 12) indica pontos de referência no texto.\nIII. Os parênteses da última afirmação do texto poderiam ser retirados sem prejuízo para a estrutura e o significado do período.\nEstá/Estão correta(s) a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "III, apenas.",
+    "I e II, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2026-verao-24",
+   "n": 24,
+   "materia": "Português",
+   "conteudo": "Crase e ortografia",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale a alternativa que completa, correta e respectivamente, as lacunas do texto."
+    }
+   ],
+   "alternativas": [
+    "dizê-lo – à – por que",
+    "dizer-lhe – a – porque",
+    "dizê-lo – à – porque",
+    "dizer-lhe – a – por que"
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-25",
+   "n": 25,
+   "materia": "Português",
+   "conteudo": "Coesão e referenciação",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Qual dos pronomes a seguir tem como referente a palavra “guerra”?"
+    }
+   ],
+   "alternativas": [
+    "suas (linha 06)",
+    "que (linha 08)",
+    "ela (linha 11)",
+    "isto (linha 27)"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-26",
+   "n": 26,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale V (verdadeiro) ou F (falso) para as inferências feitas a partir de informações contidas no texto 2.\n( ) O processo de civilização fortaleceu o intelecto, que está se sobrepondo ao instinto.\n( ) Os pacifistas se revoltam contra a guerra.\n( ) A idiossincrasia exacerbada dos pacifistas refere-se à espera de que o resto da humanidade também pregue a paz.\n( ) O crescimento da civilização estimula a guerra. A alternativa que preenche corretamente os parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – V – F – F",
+    "V – F – V – V",
+    "F – V – F – F",
+    "F – F – V – V"
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-27",
+   "n": 27,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t1",
+    "pt-t2"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações sobre os textos 1 e 2.\nI. Enquanto Einsten argumenta a favor do fortalecimento do intelecto, Freud acredita que os impulsos agressivos são incontroláveis.\nII. Os dois autores divergem quanto ao envolvimento dos intelectuais na guerra.\nIII. A síntese do pensamento de Freud a respeito da pergunta feita por Einstein nas linhas 01 a 04 do texto 1 está no último parágrafo do texto 2.\nEstá/Estão correta(s) a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I, apenas.",
+    "I e III apenas.",
+    "II e III apenas.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2026-verao-28",
+   "n": 28,
+   "materia": "Português",
+   "conteudo": "Concordância",
+   "texto": [
+    "pt-t3"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Se a palavra “tensões” (linha 02) passasse para o singular, quantas outras modificações seriam necessárias no período para ajustes de concordância?"
+    }
+   ],
+   "alternativas": [
+    "Uma.",
+    "Duas.",
+    "Três.",
+    "Quatro."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-29",
+   "n": 29,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t3"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Todas as perguntas a seguir podem ser respondidas apenas pela leitura do texto 3, EXCETO:"
+    }
+   ],
+   "alternativas": [
+    "Quais são as acusações da Índia contra o Paquistão no recente ataque à Caxemira?",
+    "Qual o nome do grupo responsável pelo ataque à Caxemira?",
+    "Quando foi o início das tensões entre Índia e Paquistão?",
+    "Que região é disputada pela Índia e pelo Paquistão?"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-30",
+   "n": 30,
+   "materia": "Português",
+   "conteudo": "Interpretação de texto",
+   "texto": [
+    "pt-t1",
+    "pt-t2",
+    "pt-t3"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as afirmações que relacionam os textos 1, 2 e 3.\nI. O texto 3 comprova o argumento do texto 2.\nII. O conflito entre Índia e Paquistão não é um exemplo de guerra internacional conforme referido pelo texto 1.\nIII. O processo de civilização sobre o qual discorre o texto 2 não foi suficiente para barrar um novo conflito entre nações.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "I.",
+    "III.",
+    "I e II.",
+    "II e III."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-31",
+   "n": 31,
+   "materia": "Física",
+   "conteudo": "Eletrodinâmica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Em uma edificação, a instalação elétrica deve ser dividida em circuitos terminais a fim de facilitar a sua operação e manutenção. A figura a seguir representa a instalação elétrica de um banheiro, os equipamentos utilizados e suas potências."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q31.webp"
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><td>1</td><td>Secador de cabelo</td><td>1980 W</td></tr><tr><td>2</td><td>Lâmpada</td><td>11 W</td></tr><tr><td>3</td><td>Aquecedor</td><td>880 W</td></tr><tr><td>4</td><td>Chuveiro</td><td>5500 W</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "O circuito está protegido por um fusível cuja intensidade de corrente elétrica de ruptura é de 28 A. Qual é a combinação de equipamentos que, quando operados simultaneamente, provoca a queima do fusível?"
+    }
+   ],
+   "alternativas": [
+    "Aquecedor, lâmpada e secador de cabelo",
+    "Aquecedor e secador de cabelo",
+    "Chuveiro e aquecedor",
+    "Chuveiro e lâmpada"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-32",
+   "n": 32,
+   "materia": "Física",
+   "conteudo": "Física moderna",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O paradoxo dos gêmeos, proposto por Paul Langevin (1872-1946), descreve uma situação na qual um dos gêmeos realiza uma viagem espacial com velocidade próxima à da luz, enquanto o outro permanece na Terra. Considere dois gêmeos: Ana, que permanece na Terra, e Bruno, que viaja em uma nave a 90% da velocidade da luz até uma estrela distante e retorna. Em relação à passagem do tempo para ambos, é correto afirmar que, ao se reencontrarem,"
+    }
+   ],
+   "alternativas": [
+    "Ana não envelheceu, pois o tempo se dilatou para ela.",
+    "Bruno envelheceu mais do que Ana, pois o seu referencial não era inercial.",
+    "Ana e Bruno envelheceram igualmente, pois o paradoxo é apenas aparente.",
+    "Ana envelheceu mais do que Bruno, pois o tempo passou mais lentamente para ele do que para ela."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-33",
+   "n": 33,
+   "materia": "Física",
+   "conteudo": "Calorimetria",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere duas xícaras idênticas em forma e volume, porém confeccionadas de materiais diferentes, uma de cerâmica e outra de vidro fino, que são preenchidas com a mesma quantidade de café quente à mesma temperatura. Após alguns minutos, nota-se que a temperatura do café na xícara de vidro está menor que a do café na xícara de cerâmica. Isso ocorre, principalmente, porque"
+    }
+   ],
+   "alternativas": [
+    "a capacidade térmica da cerâmica é menor que a do vidro.",
+    "a capacidade térmica da cerâmica é maior que a do vidro.",
+    "o calor específico do café é menor que o da cerâmica.",
+    "o calor específico do café é menor que o do vidro."
+   ],
+   "resposta": null,
+   "dif": "Média",
+   "anulada": true
+  },
+  {
+   "id": "pucrs-2026-verao-34",
+   "n": 34,
+   "materia": "Física",
+   "conteudo": "Trabalho e potência",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "A mera troca do elevador por um lance de escadas já significa quebra de sedentarismo. Andar dez mil passos por dia equivale a subir 12 andares. O uso de escadas aumenta a tonicidade da musculatura de membros inferiores e glúteos, melhora o sistema cardiovascular e pode propiciar a perda de peso."
+     ],
+     "src": "Disponível em: https://interfisio.com.br/trocar-o-elevador-por-um-lance-de-escada-ja-significa-quebra-de-sedentarismo/. Acesso em: 08 set. 2025. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Considere um adulto de 80 kg que leva quatro minutos para subir 10 andares utilizando as escadas. Se cada andar corresponde a uma elevação de três metros, qual é a potência média desenvolvida nesse esforço?\nConsidere g = 10 m/s²."
+    }
+   ],
+   "alternativas": [
+    "0,10 kW",
+    "0,33 kW",
+    "0,60 kW",
+    "6,00 kW"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-35",
+   "n": 35,
+   "materia": "Física",
+   "conteudo": "Física moderna",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere as seguintes partículas: elétron, próton, nêutron e neutrino. Em relação à classificação, é correto afirmar que _________ são _________, pois _________ partículas formadas por quarks."
+    }
+   ],
+   "alternativas": [
+    "prótons e nêutrons – léptons – são",
+    "elétrons e prótons – hádrons – são",
+    "elétrons e neutrinos – léptons – não são",
+    "nêutrons e neutrinos – hádrons – não são"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-36",
+   "n": 36,
+   "materia": "Física",
+   "conteudo": "Estática",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A figura representa um móbile decorativo em repouso que é composto por três discos de mesmo peso (P) e conectados por fios inextensíveis e de massas desprezíveis. T<sub>1</sub>, T<sub>2</sub> e T<sub>3</sub> são as forças de tração em cada fio."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q36.webp"
+    },
+    {
+     "t": "p",
+     "x": "Em relação aos módulos das forças P, T<sub>1</sub>, T<sub>2</sub> e T<sub>3</sub>, é INCORRETO afirmar que"
+    }
+   ],
+   "alternativas": [
+    "T<sub>1</sub> = P",
+    "T<sub>3</sub> = P",
+    "T<sub>2</sub> = 2P",
+    "T<sub>1</sub> = T<sub>2</sub> + T<sub>3</sub>"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-37",
+   "n": 37,
+   "materia": "Física",
+   "conteudo": "Hidrostática (pressão)",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "Na audição, a função do ouvido é converter energia mecânica em impulsos elétricos. O som é captado no ouvido externo e conduzido até o ouvido médio. Quando o som atinge o tímpano, ele passa a vibrar com a mesma frequência da onda sonora e transmite essa vibração aos ossículos do ouvido médio (martelo, bigorna e estribo). Os ossículos agem como amplificadores da onda sonora e transmitem essa energia ao ouvido interno através da janela oval. A força aplicada na janela oval é cerca de 1,3 vezes a força que é aplicada sobre o tímpano. As áreas do tímpano e da janela oval são, respectivamen-te, 0,55 cm² e 0,032 cm² . No ouvido interno, a cóclea é responsável por converter a energia sonora em impulsos elétricos que serão conduzidos ao cérebro."
+     ],
+     "src": "Disponível em: https://enfermagemflorence.com.br/anatomia-do-ouvido/. Acesso em: 08 set. 2025. (Adaptado)"
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q37.webp"
+    },
+    {
+     "t": "p",
+     "x": "A razão entre a pressão na janela oval e a pressão no tímpano é, aproximadamente,"
+    }
+   ],
+   "alternativas": [
+    "0,4",
+    "0,8",
+    "13",
+    "22"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-38",
+   "n": 38,
+   "materia": "Química",
+   "conteudo": "Tabela periódica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Manganês e alumínio são metais frequentemente associados ao desenvolvimento de doenças neurodegenerativas, como Alzheimer e Parkinson, devido às suas capacidades de alterar estruturas celulares do sistema nervoso. Com relação aos elementos manganês e alumínio, é correto afirmar que"
+    }
+   ],
+   "alternativas": [
+    "o manganês é um metal de transição que pertence ao bloco d da tabela periódica.",
+    "o alumínio é um metal representativo que tem tendência de formar íons de carga -3.",
+    "o raio atômico do manganês é maior, pois ele tem menor número de camadas eletrônicas.",
+    "o alumínio é mais eletronegativo, pois a eletronegatividade aumenta conforme o aumento do raio atômico."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-39",
+   "n": 39,
+   "materia": "Química",
+   "conteudo": "Ligações e forças intermoleculares",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Substâncias criogênicas, como o nitrogênio líquido (ponto de ebulição: -196 ºC) e o gelo seco (dióxido de carbono sólido, ponto de sublimação: -78,5 ºC), podem ser utilizadas no tratamento de lesões da pele, na remoção de tumores ou na preservação de amostras biológicas.\nSobre as substâncias citadas, afirma-se:\nI. A molécula de nitrogênio possui fórmula estrutural N=N, apresenta ligação covalente apolar e geometria linear e é apolar.\nII. A principal força atrativa que deve ser vencida para sublimar o dióxido de carbono é a força de dispersão de London.\nIII. A molécula de nitrogênio é uma substância simples, enquanto o dióxido de carbono é uma substância composta.\nEstão corretas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-40",
+   "n": 40,
+   "materia": "Química",
+   "conteudo": "pH e equilíbrio iônico",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Úlceras gástricas são lesões na parede do estômago que, quando em contato com o suco gástrico, levam aos sintomas de queimação e desconforto abdominal. O consumo de alimentos ácidos aumenta a acidez do suco gástrico, agravando a irritação das úlceras. A tabela a seguir apresenta valores aproximados de pH para alguns alimentos."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th>Alimento</th><th>pH</th></tr><tr><td>Limão</td><td>2,0</td></tr><tr><td>Ameixa</td><td>3,0</td></tr><tr><td>Café</td><td>5,0</td></tr><tr><td>Leite</td><td>6,0</td></tr><tr><td>Merengue</td><td>8,0</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "Com base nessas informações, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "O alimento mais ácido é o limão, com concentração de íons hidrônio igual a 10<sup>−2</sup> mol L<sup>−1</sup>, sendo recomendado para diminuir a acidez no estômago.",
+    "O café é 10 vezes menos ácido que a ameixa, podendo ser consumido por quem tem úlceras, pois não aumenta a acidez do suco gástrico.",
+    "O leite tem pOH igual a 8 e é 10 vezes mais ácido que o café, sendo mais prejudicial para quem sofre de úlceras.",
+    "O merengue, devido à alta concentração de íons hidróxido de 10<sup>−6</sup> mol L<sup>−1</sup>, não agrava os sintomas de queimação e desconforto abdominal."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-41",
+   "n": 41,
+   "materia": "Química",
+   "conteudo": "Soluções e gases",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O peróxido de hidrogênio (H<sub>2</sub>O<sub>2</sub>), conhecido como água oxigenada, pode ser usado como antisséptico de uso tópico para o tratamento de feridas. Ao entrar em contato com a enzima catalase, encontrada no sangue e na maioria dos tecidos, o peróxido de hidrogênio se decompõe rapidamente, liberando oxigênio, o que auxilia na remoção do tecido infectado por ação mecânica."
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">2 H<sub>2</sub>O<sub>2(aq)</sub> → 2 H<sub>2</sub>O<sub>(l)</sub> + O<sub>2(g)</sub></p>"
+    },
+    {
+     "t": "p",
+     "x": "A água oxigenada comercial a 10 volumes é uma solução aquosa de H<sub>2</sub>O<sub>2</sub>, que libera 10 L de O<sub>2</sub> nas condições normais de temperatura e pressão, após completa decomposição do H<sub>2</sub>O<sub>2</sub> contido em 1 L de solução. A concentração em g L<sup>−1</sup> dessa solução a 0 ºC e 1 atm é, aproximadamente, (Considere: R = 0,082 atm·L·K<sup>−1</sup>·mol<sup>−1</sup>)"
+    }
+   ],
+   "alternativas": [
+    "15",
+    "30",
+    "40",
+    "45"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-42",
+   "n": 42,
+   "materia": "Química",
+   "conteudo": "Nomenclatura orgânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "De acordo com a IUPAC, o nome sistemático para o seguinte composto é"
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q42.webp"
+    }
+   ],
+   "alternativas": [
+    "5-etil-2-metil-heptan-1-ol",
+    "3-etil-6-metil-heptan-7-ol",
+    "2-metil-5-etil-heptan-1-ol",
+    "1-hidroxi-2-metil-5-etil-heptano"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-43",
+   "n": 43,
+   "materia": "Química",
+   "conteudo": "Termoquímica (entropia)",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O óxido nítrico (NO) é produzido naturalmente pelo organismo e vem sendo estudado por diversas áreas relacionadas à saúde, uma vez que a redução de sua biodisponibilidade está associada ao desenvolvimento de doenças arteriais, coronarianas, ósseas, entre outras. A equação química não balanceada a seguir apresenta um exemplo de reação para produção de NO:"
+    },
+    {
+     "t": "html",
+     "x": "<p class=\"eq\">NH<sub>3(g)</sub> + O<sub>2(g)</sub> → NO<sub>(g)</sub> + H<sub>2</sub>O<sub>(g)</sub></p>"
+    },
+    {
+     "t": "p",
+     "x": "Sabendo que as entropias molares padrão de cada participante da reação são, respectivamente, 193 J/mol.K, 205 J/mol.K, 211 J/mol.K e 189 J/mol.K, a variação de entropia padrão da reação, em J/K, é de, aproximadamente,"
+    }
+   ],
+   "alternativas": [
+    "-808",
+    "+2,00",
+    "+90,0",
+    "+181"
+   ],
+   "resposta": null,
+   "dif": "Média",
+   "anulada": true
+  },
+  {
+   "id": "pucrs-2026-verao-44",
+   "n": 44,
+   "materia": "Biologia",
+   "conteudo": "Embriologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Durante o surto de Zika vírus no Brasil, entre 2015 e 2016, observou-se um aumento significativo no número de casos de microcefalia em recém-nascidos. Estudos revelaram que o vírus é capaz de atravessar a placenta e interferir no desenvolvimento embrionário do sistema nervoso central, especialmente durante a neurulação – processo responsável pela formação do tubo neural.\nCom base nessas informações, o período mais crítico para a infecção por Zika vírus durante a gestação coincide com"
+    }
+   ],
+   "alternativas": [
+    "a gastrulação, responsável pela formação da placenta.",
+    "a nidação, fase de fixação do embrião na parede do útero.",
+    "a segmentação, quando ocorre a formação do blastômero.",
+    "a organogênese, quando os principais órgãos começam a se desenvolver."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-45",
+   "n": 45,
+   "materia": "Biologia",
+   "conteudo": "Citologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Certos antibióticos, como a estreptomicina, agem especificamente sobre ribossomos bacterianos, inibindo a síntese de proteínas essenciais para a sobrevivência destes. No entanto, essas substâncias não afetam as células humanas da mesma forma, pois os ribossomos e outros componentes celulares diferem entre organismos procariontes e eucariontes. A diferença na ação dos antibióticos se deve principalmente ao fato de que"
+    }
+   ],
+   "alternativas": [
+    "as células humanas não realizam síntese proteica.",
+    "os antibióticos são seletivos apenas para células com núcleo organizado.",
+    "os ribossomos bacterianos são menores e estruturalmente diferentes dos humanos.",
+    "as bactérias não possuem membrana plasmática, o que as torna mais vulneráveis."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-46",
+   "n": 46,
+   "materia": "Biologia",
+   "conteudo": "Ecologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "As queimadas em áreas de vegetação nativa, como na Amazônia e no Cerrado, têm causado a destruição de habitats, com efeitos drásticos para a biodiversidade. A perda de espécies impacta diretamente o equilíbrio ecológico, afetando interações como a polinização, a dispersão de sementes e o controle de pragas.\nConsiderando o impacto ecológico das queimadas, a consequência direta da redução da biodiversidade nesses ecossistemas é"
+    }
+   ],
+   "alternativas": [
+    "a intensificação do intemperismo químico do solo.",
+    "o aumento da taxa de mutação genética nas espécies sobreviventes.",
+    "a diminuição da fotossíntese devido à menor disponibilidade de oxigênio.",
+    "a interrupção de cadeias alimentares, causando o desequilíbrio dos níveis tróficos."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-47",
+   "n": 47,
+   "materia": "Biologia",
+   "conteudo": "Fisiologia vegetal",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Agricultores e agrônomos frequentemente utilizam reguladores de crescimento vegetal para otimizar a produção agrícola. Um exemplo é o uso da auxina para promover o enraizamento de estacas e controlar o crescimento de plantas daninhas por meio da aplicação da forma sintética dessa substância em doses elevadas. A eficiência desses compostos está relacionada à capacidade das auxinas de"
+    }
+   ],
+   "alternativas": [
+    "inibir a fotossíntese e reduzir o crescimento do caule.",
+    "aumentar a abertura dos estômatos e facilitar a transpiração.",
+    "promover o alongamento celular e influenciar a dominância apical.",
+    "favorecer a formação de flores e frutos por partenogênese obrigatória."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-48",
+   "n": 48,
+   "materia": "Biologia",
+   "conteudo": "Zoologia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O aumento da temperatura dos oceanos e a poluição costeira têm contribuído para a proliferação descontrolada de águas-vivas em várias regiões do mundo. Esses organismos pertencem ao filo dos Cnidários e possuem células especializadas, os cnidócitos, responsáveis pela captura de presas e pela defesa contra predadores. Além de representar risco para banhistas, a superpopulação de águas-vivas indica desequilíbrios ecológicos, pois"
+    }
+   ],
+   "alternativas": [
+    "a redução de predadores naturais causa o aumento desses organismos.",
+    "a ausência de cnidócitos compromete a fotossíntese e o ciclo do carbono.",
+    "a presença de cnidoblastos atrai cardumes que competem por recurso.",
+    "cnidários são decompositores marinhos que causam eutrofização dos oceanos."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-49",
+   "n": 49,
+   "materia": "Biologia",
+   "conteudo": "Origem da vida",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Com o avanço da exploração espacial, cientistas têm investigado a possibilidade de vida em outros planetas. Para isso, buscam evidências de moléculas orgânicas, água líquida e condições ambientais compatíveis com processos biológicos conhecidos na Terra. Uma das estratégias é identificar sinais de metabolismo ativo, uma das características universais dos seres vivos.\nConsiderando os critérios biológicos terrestres a seguir, qual deles seria um indicativo da presença de vida em outros planetas?"
+    }
+   ],
+   "alternativas": [
+    "Detecção de compostos orgânicos com origem exclusivamente abiótica.",
+    "Evidências de consumo de energia e transformação de matéria.",
+    "Existência de cristais de gelo e atividade vulcânica periódica.",
+    "Variações sazonais na temperatura e incidência de luz solar."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-50",
+   "n": 50,
+   "materia": "Biologia",
+   "conteudo": "Botânica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Ao longo da história evolutiva, os vegetais passaram por diversas transformações para conquistar o ambiente terrestre. A transição da água para a terra exigiu adaptações estruturais e fisiológicas, como o desenvolvimento de tecidos condutores, estruturas de proteção contra a dessecação e mecanismos de reprodução independentes da água. Entre as adaptações evolutivas que permitiram a conquista definitiva do ambiente terrestre pelas plantas, destaca-se:"
+    }
+   ],
+   "alternativas": [
+    "o desenvolvimento de esporos móveis em ambientes úmidos.",
+    "o surgimento de cloroplastos e mitocôndrias nas algas verdes.",
+    "a substituição da fotossíntese por quimiossíntese em angiospermas.",
+    "a presença de vasos condutores e sementes protegidas por estruturas reprodutivas."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-51",
+   "n": 51,
+   "materia": "Literatura",
+   "conteudo": "Realismo (crônica)",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Além de romances, contos e poemas, Machado de Assis (1839-1908) escreveu uma grande quantidade de crônicas, tendo colaborado com diversas revistas e jornais do Rio de Janeiro. O texto a seguir consiste nos parágrafos iniciais da crônica de 8 de abril de 1894, que integra a série “A Semana”, publicada no jornal Gazeta de Notícias."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Quinta-feira à tarde, pouco mais de três horas, vi uma coisa tão interessante, que determinei logo de começar por ela esta crônica. Agora, porém, no momento de pegar na pena, receio achar no leitor menor gosto que eu para um espetáculo, que lhe parecerá vulgar, e porventura torpe. Releve-me a impertinência; os gostos não são iguais.",
+      "Entre a grade do jardim da praça Quinze de Novembro e o lugar onde era o antigo passadiço, ao pé dos trilhos de bondes, estava um burro deitado. O lugar não era próprio para remanso de burros, donde concluí que não estaria deitado, mas caído. Instantes depois, vimos (eu ia com um amigo), vimos o burro levantar a cabeça e meio corpo. Os ossos furavam-lhe a pele, os olhos meio mortos fechavam-se de quando em quando. O infeliz cabeceava, mas tão frouxamente, que parecia estar próximo do fim.",
+      "Diante do animal havia algum capim espalhado e uma lata com água. Logo, não foi abandonado inteiramente; alguma piedade houve no dono ou quem quer que é que o deixou na praça, com essa última refeição à vista. Não foi pequena ação. Se o autor dela é homem que leia crônicas, e acaso ler esta, receba daqui um aperto de mão. O burro não comeu do capim, nem bebeu da água; estava já para outros capins e outras águas, em campos mais largos e eternos."
+     ],
+     "src": "ASSIS, Machado de. Crônicas escolhidas. São Paulo: Companhia das Letras, 2013."
+    },
+    {
+     "t": "p",
+     "x": "A partir da leitura do texto, afirma-se:\nI. Como é recorrente no gênero crônica, o texto parte de um fato cotidiano, ainda que pouco comum, presenciado pelo cronista e ocorrido no passado recente.\nII. Ao mencionar “a grade do jardim da praça Quinze de Novembro e o lugar onde era o antigo passadiço”, o cronista pressupõe um leitor habituado ao cenário urbano onde se desenrola a situação relatada.\nIII. A interpelação direta ao leitor e a menção ao próprio ato da escrita do texto são recursos utilizados por Machado de Assis também em seus contos e romances.\nEstão corretas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II, apenas.",
+    "I e III, apenas.",
+    "II e III, apenas.",
+    "I, II e III."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-52",
+   "n": 52,
+   "materia": "Literatura",
+   "conteudo": "Romance urbano",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A representação dos espaços urbanos e suburbanos é frequente na história da literatura brasileira, tendo o Rio de Janeiro, que foi capital do Brasil de 1763 a 1960, recebido atenção especial por parte dos escritores.\nLevando em conta as especificidades estilísticas e os universos sócio-históricos representados, associe os títulos dos romances e seus respectivos autores aos trechos correspondentes.\n1. Memórias de um Sargento de Milícias, Manuel Antônio de Almeida\n2. Esaú e Jacó, Machado de Assis\n3. O Triste Fim de Policarpo Quaresma, Lima Barreto\n( ) Ricardo dispensou a estrada e foi a pé, pela estrada de rodagem, se assim se pode chamar um trilho, cheio de caldeirões, que subia e descia morros, cortava planícies e rios em toscas pontes. A vila!... Tinha duas ruas principais: a antiga, determinada pelo velho caminho de tropas, e a nova, cuja origem veio da ligação da velha com a estrada de ferro. Elas se encontravam em T, sendo o braço vertical o caminho da estação. As outras partiam delas, as casas juntavam-se urbanamente no começo, depois iam espaçando, espaçando, até acabar em mato, em campo. A antiga chamava-se Marechal Deodoro, ex-Imperador; e a nova, Marechal Floriano, ex-Imperatriz. De uma das extremidades da Rua Marechal Deodoro, partia a da Matriz, que ia ter à igreja, ao alto de uma colina, feia e pobre no seu estilo jesuítico. À esquerda da estação, num campo, a Praça da República, a que ia dar uma rua mal esboçada por espaçadas casas, ficava a Câmara Municipal.\n( ) Um dia de procissão foi sempre nesta cidade um dia de grande festa, de lufa-lufa, de movimento e de agitação; e se ainda é hoje o que os nossos leitores bem sabem, na época em que viveram as personagens desta história a coisa subia de ponto; enchiam-se as ruas de povo, especialmente de mulheres de mantilha; armavam-se as casas, penduravam-se às janelas magníficas colchas de seda, de damasco de todas as cores, e armavam-se coretos em quase todos os cantos. E quase tudo o que ainda hoje se pratica, porém em muito maior escala e grandeza, porque era feito por fé, como dizem as velhas desse bom tempo, porém nós diremos, porque era feito por moda: era tanto do tom enfeitar as janelas e portas em dias de procissão, ou concorrer de qualquer outro modo para o brilhantismo das festividades religiosas, como ter um vestido de mangas de presunto, ou trazer à cabeça um formidável trepa-moleque de dois palmos de altura.\n( ) A casa de Botafogo, posto que bela, não era um palácio, e depois, não estava tão exposta como aqui no Catete, passagem obrigada de toda a gen-te, que olharia para as grandes janelas, as grandes portas, as grandes águias no alto, de asas abertas. Quem viesse pelo lado do mar, veria as costas do palácio, os jardins e os lagos… Oh! gozo infinito! Santos imaginava os bronzes, mármores, luzes, flores, danças, carruagens, músicas, ceias... Tudo isso foi pensado depressa, porque a vitória, embora não corresse (os cavalos tinham ordem de moderar a andadura), todavia, não atrasava as rodas para que os sonhos de Santos acabassem. Assim foi que, antes de chegar à Praia da Glória, a vitória avistou o coupé da família, e as duas carruagens pararam, a curta distância uma da outra, como ficou dito.\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "1 – 3 – 2",
+    "2 – 3 – 1",
+    "3 – 1 – 2",
+    "1 – 2 – 3"
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-53",
+   "n": 53,
+   "materia": "Literatura",
+   "conteudo": "Modernismo (poesia)",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O poema a seguir integra o livro Alguma poesia (1930), obra de estreia de Carlos Drummond de Andrade (1902-1987)."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Na minha rua estão cortando árvores",
+      "botando trilhos",
+      "construindo casas.",
+      "Minha rua acordou mudada.",
+      "Os vizinhos não se conformam.",
+      "Eles não sabem que a vida",
+      "tem dessas exigências brutas.",
+      "Só minha filha goza o espetáculo",
+      "e se diverte com os andaimes,",
+      "a luz da solda autógena",
+      "e o cimento escorrendo nas fôrmas."
+     ],
+     "src": "ANDRADE, Carlos Drummond de. Alguma poesia. 7ª ed. Rio de Janeiro: Record, 2005. p. 35.",
+     "title": "A rua diferente"
+    },
+    {
+     "t": "p",
+     "x": "Com marcas modernistas como o verso ________ e a linguagem ________, o poema de Drummond registra as mudanças ________ de uma cidade, despertando reações ________ na população local. As palavras que preenchem corretamente as lacunas, na ordem em que aparecem no texto, são"
+    }
+   ],
+   "alternativas": [
+    "livre – coloquial – físicas e sociais – contrárias",
+    "sem rima – direta – políticas e estruturais – unânimes",
+    "curto – irônica – urbanísticas e ambientais – agressivas",
+    "irregular – rebuscada – econômicas e paisagísticas – complementares"
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-54",
+   "n": 54,
+   "materia": "Literatura",
+   "conteudo": "Modernismo (prosa de 30)",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O texto a seguir consiste no trecho inicial do capítulo 3 do romance Os Ratos (1935), de Dyonelio Machado (1895-1985), no qual o protagonista, o funcionário público Naziazeno Barbosa, tem 24 horas para conseguir o dinheiro para pagar sua dívida com o leiteiro."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Como se desse um pulo, todo o seu interesse é agora, explosivamente, para esses cinquenta e três mil réis do leiteiro!",
+      "O bonde ainda não parou, e ele já está maltratando a porta de saída com pequenos pontapés impacientes. Atravessa a praça; não olha para os lados. Uma “decisão” anterior, mal definida e mal-aceita, o conduz todavia para o mercado, para o café da esquina. Pouca gente, caras “novas”. É que é cedo. Não contava com isso. Todos os consumidores têm um ar grave e matinal; tomam o café com leite com cara ainda estremunhada, o chapéu repousando numa cadeira, o olhar nos aspectos agradáveis da rua.",
+      "Aquele “repouso” convida-o a sentar. Um cafezinho?... São dois tostões, a bem dizer metade das suas disponibilidades. É necessário prudência, prudência. Ele bem sabe o valor de dois tostões numa situação assim.",
+      "Sente-se outro, tem coragem, quer lutar. Longe do bonde (que é um prolongamento do bairro e da casa) não tem mais a “morrinha” daquelas ideias... Naquele ambiente comercial e de bolsa do mercado, quantos lutadores como ele!... Sente-se em companhia, membro lícito duma legião natural."
+     ],
+     "src": "MACHADO, Dyonelio. Os Ratos. 22ª ed. São Paulo: Ática, 2000. p. 20."
+    },
+    {
+     "t": "p",
+     "x": "Sobre o trecho e o livro em questão, assinale a alternativa INCORRETA:"
+    }
+   ],
+   "alternativas": [
+    "O predomínio do tempo presente contribui para dinamizar a ação narrativa e aproximar o leitor da percepção subjetiva do personagem, intensificando a sensação de urgência e imediatismo da cena.",
+    "O uso reiterado de aspas, reticências e palavras grifadas em itálico assinala, respectivamente, discordância, dúvida e ironia do narrador em relação às atitudes e pensamentos do personagem.",
+    "O espaço descrito no trecho ambienta a cena no centro ou nas proximidades do centro da cidade, estabelecendo um contraponto, tanto do ponto de vista físico quanto socioeconômico, com a realidade onde vive o protagonista.",
+    "Graças ao emprego da técnica do discurso indireto livre, há momentos de fusão entre o discurso do narrador em 3ª pessoa e os pensamentos e hesitações do personagem, sem a presença de qualquer marca de discurso direto ou indireto."
+   ],
+   "resposta": 1,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2026-verao-55",
+   "n": 55,
+   "materia": "Literatura",
+   "conteudo": "Literatura contemporânea",
+   "texto": [
+    "lit-qd"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Nos trechos em questão,"
+    }
+   ],
+   "alternativas": [
+    "a premissa do “Faz de conta que eu estou sonhando” instaura uma ambiguidade no texto, não permitindo que se distinga com nitidez a separação entre realidade e imaginação.",
+    "as metáforas do “castelo cor de ouro que reluz na luz do sol” e do “pisar na lama” configuram uma oposição que é retomada na afirmação da autora de que sua “enfermidade é física e moral”.",
+    "as menções ao próprio ato de escrever situam o texto do diário em uma dimensão metalinguística, fazendo com que a discussão sobre o processo de escrita seja tão importante quanto seu conteúdo.",
+    "a linguagem, marcada pela oralidade, transita entre o registro culto e o popular, o que é condizente com os movimentos de aproximação e afastamento da realidade material realizados pela autora."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2026-verao-56",
+   "n": 56,
+   "materia": "Literatura",
+   "conteudo": "Literatura contemporânea",
+   "texto": [
+    "lit-qd"
+   ],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Assinale V (verdadeiro) ou F (falso) para as afirmações a respeito de Quarto de despejo.\n( ) Registrando seu cotidiano de catadora e moradora da favela, a autora oferece uma perspectiva interna dos abismos sociais brasileiros, do ponto de vista das camadas subalternas da população.\n( ) O teor autobiográfico proporcionado pela forma do diário contrasta com o silenciamento da autora sobre sua condição de mulher negra, priorizando uma visão universalista da pobreza.\n( ) Por seu caráter pessoal e testemunhal, é possível aproximar o texto de Carolina Maria de Jesus do conceito de “escrevivência”, cunhado pela escritora Conceição Evaristo.\nO correto preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "V – V – F",
+    "V – F – V",
+    "F – V – F",
+    "F – F – V"
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-57",
+   "n": 57,
+   "materia": "Literatura",
+   "conteudo": "Poesia contemporânea",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O poema a seguir integra o livro Caprichos & relaxos (1983), de Paulo Leminski (1944-1989)."
+    },
+    {
+     "t": "q",
+     "l": [
+      "pariso",
+      "novayorquizo",
+      "moscoviteio",
+      "sem sair do bar",
+      "só não levanto e vou embora",
+      "porque tem países",
+      "que eu nem chego a madagascar"
+     ],
+     "src": "LEMINSKI, Paulo. Toda poesia. São Paulo: Companhia das Letras, 2013. p. 105."
+    },
+    {
+     "t": "p",
+     "x": "Assinale a alternativa correta sobre o poema em questão:"
+    }
+   ],
+   "alternativas": [
+    "Criando neologismos a partir da transformação de nomes próprios em verbos, o eu-lírico dá uma espécie de volta ao mundo imaginária através da própria linguagem.",
+    "A rima entre “bar” e “madagascar” funciona como uma ponte entre a realidade concreta e a aspiração do eu-lírico, que pode então romper com a estagnação em que se encontra e viajar.",
+    "Com um estilo descontraído e bem-humorado, beirando o nonsense, o poema de Leminski retoma aspectos centrais da poesia moderna brasileira, sobretudo de João Cabral de Melo Neto.",
+    "A impossibilidade de aliar cosmopolitismo e nacionalismo, que se depreende do fato de que o eu-lírico age “sem sair do bar”, assinala uma adesão às ideias antropofágicas de Oswald de Andrade."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-58",
+   "n": 58,
+   "materia": "História",
+   "conteudo": "Grécia Antiga",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "Apesar das mudanças ocorridas no tempo de Sólon e de Pisístrato, os aristocratas continuavam politicamente muito poderosos: as famílias sob seu comando, gens (Atenas) e tribos, ainda controlavam boa parte da política ateniense, decidindo sobre a vida pública e os assuntos da religião. Para mudar essa situação, Clístenes, estadista da importante família dos alcmeônidas, procurou tirar das mãos destes grupos familiares a maior parte de seus privilégios políticos, minando o poder aristocrático ao reagrupar as tribos e mudar o sistema de voto e de representação política."
+     ],
+     "src": "FUNARI, P. P. Grécia e Roma. - 2 cd - São Paulo: Contexto. 2002. p. 26. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "De acordo com o texto, uma das consequências das reformas de Clístenes em Atenas no século VI a.C. foi"
+    }
+   ],
+   "alternativas": [
+    "a centralização do poder nas mãos dos aristocratas.",
+    "a proibição da participação dos camponeses na assembleia.",
+    "o aumento da influência dos estrangeiros na política ateniense.",
+    "a criação de tribos baseadas em território, enfraquecendo o poder das famílias tradicionais."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-59",
+   "n": 59,
+   "materia": "História",
+   "conteudo": "Feudalismo",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Durante o Feudalismo, a população camponesa era obrigada a ceder parte da produção ao senhor feudal por meio de tributos como a talha, a corveia e a banalidade. No feudo, portanto, a sociedade era estruturada principalmente pela(s)"
+    }
+   ],
+   "alternativas": [
+    "relações de servidão e dependência pessoal entre senhores e servos.",
+    "igualdade jurídica entre os membros das comunidades rurais.",
+    "centralização do poder nas mãos de reis absolutos.",
+    "predominância da economia urbana e mercantil."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-60",
+   "n": 60,
+   "materia": "História",
+   "conteudo": "América colonial",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "A colonização europeia da América do Sul, iniciada no século XVI, resultou em intensas transformações sociais, econômicas e culturais nos territórios ocupados. Os discursos que legitimavam a colonização envolviam argumentos religiosos e civilizatórios, que ocultavam interesses materiais. Ao longo desse processo, os povos indígenas foram profundamente afetados.\nAssinale V (verdadeiro) ou F (falso) para as afirmações sobre as consequências da chegada dos colonizadores europeus à América do Sul.\n( ) Os europeus impuseram formas de organização do trabalho, como o trabalho compulsório e a escravização, desestruturando as práticas econômicas tradicionais dos povos indígenas.\n( ) As práticas religiosas nativas foram, em grande parte, preservadas pelos colonizadores, que reconheceram nelas um valor cultural a ser respeitado.\n( ) A colonização europeia foi acompanhada por um processo de dominação territorial e cultural, que reduziu drasticamente a população indígena e suas formas de vida.\n( ) A chegada dos colonizadores resultou em alianças políticas duradouras e paritárias entre as coroas europeias e as lideranças indígenas locais. A sequência correta de preenchimento dos parênteses, de cima para baixo, é"
+    }
+   ],
+   "alternativas": [
+    "F – V – F – F",
+    "F – V – V – V",
+    "V – F – V – F",
+    "V – F – F – V"
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-61",
+   "n": 61,
+   "materia": "História",
+   "conteudo": "Século XX",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Observe a imagem a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q61.webp",
+     "cap": "Arte sobre capa de 25 de abril de 1974, a Revolução dos Cravos, de Lincoln Secco - Companhia Editora Nacional. Disponível em: https://jornal.usp.br/atualidades/ha-50-anos-com-a-revolucao-dos-cravos-nasceu-um-novo-portugal/. Acesso em: 30 set. 2025."
+    },
+    {
+     "t": "p",
+     "x": "A imagem retrata a conhecida Revolução do Cravos de 1974. Considerando as consequências políticas imediatas, a Revolução dos Cravos"
+    }
+   ],
+   "alternativas": [
+    "resultou na manutenção do regime autoritário em Portugal, o que é ignorado nas comemorações desse evento.",
+    "não teve consequências políticas significativas, sendo suas comemorações uma formalidade sem importância.",
+    "levou à centralização do poder político em Portugal, refletindo uma ausência de democracia nas comemorações desse evento.",
+    "foi fundamental para a transformação política de Portugal, estabelecendo a democracia e inspirando a luta por uma sociedade mais justa, o que é celebrado nas comemorações desse evento."
+   ],
+   "resposta": 3,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-62",
+   "n": 62,
+   "materia": "História",
+   "conteudo": "Brasil Colônia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Observe a imagem a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q62.webp",
+     "cap": "Boutique de la Rue du Val-Longo - Fonte: Jean-Baptiste Debret. “Viagem Pitoresca e Histórica ao Brasil”, 1839. Disponível em: http://www.crmariocovas.sp.gov.br/images/grp/sd105.jpg. Acesso em: 30 set. 2025."
+    },
+    {
+     "t": "q",
+     "l": [
+      "Era difícil escapar da escravidão. Aliás, no caso brasileiro ela tomou o território todo, e foi responsável pela maior importação forçada de trabalhadores africanos até hoje conhecida. [...] A escravidão foi mais que um sistema econômico: ela moldou condutas, definiu desigualdades sociais, fez de raça e cor marcadores de diferença fundamentais, ordenou etiquetas de mando e obediência, e criou uma sociedade condicionada pelo paternalismo e por uma hierarquia estrita."
+     ],
+     "src": "SCHWARCZ, Lilia Moritz; STARLING, Heloisa Murgel. Brasil: Uma Biografia. São Paulo: Companhia das Letras, 2015. p. 138."
+    },
+    {
+     "t": "p",
+     "x": "Em relação ao texto sobre a sociedade colonial brasileira, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "A escravidão foi fundamental para a organização econômica e social da sociedade colonial, expressando uma lógica de dominação.",
+    "O trabalho escravo era uma prática marginal no contexto da colonização portuguesa, tendo sido rapidamente substituído por trabalho assalariado.",
+    "A estrutura social do período colonial era baseada em relações de igualdade jurídica, com possibilidade de mobilidade social para os escravizados.",
+    "A colonização portuguesa no Brasil caracterizou-se por uma ausência de hierarquias sociais, promovendo uma convivência harmônica entre os diferentes grupos."
+   ],
+   "resposta": 0,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-63",
+   "n": 63,
+   "materia": "História",
+   "conteudo": "Brasil Império",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Observe a imagem a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q63.webp",
+     "cap": "Retrato de Dom Pedro II. Pintura de Delfim Câmara, 1875."
+    },
+    {
+     "t": "q",
+     "l": [
+      "O processo de construção da ordem política no Brasil, desde pelo menos meados do século XIX, aglutinou, ao longo do tempo, elementos distintos, porém essenciais, de centralização de poder. O Brasil Império observou a atuação constante e persistente de grupos políticos específicos que foram os responsáveis pela vitória de um projeto político conservador, enraizado na centralização do poder monárquico que apostava na derrota de premissas com ênfases mais liberais."
+     ],
+     "src": "RINALDI, Augusto Leal. O Segundo Reinado: a construção da ordem política. Revista Espaço Acadêmico, v. 12, n. 141, 2013. p. 15. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Sobre o Segundo Reinado, afirma-se:\nI. O retrato oficial de D. Pedro II reforça a autoridade simbólica da monarquia por meio de elementos como trajes de gala e condecorações imperiais.\nII. A estabilidade política do Segundo Reinado foi assegurada, em parte, por um arranjo entre o imperador e as elites agrárias, mesmo diante da permanência da escravidão.\nIII. O governo de D. Pedro II se destacou por promover uma rápida transição do trabalho escravo para o trabalho livre, atendendo às pressões populares por cidadania e liberdade.\nIV. Apesar da imagem de um império próspero, o Segundo Reinado foi marcado por desigualdades sociais profundas e pela exclusão de amplas camadas da população dos direitos civis e políticos.\nEstá/Estão correta(s) apenas a(s) afirmativa(s)"
+    }
+   ],
+   "alternativas": [
+    "II.",
+    "I e III.",
+    "III e IV.",
+    "I, II e IV."
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-64",
+   "n": 64,
+   "materia": "História",
+   "conteudo": "Ditadura militar",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "A cultura política brasileira é marcada por uma tradição de soluções ‘pelo alto’, com baixa participação popular e forte presença de lideranças autoritárias, o que favoreceu a consolidação de regimes como a ditadura militar."
+     ],
+     "src": "MOTTA, Rodrigo Patto Sá. Cultura política e ditadura: um debate teórico e historiográfico. Tempo e Argumento, v. 10, n. 23, 2018. p. 130. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Em relação aos governos militares no Brasil, assinale a alternativa correta."
+    }
+   ],
+   "alternativas": [
+    "O governo do general João Figueiredo (1979-1985) intensificou a censura à imprensa e aumentou a repressão policial como resposta à pressão popular por eleições diretas.",
+    "O governo do general Ernesto Geisel (1974-1979) deu início a um processo de abertura política “lenta, gradual e segura”, enfrentando resistências internas no regime, como a atuação do DOI-CODI.",
+    "O governo do general Artur da Costa e Silva (1967-1969) ficou marcado pela completa normalização democrática, com o fim da censura e o fortalecimento dos partidos políticos.",
+    "O governo do marechal Castello Branco (1964-1967) promoveu uma ampla reforma agrária e a legalização dos movimentos sindicais autônomos, como parte de sua política econômica desenvolvimentista."
+   ],
+   "resposta": 1,
+   "dif": "Fácil"
+  },
+  {
+   "id": "pucrs-2026-verao-65",
+   "n": 65,
+   "materia": "Geografia",
+   "conteudo": "Hidrografia",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "O transbordamento dos rios ocorre principalmente pelo excesso de vazão do fluxo d’água no seu leito maior em períodos de enchentes e inundações. Pode-se elencar o desequilíbrio climático global como a causa mais provável para esses eventos, que vêm gerando impactos ambientais e prejuízos de toda ordem na vida das populações de áreas urbanas e rurais ao redor do planeta. A figura a seguir representa a estrutura de um leito fluvial em corte transversal."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q65.webp",
+     "cap": "Disponível em: https://www.researchgate.net/figure/Figura-1-Tipos-de-leitos-fluviais-Fonte-Christofoletti-1981_fig1_290609847. Acesso em: 31 jul. 2025. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Com base na figura, as feições naturais do rio indicadas por 1, 2, 3 e 4 são, respectivamente,"
+    }
+   ],
+   "alternativas": [
+    "terraço – dique – leito maior – leito menor",
+    "terraço – leito maior – dique – leito menor",
+    "leito maior – leito menor – dique – leito de vazante",
+    "leito maior – dique – leito menor – leito de vazante"
+   ],
+   "resposta": 3,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-66",
+   "n": 66,
+   "materia": "Geografia",
+   "conteudo": "Geopolítica",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "O presidente dos Estados Unidos, Donald Trump, ventilou intenções expansionistas contra múltiplos alvos.",
+      "O republicano disse que o Canadá deveria se tornar o 51º Estado dos EUA, chamou o Canal do Panamá de “Canal dos Estados Unidos” e sugeriu rebatizar o Golfo do México de “Golfo da América”.",
+      "Nenhum território, porém, parece ter recebido tanta cobiça quanto a Groenlândia. Em coletiva de imprensa, Trump chegou a dizer que não poderia descartar o uso de força militar para obter o controle daquela que é considerada a maior ilha do mundo. “Precisamos por razões econômicas”, disse ele."
+     ],
+     "src": "Disponível em: https://www.bbc.com/portuguese/articles/cpw2wv4dl59o. Acesso em: 31 jul. 2025. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Sobre as características físicas e humanas, afirma-se que a Groenlândia\nI. é um território pertencente à Dinamarca e conta apenas com uma população sazonal de pesquisadores e cientistas devido ao clima extremo.\nII. apresenta uma histórica e estratégica posição territorial, por estar localizada próxima ao Ártico, entre importantes rotas de navegação.\nIII. possui amplos depósitos minerais de alto valor econômico em função das características magnéticas, conhecidos por Terras Raras.\nIV. tem como principais atividades econômicas, ainda hoje, a pesca e a agricultura, além das atividades ligadas ao setor de pesquisa.\nEstão corretas apenas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e III.",
+    "I e IV.",
+    "II e III.",
+    "II e IV."
+   ],
+   "resposta": 2,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-67",
+   "n": 67,
+   "materia": "Geografia",
+   "conteudo": "Questões ambientais",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "As áreas desmatadas da Amazônia aumentaram em 91% no mês de maio de 2025, de acordo com dados do Instituto Nacional de Pesquisas Espaciais (Inpe). O resultado é o 2º pior da série histórica para o mês, com 960 km² de área desmatada, contra 502 km² em maio de 2024.",
+      "[...]",
+      "A aprovação do PL do Desmatamento vai na contramão de um país que tem como meta zerar o desmatamento até 2030. Estamos vivenciando uma nova ‘boiada’, um projeto de lei com potencial degradador que parece bem longe de seus compromissos firmados nacionalmente e internacionalmente."
+     ],
+     "src": "Disponível em: https://www.cnnbrasil.com.br/nacional/norte/am/desmatamento-na-amazonia-sobe-91-em-maio-de-2025/. Acesso em: 05 ago. 2025. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Sobre o desmatamento no Bioma Amazônia, afirma-se:\nI. A consolidação do cultivo de grãos, principalmen-te a soja, constitui a etapa final do processo de desmatamento na fronteira agrícola meridional do bioma.\nII. As três principais áreas afetadas pelo desmatamento na Amazônia são a porção ocidental, as áreas de mata ciliar e as áreas próximas às áreas urbanas e à fronteira meridional.\nIII. As atividades econômicas ligadas ao agronegócio, que avançam sobre a floresta, acarretam prejuízo ao patrimônio natural e, ao mesmo tempo, favorecem a distribuição de renda na região.\nIV. O desmatamento provoca a alteração na circulação dos grandes rios aéreos que se originam sobre o bioma, reduzindo a umidade que se propaga pela atmosfera para outras regiões do país ao longo do ano.\nEstão corretas apenas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e III.",
+    "I e IV.",
+    "II e III.",
+    "II e IV."
+   ],
+   "resposta": 1,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-68",
+   "n": 68,
+   "materia": "Geografia",
+   "conteudo": "Região Nordeste",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere a tabela a seguir, que relaciona a área de localização de polos econômicos da Região Nordeste com as atividades desenvolvidas nesses polos."
+    },
+    {
+     "t": "html",
+     "x": "<table><tr><th></th><th>Área</th><th>Atividade</th></tr><tr><td>1</td><td>Porto de Suape</td><td>Complexo de escoamento de minérios</td></tr><tr><td>2</td><td>Juazeiro-Petrolina</td><td>Polo de agricultura irrigada</td></tr><tr><td>3</td><td>Recôncavo Baiano</td><td>Polo agroindustrial cacaueiro</td></tr><tr><td>4</td><td>Região Metropolitana de Fortaleza</td><td>Polo têxtil e de confecções</td></tr><tr><td>5</td><td>Matopiba</td><td>Agricultura de grãos</td></tr></table>"
+    },
+    {
+     "t": "p",
+     "x": "A relação entre área e atividade está correta apenas nos números"
+    }
+   ],
+   "alternativas": [
+    "1 e 3.",
+    "1 e 5.",
+    "2, 3 e 4.",
+    "2, 4 e 5."
+   ],
+   "resposta": 3,
+   "dif": "Difícil"
+  },
+  {
+   "id": "pucrs-2026-verao-69",
+   "n": 69,
+   "materia": "Geografia",
+   "conteudo": "Geografia regional (Ásia)",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "p",
+     "x": "Considere o país em destaque no mapa a seguir."
+    },
+    {
+     "t": "img",
+     "src": "provas/pucrs-2026-verao/q69.webp",
+     "cap": "Disponível em: https://mundomapa.com/pt-br/mapa-da-asia/. Acesso em: 06 ago. 2025. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Sobre o país em destaque no mapa, afirma-se:\nI. Apresenta uma cadeia montanhosa ao norte, formada a partir do choque de placas tectônicas continentais convergentes.\nII. Possui organização social em castas e uma distribuição de renda desequilibrada, considerando que a população ainda é majoritariamente rural.\nIII. Em função da alta população, o governo desenvolveu programas de controle à natalidade em nível nacional, limitando a dois filhos por casal.\nIV. O maior centro financeiro está na capital, localizada ao norte do país, enquanto no centro-sul localiza-se a região industrial de alta tecnologia.\nEstão corretas apenas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II.",
+    "I e III.",
+    "II e IV.",
+    "III e IV."
+   ],
+   "resposta": 0,
+   "dif": "Média"
+  },
+  {
+   "id": "pucrs-2026-verao-70",
+   "n": 70,
+   "materia": "Geografia",
+   "conteudo": "Geografia urbana",
+   "texto": [],
+   "enunciado": [
+    {
+     "t": "q",
+     "l": [
+      "Assegurado pela Constituição Federal de 1988, o direito à moradia é uma competência comum da União, dos estados e dos municípios. A eles, conforme aponta o texto constitucional, “cabe promover programas de construção de moradias e a melhoria das condições habitacionais”. Entretanto, a desigualdade e a exclusão social geram bolsões de pobreza, principalmente nas regiões metropolitanas, condicionando os moradores, sem alternativa, a se estabelecerem em áreas de risco, sujeitas a movimentos de massa."
+     ],
+     "src": "Disponível em: https://www.gov.br/pt-br/constituicao-30-anos/textos/moradia-constituicao-garante-e-reforca-concretizacao-do-direito. Acesso em: 07 ago. 2025. (Adaptado)"
+    },
+    {
+     "t": "p",
+     "x": "Sobre os deslizamentos em áreas de encosta nas grandes cidades brasileiras, afirma-se:\nI. Afetam as áreas de alta declividade, não comprometendo as moradias localizadas nas partes menos íngremes do terreno.\nII. Estão associados a pequenos tremores de terra que desestabilizam as encostas, gerando deslizamentos quando associados a eventos de precipitação extrema.\nIII. Ocorrem devido a eventos com grandes volumes de precipitação, associados a áreas de encosta densamente ocupadas e sem o devido planejamento urbano.\nIV. A remoção da vegetação tem grande influência, pois a alta impermeabilização do solo nas áreas de encosta reduz a infiltração de água, aumentando assim o risco de deslizamento.\nEstão corretas apenas as afirmativas"
+    }
+   ],
+   "alternativas": [
+    "I e II.",
+    "II e III.",
+    "III e IV.",
+    "I, III e IV."
+   ],
+   "resposta": 2,
+   "dif": "Fácil"
+  }
+ ]
+}
