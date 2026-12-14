@@ -32,13 +32,17 @@ const MISSIONS = [
 ];
 
 const fresh = () => ({
-  v: 1,
+  v: 2,
   total: base(24) + 530,          /* level 24, 530 of 690 */
   today: 60, dailyGoal: 225,
   streak: 27, best: 27,
   run: 1,                         /* correct answers in a row */
-  answers: Object.assign({}, window.ZData.START_ANSWERS),
-  cur: 5,
+  answers: {},                    /* question id -> option index */
+  lang: 'es',                     /* foreign language: 'es' | 'en' */
+  focus: null,                    /* exam being solved from the Provas page */
+  filt: null,                     /* last filters on the Questões page */
+  cur: null,                      /* question id on screen */
+  examsDone: {},                  /* exams already paid with XP */
   missions: { ufrgs: 8, pucrs: 3, foco: 70, erros: 0 },
   done: {},                       /* missions already paid */
   badges: ['primeira', 'dez', 'cem-bio'],
@@ -46,7 +50,11 @@ const fresh = () => ({
 
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-if (!S || S.v !== 1) S = fresh();
+if (S && S.v === 1) {             /* keep XP and streak from the demo bank, drop its answers */
+  const f = fresh();
+  S = Object.assign(f, { total: S.total, today: S.today, streak: S.streak, best: S.best, missions: S.missions, done: S.done, badges: S.badges });
+}
+if (!S || S.v !== 2) S = fresh();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const subs = new Set();
@@ -83,26 +91,42 @@ function bumpMission(id, by = 1) {
   return null;
 }
 
-/* answer question n (1-based) with option i; returns what happened */
-function answer(n, i) {
-  const q = window.ZData.Q[n - 1];
-  const ok = i === q.ans;
-  S.answers[n] = i;
+/* ── question bank helpers ── */
+const B = () => window.ZBank || { provas: [], textos: {}, questoes: [] };
+const byId = id => B().questoes.find(q => q.id === id);
+/* questions of an exam for the chosen foreign language, in exam order */
+const examQs = (eid, lang = S.lang) => B().questoes.filter(q => q.prova === eid && (!q.lingua || q.lingua === lang));
+function examProgress(eid) {
+  const qs = examQs(eid);
+  const done = qs.filter(q => S.answers[q.id] !== undefined);
+  return { total: qs.length, answered: done.length, right: done.filter(q => S.answers[q.id] === q.resposta).length, p: qs.length ? done.length / qs.length : 0 };
+}
+
+/* answer question q with option i; returns what happened */
+function answer(q, i) {
+  const ok = i === q.resposta;
+  const wasWrong = S.answers[q.id] !== undefined && S.answers[q.id] !== q.resposta;
+  S.answers[q.id] = i;
   S.run = ok ? S.run + 1 : 0;
   save();
-  const vest = q.tag.startsWith('UFRGS') ? 'ufrgs' : 'pucrs';
   const events = [];
-  if (ok) events.push(gain(XP.acerto, 'Acerto'));
-  const m = bumpMission(vest);
+  if (ok) events.push(gain(wasWrong ? XP.revisao : XP.acerto, wasWrong ? 'Acerto numa questão que tu tinha errado' : 'Acerto'));
+  const m = bumpMission(q.vest === 'UFRGS' ? 'ufrgs' : 'pucrs');
   if (m) events.push(m);
+  const ex = examProgress(q.prova);
+  if (ex.answered === ex.total && !S.examsDone[q.prova]) {
+    S.examsDone[q.prova] = true;
+    save();
+    const e = B().provas.find(x => x.id === q.prova);
+    events.push(gain(XP.prova, `Prova concluída: ${e ? e.titulo : q.prova}`));
+  }
   return { ok, run: S.run, events };
 }
 
-function stats() {
-  const Q = window.ZData.Q;
-  const ids = Object.keys(S.answers).map(Number);
-  const right = ids.filter(n => S.answers[n] === Q[n - 1].ans).length;
-  return { answered: ids.length, right, wrong: ids.length - right };
+function stats(list) {
+  const qs = (list || B().questoes).filter(q => S.answers[q.id] !== undefined);
+  const right = qs.filter(q => S.answers[q.id] === q.resposta).length;
+  return { answered: qs.length, right, wrong: qs.length - right };
 }
 
 function reset() { S = fresh(); save(); emit({ type: 'reset' }); }
@@ -110,8 +134,9 @@ function reset() { S = fresh(); save(); emit({ type: 'reset' }); }
 window.Store = {
   XP_RULES, XP, MISSIONS, need, base, title, TITLES,
   get state() { return S; },
-  level, gain, answer, bumpMission, stats, reset,
-  setCur(n) { S.cur = n; save(); },
+  level, gain, answer, bumpMission, stats, reset, byId, examQs, examProgress,
+  set(k, v) { S[k] = v; save(); },
+  setCur(id) { S.cur = id; save(); },
   on(fn) { subs.add(fn); return () => subs.delete(fn); },
 };
 })();
