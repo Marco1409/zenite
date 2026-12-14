@@ -428,6 +428,10 @@ body.menu-open .menu-btn i:last-child{transform:rotate(-45deg)}
 .chart svg{width:100%;height:auto;overflow:visible}
 .chart .grid line{stroke:var(--line);stroke-width:1}
 .chart .ylab,.chart .xlab{font:13px var(--sans);fill:var(--muted)}
+.chart .empty-lab{font:15px var(--sans);fill:var(--muted)}
+.topics .topics-empty{display:block;padding:18px 0;color:var(--muted);font-size:15px}
+.st-subj.empty .st-chev{visibility:hidden}
+.st-subj.empty .st-main{cursor:default}
 .chart .goal{stroke:var(--meta);stroke-width:1;stroke-dasharray:4 5;opacity:.7}
 .chart .goal-lab{font:15px var(--sans);fill:var(--meta);text-anchor:end}
 .chart .line{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}

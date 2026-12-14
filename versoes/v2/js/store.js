@@ -43,6 +43,7 @@ const fresh = () => ({
   filt: null,                     /* last filters on the Questões page */
   cur: null,                      /* question id on screen */
   examsDone: {},                  /* exams already paid with XP */
+  days: {},                       /* 'YYYY-MM-DD' -> { ufrgs: [done, right], pucrs: [...] } */
   sims: {},                       /* exam id -> simulado in the caderno: marks, time, result */
   simId: null,                    /* caderno open on the Simulados page */
   missions: { ufrgs: 8, pucrs: 3, foco: 70, erros: 0 },
@@ -58,6 +59,7 @@ if (S && S.v === 1) {             /* keep XP and streak from the demo bank, drop
 }
 if (!S || S.v !== 2) S = fresh();
 if (!S.sims) S.sims = {};
+if (!S.days) S.days = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const subs = new Set();
@@ -119,6 +121,7 @@ function answer(q, i) {
   S.answers[q.id] = i;
   S.run = ok ? S.run + 1 : 0;
   save();
+  logDay(q.vest, 1, ok ? 1 : 0);
   const events = [];
   if (ok) events.push(gain(wasWrong ? XP.revisao : XP.acerto, wasWrong ? 'Acerto numa questão que tu tinha errado' : 'Acerto'));
   const m = bumpMission(q.vest === 'UFRGS' ? 'ufrgs' : 'pucrs');
@@ -156,6 +159,7 @@ function finishSim(eid) {
   });
   Object.assign(m, { done: true, right, answered, total: qs.length, at: Date.now() });
   save();
+  if (answered) logDay(e ? e.vestibular : 'PUCRS', answered, right);
   const events = [];
   /* XP only for questions that were not right in the bank already */
   if (fresh) events.push(gain(fresh * XP.acerto, `Simulado: ${fresh} ${fresh === 1 ? 'acerto' : 'acertos'}`));
@@ -170,6 +174,14 @@ function finishSim(eid) {
 }
 function resetSim(eid) { S.sims[eid] = { marks: {}, time: 0, done: false }; save(); return S.sims[eid]; }
 
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function logDay(vest, n, right) {
+  const k = dayKey(), v = vest === 'UFRGS' ? 'ufrgs' : 'pucrs';
+  const d = S.days[k] || (S.days[k] = { ufrgs: [0, 0], pucrs: [0, 0] });
+  d[v][0] += n; d[v][1] += right;
+  save();
+}
+
 function stats(list) {
   const qs = (list || B().questoes).filter(q => S.answers[q.id] !== undefined);
   const right = qs.filter(q => isRight(q, S.answers[q.id])).length;
@@ -181,7 +193,7 @@ function reset() { S = fresh(); save(); emit({ type: 'reset' }); }
 window.Store = {
   XP_RULES, XP, MISSIONS, need, base, title, TITLES,
   get state() { return S; },
-  level, gain, answer, bumpMission, stats, reset, byId, isRight, langFor, examQs, examProgress, sim, mark, finishSim, resetSim, save,
+  level, gain, answer, bumpMission, stats, reset, byId, isRight, langFor, examQs, examProgress, dayKey, sim, mark, finishSim, resetSim, save,
   set(k, v) { S[k] = v; save(); },
   setCur(id) { S.cur = id; save(); },
   on(fn) { subs.add(fn); return () => subs.delete(fn); },

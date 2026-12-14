@@ -17,26 +17,12 @@ const veil = new Veil(veilEl, {
   athena: { light: 'assets/atena.webp', dark: 'assets/atena-noite.webp' },
 });
 
-/* ── one transition per pair of tabs ──
-   The page you leave decides how the paper closes, the page you open decides
-   how it tears away, and the menu order decides the direction. */
-const ORDER = ['', 'inicio', 'questoes', 'provas', 'simulados', 'caderno', 'desempenho', 'revisao', 'perfil'];
+/* ── the sky tears open once, when the site loads; the way it opens depends on the first page ── */
 const avatarPoint = () => {
   const a = document.querySelector('.a-head .avatar, .prof-ava');
   if (!a) return [innerWidth - 60, 46];
   const r = a.getBoundingClientRect();
   return [r.left + r.width / 2, Math.max(20, r.top + r.height / 2)];
-};
-const EXIT = {
-  '': () => ({ style: 2, dir: -1 }),                                    /* rises from the bottom */
-  inicio: d => ({ style: 0, dir: d }),                                  /* sweeps sideways */
-  questoes: d => ({ style: 4, dir: d, dur: 760 }),                      /* shredder strips */
-  provas: d => ({ style: 3, dir: d, paper: 'athena' }),                 /* diagonal, statue paper */
-  simulados: () => ({ style: 1, origin: [innerWidth / 2, innerHeight / 2] }), /* iris closing */
-  caderno: d => ({ style: 0, dir: -d }),                                /* the page turns back */
-  desempenho: () => ({ style: 2, dir: 1 }),                             /* falls from the top */
-  revisao: d => ({ style: 1, origin: d > 0 ? [innerWidth, innerHeight] : [0, 0], paper: 'athena' }), /* from a corner */
-  perfil: () => ({ style: 1, origin: avatarPoint() }),                  /* closes on the avatar */
 };
 const ENTER = {
   '': () => ({ style: 7 }),                                             /* eyelid */
@@ -48,10 +34,6 @@ const ENTER = {
   desempenho: d => ({ style: 8, dir: d, dur: 1200 }),                   /* columns rising, like a chart */
   revisao: d => ({ style: 3, dir: -d }),                                /* diagonal */
   perfil: () => ({ style: 1, origin: avatarPoint() }),                  /* opens from the avatar */
-};
-const transition = (from, to) => {
-  const d = ORDER.indexOf(to) >= ORDER.indexOf(from) ? 1 : -1;
-  return { out: EXIT[from](d), in: ENTER[to](d) };
 };
 const ROUTES = ['', 'inicio', 'questoes', 'provas', 'simulados', 'caderno', 'desempenho', 'revisao', 'perfil'];
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -76,30 +58,16 @@ function setTheme(t, persist) {
   document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro'));
   document.querySelectorAll('.menu .tlabel').forEach(l => (l.textContent = t === 'dark' ? 'Modo claro' : 'Modo escuro'));
 }
-let busy = false, pending = null;
-async function toggleTheme(e) {
-  if (busy) return;
-  busy = true;
+/* the theme changes in place: the page is rebuilt with the night (or day) prints, at the same scroll */
+function toggleTheme() {
   const next = theme() === 'dark' ? 'light' : 'dark';
-  const btn = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget : document.querySelector('[data-theme-toggle]');
-  const r = btn ? btn.getBoundingClientRect() : null;
-  const origin = r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [innerWidth - 80, 46];
-  lenis && lenis.stop();
-  /* the new sky closes in around the switch, the page is rebuilt with the night (or day) prints, then it opens again */
-  await veil.cover(next, { style: 1, origin, dur: 720 });
   setTheme(next, true);
   const y = lenis ? lenis.scroll : scrollY;
   unmount();
   mount(current ? current.name : parse());
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
-  await Promise.race([Promise.all([...app.querySelectorAll('img')].map(im => im.decode().catch(() => {}))), wait(600)]);
   ScrollTrigger.refresh();
-  lenis && lenis.start();
-  const rev = veil.reveal({ style: 1, origin, dur: 1000 });
-  setTimeout(() => enter(app, current.ctx, true), REDUCED ? 0 : 200);
-  await rev;
-  busy = false;
-  if (pending !== null) { const p = pending; pending = null; if (p !== current.name) navigate(); }
+  enter(app, current.ctx, true);
 }
 
 /* ── toast ── */
@@ -593,29 +561,18 @@ function unmount() {
   app.innerHTML = '';
 }
 
-async function navigate() {
+/* between pages there is no curtain: the new page swaps in at once
+   (only the first load opens with the torn sky, in boot below) */
+function navigate() {
   const name = parse();
   if (current && name === current.name) return;
-  if (busy) { pending = name; return; }
-  busy = true;
-  const tr = transition(current ? current.name : '', name);
-  await closeMenu(true);
-  lenis && lenis.stop();
-  await veil.cover(theme(), tr.out);
+  closeMenu(true);
   unmount();
   scrollTop();
   mount(name);
-  await Promise.race([Promise.all([...app.querySelectorAll('img')].map(im => im.decode().catch(() => {}))), wait(700)]);
   ScrollTrigger.refresh();
-  lenis && lenis.start();
-  const rev = veil.reveal(tr.in);
-  setTimeout(() => {
-    enter(app, current.ctx);
-    current.ctx.enterHome && setTimeout(current.ctx.enterHome, 250);
-  }, REDUCED ? 0 : 300);
-  await rev;
-  busy = false;
-  if (pending !== null) { const p = pending; pending = null; if (p !== current.name) navigate(); }
+  enter(app, current.ctx);
+  current.ctx.enterHome && current.ctx.enterHome();
   const focusEl = app.querySelector('h1');
   if (focusEl) { focusEl.setAttribute('tabindex', '-1'); focusEl.focus({ preventScroll: true }); }
 }

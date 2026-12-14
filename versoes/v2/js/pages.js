@@ -192,8 +192,8 @@ Pages.inicio = {
 
       <section class="stats" aria-label="Resumo">
         ${statCard('blue', 'Nível', 'bars', L.n, `${L.xp} de ${L.need} XP`, { count: L.n, live: 'lvl', lives: 'xp', mini: L.pct })}
-        ${statCard('green', 'Taxa de acerto', 'check', '85%', '437 acertos em 515 questões', { count: 85, suffix: '%' })}
-        ${statCard('purple', 'Questões feitas', 'list', '515', '312 UFRGS&nbsp; / &nbsp;203 PUCRS', { count: 515 })}
+        ${(p => statCard('green', 'Taxa de acerto', 'check', pct(p.rate) + '%', perfSub(p), { count: pct(p.rate), suffix: '%' })
+          + statCard('purple', 'Questões feitas', 'list', p.done, `${p.ufrgsDone} UFRGS&nbsp; / &nbsp;${p.pucrsDone} PUCRS`, { count: p.done }))(Perf.perf('all'))}
         ${statCard('orange', 'Sequência', 'flame', `${S.streak} dias`, `Recorde pessoal · estuda hoje pra manter`, { count: S.streak, suffix: ' dias' })}
       </section>
 
@@ -243,7 +243,7 @@ const LADDER = [['Aurora', '1 a 9', 'sun', 'orange'], ['Cometa', '10 a 19', 'com
 Pages.perfil = {
   title: 'Marco Antonio — Zênite',
   html: () => {
-    const L = Store.level(), S = Store.state;
+    const L = Store.level(), S = Store.state, PF = Perf.perf('all');
     const badge = b => {
       const unlocked = S.badges.includes(b.id);
       let have = b.have || 0;
@@ -290,12 +290,12 @@ Pages.perfil = {
               <h2 class="h2 serif" data-a>Questões feitas</h2>
               <div class="donut-wrap" data-a>
                 <div class="donut">
-                  <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bad" cx="100" cy="100" r="86"/><circle class="val" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="85 100" data-donut/></svg>
-                  <b><span data-count="515">515</span><small>questões</small></b>
+                  <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bad" cx="100" cy="100" r="86"${PF.done ? '' : ' style="stroke:var(--field)"'}/><circle class="val" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="${pct(PF.rate)} 100" data-donut/></svg>
+                  <b><span data-count="${PF.done}">${PF.done}</span><small>${PF.done === 1 ? 'questão' : 'questões'}</small></b>
                 </div>
                 <ul class="legend">
-                  <li><i class="d"></i><span>Acertos</span><em>437    /    85%</em></li>
-                  <li><i class="d b"></i><span>Erros</span><em>78    /    15%</em></li>
+                  <li><i class="d"></i><span>Acertos</span><em>${PF.right}    /    ${pct(PF.rate)}%</em></li>
+                  <li><i class="d b"></i><span>Erros</span><em>${PF.wrong}    /    ${PF.done ? 100 - pct(PF.rate) : 0}%</em></li>
                 </ul>
               </div>
             </div>
@@ -355,31 +355,79 @@ Pages.perfil = {
     });
     ctx.tabs(root.querySelector('.tabs'), root.querySelectorAll('.tab-panel'));
     const donut = root.querySelector('[data-donut]');
-    ctx.onEnter(donut, () => gsap.fromTo(donut, { strokeDasharray: '0 100' }, { strokeDasharray: '85 100', duration: 1.8, ease: 'expo.out' }));
+    ctx.onEnter(donut, () => gsap.fromTo(donut, { strokeDasharray: '0 100' }, { strokeDasharray: donut.getAttribute('stroke-dasharray'), duration: 1.8, ease: 'expo.out' }));
   },
 };
 
+/* ── real performance, from the answers saved in Store ── */
+const TONES = ['blue', 'green', 'purple', 'teal', 'orange', 'red'];
+const slug = s => norm(s).replace(/[^a-z]/g, '');
+const Perf = {
+  perf(v) {                       /* v: 'all' | 'ufrgs' | 'pucrs' */
+    const A = Store.state.answers;
+    const qs = BANK.questoes.filter(q => A[q.id] !== undefined && (v === 'all' || q.vest.toLowerCase() === v));
+    const rate = (r, d) => d ? r / d : 0;
+    const subjects = MAT_ORDER.filter(m => BANK.questoes.some(q => q.materia === m)).map((m, i) => {
+      const mq = qs.filter(q => q.materia === m);
+      const topics = [...new Set(mq.map(q => q.conteudo))].map(c => {
+        const tq = mq.filter(q => q.conteudo === c), right = tq.filter(q => Store.isRight(q, A[q.id])).length;
+        return { name: c, subject: m, done: tq.length, right, wrong: tq.length - right, rate: rate(right, tq.length) };
+      });
+      const right = topics.reduce((a, t) => a + t.right, 0);
+      return { id: slug(m), name: m, tone: TONES[i % TONES.length], topics, done: mq.length, right, wrong: mq.length - right, rate: rate(right, mq.length) };
+    });
+    const done = qs.length, right = qs.filter(q => Store.isRight(q, A[q.id])).length;
+    const seen = subjects.filter(s => s.done);
+    const byRate = seen.slice().sort((a, b) => b.rate - a.rate || b.done - a.done);
+    return {
+      v, subjects, done, right, wrong: done - right, rate: rate(right, done),
+      ufrgsDone: qs.filter(q => q.vest === 'UFRGS').length, pucrsDone: qs.filter(q => q.vest === 'PUCRS').length,
+      best: byRate[0] || null, worst: byRate.length > 1 ? byRate[byRate.length - 1] : null,
+      worstTopics: subjects.flatMap(s => s.topics).filter(t => t.wrong > 0).sort((a, b) => b.wrong - a.wrong || a.rate - b.rate),
+    };
+  },
+  pairs() {
+    const a = Perf.perf('ufrgs'), b = Perf.perf('pucrs');
+    return a.subjects.map((s, i) => ({ name: s.name, tone: s.tone, u: s.rate, p: b.subjects[i].rate, du: s.done, dp: b.subjects[i].done })).filter(x => x.du || x.dp);
+  },
+  /* accuracy of everything answered up to each of the last 13 days; null before the first answer */
+  series(v) {
+    const D = Store.state.days || {}, keys = Object.keys(D).sort();
+    const pick = d => v === 'all' ? [d.ufrgs[0] + d.pucrs[0], d.ufrgs[1] + d.pucrs[1]] : d[v];
+    return lastKeys.map(k => {
+      let n = 0, r = 0;
+      keys.forEach(x => { if (x <= k) { const [a, b] = pick(D[x]); n += a; r += b; } });
+      return n ? Math.round(r / n * 100) : null;
+    });
+  },
+};
+const lastKeys = (() => { const out = []; for (let i = 12; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); out.push(Store.dayKey(d)); } return out; })();
+const perfSub = p => p.done ? `${p.right} acertos em ${p.done} ${p.done === 1 ? 'questão' : 'questões'}` : 'Nenhuma questão respondida ainda';
+
 /* ═════════════════════════ Desempenho ═════════════════════════ */
 const lastDays = (() => { const out = []; for (let i = 12; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); out.push(d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })); } return out; })();
-const CH = { W: 600, H: 250, x0: 46, x1: 590, yTop: 14, yBot: 212, lo: 70, hi: 90 };
+const CH = { W: 600, H: 250, x0: 46, x1: 590, yTop: 14, yBot: 212, lo: 0, hi: 100 };
 
 function lineChart(series) {
   const { W, H, x0, x1, yTop, yBot, lo, hi } = CH;
   const ys = v => yBot - (v - lo) / (hi - lo) * (yBot - yTop);
   const xs = i => x0 + (x1 - x0) * i / (series.length - 1);
-  const pts = series.map((v, i) => [xs(i), ys(v)]);
-  const path = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
-  const area = path + ` L${x1} ${yBot} L${x0} ${yBot} Z`;
+  const f = series.findIndex(v => v !== null);
+  const pts = series.map((v, i) => [xs(i), ys(v === null ? (f < 0 ? 0 : series[f]) : v)]);
+  const live = f < 0 ? [] : pts.slice(f);
+  const path = live.length ? 'M' + live.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') : '';
+  const area = path ? path + ` L${x1} ${yBot} L${live[0][0].toFixed(1)} ${yBot} Z` : '';
   return `
-  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Taxa de acerto: ${series[0]}% no começo do período, ${series[series.length - 1]}% agora">
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${f < 0 ? 'Ainda sem respostas no período' : `Taxa de acerto: ${series[series.length - 1]}% agora`}">
     <defs><linearGradient id="perfFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".16"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>
-    <g class="grid">${[90, 85, 80, 75, 70].map(v => `<line x1="${x0}" x2="${x1}" y1="${ys(v)}" y2="${ys(v)}"/><text class="ylab" x="0" y="${ys(v) + 4}">${v}%</text>`).join('')}</g>
+    <g class="grid">${[100, 75, 50, 25, 0].map(v => `<line x1="${x0}" x2="${x1}" y1="${ys(v)}" y2="${ys(v)}"/><text class="ylab" x="0" y="${ys(v) + 4}">${v}%</text>`).join('')}</g>
     ${lastDays.map((l, i) => i % 2 ? '' : `<text class="xlab" x="${xs(i)}" y="${H - 4}" text-anchor="middle">${l}</text>`).join('')}
     <line class="goal" x1="${x0}" x2="${x1}" y1="${ys(85)}" y2="${ys(85)}"/>
     <text class="goal-lab" x="${x1}" y="${ys(85) - 14}">Meta 85%</text>
     <path class="area" d="${area}"/>
     <path class="line" d="${path}" pathLength="1"/>
-    ${pts.map((p, i) => `<circle class="${i === pts.length - 1 ? 'end' : 'pt'}" cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 5.5 : 3}"/>`).join('')}
+    ${pts.map((p, i) => `<circle class="${i === pts.length - 1 ? 'end' : 'pt'}"${series[i] === null ? ' style="display:none"' : ''} cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 5.5 : 3}"/>`).join('')}
+    ${f < 0 ? `<text class="empty-lab" x="${(x0 + x1) / 2}" y="${(yTop + yBot) / 2}" text-anchor="middle">Responde algumas questões pra ver a evolução</text>` : ''}
     <line class="hover-line" x1="0" x2="0" y1="${yTop}" y2="${yBot}"/>
   </svg>`;
 }
@@ -390,7 +438,7 @@ function subjTable(p) {
     <span class="num r">${s.done}</span><span class="num r">${s.right}</span><span class="num r${s.wrong ? ' bad' : ''}">${s.wrong}</span>
     <span class="st-rate">${bar(s.rate, 't-' + s.tone)}<span>${pct(s.rate)}%</span></span>`;
   return p.subjects.map(s => `
-    <div class="st-subj t-${s.tone}" data-subj="${s.id}">
+    <div class="st-subj t-${s.tone}${s.done ? '' : ' empty'}" data-subj="${s.id}">
       <button class="st-main st-row" aria-expanded="false">${row(s, 'main')}<span class="st-chev">${CHEV}</span></button>
       <div class="st-topics" hidden><div class="st-topics-in">
         ${s.topics.slice().sort((a, b) => b.done - a.done).map(t => `<div class="st-topic st-row">${row(t, 'sub')}<span></span></div>`).join('')}
@@ -400,6 +448,7 @@ function subjTable(p) {
 
 function topicsList(p) {
   const tones = ['red', 'orange', 'purple', 'blue', 'teal', 'green'];
+  if (!p.worstTopics.length) return `<li class="topics-empty">${p.done ? 'Nenhum erro até agora.' : 'Os tópicos aparecem quando tu errar alguma questão.'}</li>`;
   return p.worstTopics.slice(0, 6).map((t, i) => `<li class="t-${tones[i]}"><span class="n">0${i + 1}</span><b>${t.name}<small>${t.subject}</small></b><em>${t.wrong} erros<small>de ${t.done} feitas</small></em></li>`).join('');
 }
 
@@ -410,9 +459,10 @@ function pairsHTML(list) {
 Pages.desempenho = {
   title: 'Desempenho — Zênite',
   html: () => {
-    const p = D.perf('all');
-    const pr = D.pairs();
-    const gap = pr.slice().sort((a, b) => (b.u - b.p) - (a.u - a.p))[0];
+    const p = Perf.perf('all');
+    const pr = Perf.pairs();
+    const both = pr.filter(x => x.du && x.dp);
+    const gap = both.slice().sort((a, b) => Math.abs(b.u - b.p) - Math.abs(a.u - a.p))[0];
     return `
   <div class="page perf">
     ${appHeader('desempenho')}
@@ -429,10 +479,10 @@ Pages.desempenho = {
       </section>
 
       <section class="stats" aria-label="Resumo do período">
-        ${statCard('green', 'Taxa de acerto', 'check', pct(p.rate) + '%', 'Subiu 3 pontos percentuais', { count: pct(p.rate), suffix: '%', k: 'rate', ks: 'delta' })}
+        ${statCard('green', 'Taxa de acerto', 'check', pct(p.rate) + '%', perfSub(p), { count: pct(p.rate), suffix: '%', k: 'rate', ks: 'delta' })}
         ${statCard('blue', 'Questões no período', 'bars', p.done, `${p.ufrgsDone} UFRGS&nbsp; / &nbsp;${p.pucrsDone} PUCRS`, { count: p.done, k: 'done', ks: 'sub' })}
-        ${statCard('purple', 'Melhor área', 'list', p.best.name, `${pct(p.best.rate)}% de acerto`, { word: 1, k: 'best', ks: 'bestv' })}
-        ${statCard('orange', 'Ponto de atenção', 'medal', p.worst.name, `${pct(p.worst.rate)}% de acerto`, { word: 1, k: 'worst', ks: 'worstv' })}
+        ${statCard('purple', 'Melhor área', 'list', p.best ? p.best.name : '—', p.best ? `${pct(p.best.rate)}% de acerto` : 'Aparece depois das primeiras questões', { word: 1, k: 'best', ks: 'bestv' })}
+        ${statCard('orange', 'Ponto de atenção', 'medal', p.worst ? p.worst.name : '—', p.worst ? `${pct(p.worst.rate)}% de acerto` : 'Aparece com duas matérias ou mais', { word: 1, k: 'worst', ks: 'worstv' })}
       </section>
 
       <section class="grid2">
@@ -442,7 +492,7 @@ Pages.desempenho = {
         </div>
         <div class="card">
           <h2 class="h2 serif" data-a>Evolução da taxa de acerto</h2>
-          <div class="chart" data-a data-k="chart">${lineChart(D.SERIES.all)}<div class="chart-tip"></div></div>
+          <div class="chart" data-a data-k="chart">${lineChart(Perf.series('all'))}<div class="chart-tip"></div></div>
         </div>
       </section>
 
@@ -463,8 +513,8 @@ Pages.desempenho = {
         </div>
         <div class="card">
           <div class="card-h" data-a><h2 class="h2 serif">UFRGS e PUCRS</h2><div class="pair-legend"><span><i></i>UFRGS</span><span><i class="p"></i>PUCRS</span></div></div>
-          <div class="pairs">${pairsHTML(pr)}</div>
-          <p class="note" data-a>A maior diferença está em ${gap.name}. Na PUCRS, são ${pct(gap.u) - pct(gap.p)} pontos a menos.</p>
+          <div class="pairs">${pr.length ? pairsHTML(pr) : ''}</div>
+          <p class="note" data-a>${gap && pct(gap.u) !== pct(gap.p) ? `A maior diferença está em ${gap.name}: ${pct(gap.u)}% na UFRGS e ${pct(gap.p)}% na PUCRS.` : 'Responde questões das duas provas pra comparar as matérias.'}</p>
         </div>
       </section>
     </main>
@@ -475,7 +525,7 @@ Pages.desempenho = {
     const st = { v: 'all' };
     const $ = k => root.querySelector(`[data-k="${k}"]`);
     const chartBox = $('chart');
-    const series = () => D.SERIES[st.v];
+    const series = () => Perf.series(st.v);
 
     /* chart: draw, hover, morph */
     ctx.onEnter(chartBox, () => {
@@ -490,6 +540,7 @@ Pages.desempenho = {
       const vx = (e.clientX - r.left) / r.width * CH.W;
       const s = series(), n = s.length;
       const i = Math.max(0, Math.min(n - 1, Math.round((vx - CH.x0) / (CH.x1 - CH.x0) * (n - 1))));
+      if (s[i] === null) return;
       const pts = svg.querySelectorAll('.pt, .end'), pt = pts[i];
       const cx = +pt.getAttribute('cx'), cy = +pt.getAttribute('cy');
       const hl = svg.querySelector('.hover-line');
@@ -507,12 +558,8 @@ Pages.desempenho = {
     });
     const morph = () => {
       const tmp = document.createElement('div'); tmp.innerHTML = lineChart(series());
-      const n = tmp.querySelector('svg'), o = chartBox.querySelector('svg');
-      const dur = { duration: 1.1, ease: 'expo.inOut' };
-      gsap.to(o.querySelector('.line'), { attr: { d: n.querySelector('.line').getAttribute('d') }, ...dur });
-      gsap.to(o.querySelector('.area'), { attr: { d: n.querySelector('.area').getAttribute('d') }, ...dur });
-      const op = o.querySelectorAll('.pt, .end'), np = n.querySelectorAll('.pt, .end');
-      op.forEach((c, i) => gsap.to(c, { attr: { cy: np[i].getAttribute('cy') }, ...dur, delay: i * .015 }));
+      chartBox.querySelector('svg').replaceWith(tmp.querySelector('svg'));
+      gsap.fromTo(chartBox.querySelector('.line'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power3.inOut' });
     };
 
     /* subject table: open and close */
@@ -532,8 +579,8 @@ Pages.desempenho = {
         gsap.to(box, { height: 0, duration: .5, ease: 'expo.inOut', onComplete() { box.hidden = true; gsap.set(box, { clearProps: 'height' }); ctx.refresh(); } });
       }
     };
-    ctx.on(subjBox, 'click', e => { const b = e.target.closest('.st-main'); if (b) toggle(b.parentElement); });
-    const openFirst = () => { const first = subjBox.querySelector('[data-subj="bio"]'); if (first && !first.classList.contains('open')) toggle(first); };
+    ctx.on(subjBox, 'click', e => { const b = e.target.closest('.st-main'); if (b && !b.parentElement.classList.contains('empty')) toggle(b.parentElement); });
+    const openFirst = () => { const first = subjBox.querySelector('[data-subj]:not(.empty)'); if (first && !first.classList.contains('open')) toggle(first); };
     ctx.onEnter(subjBox, () => setTimeout(openFirst, 500));
 
     /* filters */
@@ -546,14 +593,15 @@ Pages.desempenho = {
     });
 
     function update() {
-      const p = D.perf(st.v);
+      const p = Perf.perf(st.v);
       ctx.countFromTo($('rate'), pct(p.rate), '%');
       ctx.countFromTo($('done'), p.done, '');
-      ctx.swapText($('delta'), { all: 'Subiu 3 pontos percentuais', ufrgs: 'Subiu 4 pontos percentuais', pucrs: 'Subiu 2 pontos percentuais' }[st.v]);
+      ctx.swapText($('delta'), perfSub(p));
       ctx.swapText($('sub'), st.v === 'all' ? `${p.ufrgsDone} UFRGS&nbsp; / &nbsp;${p.pucrsDone} PUCRS` : st.v === 'ufrgs' ? 'Só provas da UFRGS' : 'Só provas da PUCRS');
-      ctx.swapText($('best'), p.best.name);
-      ctx.swapText($('bestv'), `${pct(p.best.rate)}% de acerto`);
-      ctx.swapText($('worstv'), `${pct(p.worst.rate)}% de acerto`);
+      ctx.swapText($('best'), p.best ? p.best.name : '—');
+      ctx.swapText($('bestv'), p.best ? `${pct(p.best.rate)}% de acerto` : 'Aparece depois das primeiras questões');
+      ctx.swapText($('worst'), p.worst ? p.worst.name : '—');
+      ctx.swapText($('worstv'), p.worst ? `${pct(p.worst.rate)}% de acerto` : 'Aparece com duas matérias ou mais');
       /* area bars: retarget and reorder by rate (FLIP) */
       const box = $('areas');
       const rows = new Map([...box.children].map(r => [r.dataset.id, r]));
@@ -566,22 +614,10 @@ Pages.desempenho = {
       });
       rows.forEach((r, k) => { const dy = first.get(k) - r.getBoundingClientRect().top; if (dy) gsap.fromTo(r, { y: dy }, { y: 0, duration: .9, ease: 'expo.out' }); });
       morph();
-      /* subject table: keep open rows open, update every number */
-      p.subjects.forEach(s => {
-        const el = subjBox.querySelector(`[data-subj="${s.id}"]`);
-        const nums = el.querySelectorAll('.st-main .num');
-        ctx.countFromTo(nums[0], s.done, ''); ctx.countFromTo(nums[1], s.right, ''); ctx.countFromTo(nums[2], s.wrong, '');
-        gsap.to(el.querySelector('.st-main .bar>i'), { '--v': s.rate, duration: 1, ease: 'expo.out' });
-        ctx.countFromTo(el.querySelector('.st-main .st-rate>span'), pct(s.rate), '%');
-        const sorted = s.topics.slice().sort((a, b) => b.done - a.done);
-        el.querySelectorAll('.st-topic').forEach((row, i) => {
-          const t = sorted.find(x => x.name === row.querySelector('.nm').textContent) || sorted[i];
-          const n = row.querySelectorAll('.num');
-          n[0].textContent = t.done; n[1].textContent = t.right; n[2].textContent = t.wrong; n[2].classList.toggle('bad', t.wrong > 0);
-          gsap.to(row.querySelector('.bar>i'), { '--v': t.rate, duration: 1, ease: 'expo.out' });
-          row.querySelector('.st-rate>span').textContent = pct(t.rate) + '%';
-        });
-      });
+      /* subject table: rebuilt, keeping open rows open */
+      const open = [...subjBox.querySelectorAll('.st-subj.open')].map(el => el.dataset.subj);
+      subjBox.innerHTML = subjTable(p);
+      open.forEach(id => { const el = subjBox.querySelector(`[data-subj="${id}"]`); if (el && !el.classList.contains('empty')) toggle(el); });
       ctx.swapText($('foot'), `<b>${p.done}</b> feitas · <b>${p.right}</b> acertos · <b>${p.wrong}</b> erros`);
       /* worst topics */
       const tl = $('topics');
