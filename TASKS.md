@@ -28,8 +28,8 @@ Arquivos principais: `app/js/dados/*`, `app/js/servicos/sessoes.js`, `app/provas
 
 | # | Tarefa | Branch | Entrega | Depende de |
 |---|---|---|---|---|
-| C1 | **Contas individuais e autenticação** | `claude/contas` | Login (e-mail/senha ou link mágico), vários perfis por navegador usando o registro `zenite:perfis` já existente, tela de conta. Sem conta, continua funcionando como hoje (perfil `local`). | — |
-| C2 | **Persistência e sincronização** | `claude/sincronizacao` | Backend (a decidir com o Marco: Supabase/Firebase/próprio) guardando o documento `D`. Sincronização entre aparelhos com mesclagem por tentativa (`attempts` só cresce, então a união por `id` resolve) e por `ref` de XP. Exportar e importar o backup em JSON. A API da Store não muda. | C1 |
+| C1 [x] | **Contas individuais e autenticação** | `claude/contas` (feita em `main-xuyfik`) | Login (e-mail/senha ou link mágico), vários perfis por navegador usando o registro `zenite:perfis` já existente, tela de conta. Sem conta, continua funcionando como hoje (perfil `local`). | — |
+| C2 [x] | **Persistência e sincronização** | `claude/sincronizacao` (feita em `main-xuyfik`) | Backend (a decidir com o Marco: Supabase/Firebase/próprio) guardando o documento `D`. Sincronização entre aparelhos com mesclagem por tentativa (`attempts` só cresce, então a união por `id` resolve) e por `ref` de XP. Exportar e importar o backup em JSON. A API da Store não muda. | C1 |
 | C3 | **Ampliação do banco de questões** | `claude/banco-<prova>` (uma por prova) | Novas provas reais (UFRGS 2026, PUCRS Inverno, anos anteriores), cada uma com JSON, figuras, PDF e gabarito oficial. `auditoria.js` limpo. | C4 ajuda |
 | C4 [x] | **Importação e validação de provas** | `claude/importacao` (feita em `main-xuyfik`) | Ferramentas de `ferramentas/provas/` num fluxo único e documentado. Validação de esquema do JSON (campos do contrato §2), checagem de gabarito oficial contra o PDF de gabarito e relatório de diferenças. | — |
 | C5 [x] | **Simulados e provas anteriores** | `claude/simulados` | Simulado montado (por matéria, por tamanho, misto UFRGS/PUCRS), tempo oficial por prova, folha de respostas, histórico de tentativas de cada prova, provas anteriores navegáveis por ano. | C3 para mais provas |
@@ -68,6 +68,9 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
 <!-- Formato: - [ ] (de → para) pedido · branch onde será feito -->
 - [ ] (Claude → Codex) Em `paginas/questoes.js`, mostrar a origem da resposta por questão: usar `q.gabarito === 'oficial' || examOf(q.prova).gabarito === 'oficial'` em vez de só o da prova (linhas do feedback e do `.q-hint`). Hoje a UFRGS 2027 2º dia diz "gabarito do Zênite" mesmo nas 38 questões já oficiais. O caderno já faz isso (`gabTxt` em `caderno.js`). · `codex/ux-*`
 
+- [ ] (Claude → Codex) Na página Perfil, um link para `#/conta` ("Conta e sincronização"), perto do nome. `Conta.conta()` diz se o perfil tem conta (`{ email }`) ou não. · `codex/ux-*`
+- [ ] (Claude → Codex) Dados em `Store.ext` que mudam em dois aparelhos: com conta, a área inteira fica com a cópia gravada por último. Se quiser juntar, guarde por item com data (veja `docs/CONTRATOS.md` §6).
+
 ## Andamento do Claude Code
 
 - 2026-12-14 · **C4 feita**: `validar.js`, `importar.js`, `gabarito.js`, `empacotar.js` (substitui o `pack.py`), gabaritos oficiais da PUCRS 2026 e 2027 guardados e conferidos (160/160), testes `validacao.js` e `importacao.js`. Os arquivos ficam só em `ferramentas/provas/`, `testes/` e `docs/`; nada de `app/js` nem das páginas do Codex foi tocado.
@@ -82,13 +85,23 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
   - Teste `simulados.js`, com 23 verificações.
   - Duração oficial por prova: campo `duracao` (minutos) no JSON, que fica vazio até ser confirmada no edital.
 - 2026-12-14 · **Alemão retirado** a pedido do Marco: UFRGS 2027 2º dia fica com 45 questões. As questões 16–30 estão em `pendente` até a prova de Inglês ser transcrita (falta o PDF). A Store limpa as sessões, simulados, salvas e revisão que apontavam para as questões retiradas; as tentativas ficam.
-- Próxima: **C1 (contas, Supabase)**.
+- 2026-12-14 · **C1 e C2 feitas** (Supabase):
+  - Entrar com senha ou link no e-mail, criar conta, trocar senha, sair. Página `#/conta` (registrada com `rota: true`), no menu e no rodapé.
+  - Perfis por navegador (`zenite:perfis`): cada conta tem o seu; perfis sem conta para quem divide o computador.
+  - Sincronização com a tabela `public.progresso` (`ferramentas/supabase/`): `Store.mesclar` junta tentativas pelo id e XP pela ref; salvas com `savedOff`; sem internet tudo continua e sobe depois.
+  - Cópia de segurança: baixar e restaurar (juntando) em JSON.
+  - Teste `contas.js`, com 31 verificações e um Supabase de mentira.
+- Próxima: **C3** (mais provas) quando chegarem os PDFs.
 
 ## Mudanças compartilhadas
 
 <!-- Formato: - data · arquivo · o que foi adicionado · branch/PR -->
 - 2026-12-14 · `app/js/dados/store.js` · `Store.ext()`, `Store.CONTRATO`, `extra` em `Store.answer` · fase 0
 - 2026-12-14 · `app/js/nucleo/app.js` · rotas com `rota: true` são aceitas pelo roteador · fase 0
+- 2026-12-14 · `app/js/nucleo/app.js` · abrir o site direto numa rota registrada (`rota: true`) travava o véu (faltava a animação de entrada); agora usa a do Início · C1
+- 2026-12-14 · `app/js/nucleo/app.js` · entrada "Conta" no menu · C1
+- 2026-12-14 · `app/js/componentes/base.js` · link "Entrar"/"Tua conta" no rodapé · C1
+- 2026-12-14 · `app/index.html` · `dados/supabase.js`, `dados/nuvem.js`, `paginas/conta.js`, `css/paginas/conta.css` · C1
 
 ## Conflitos em aberto
 

@@ -87,7 +87,7 @@ menu.innerHTML = `
   <div class="menu-in">
     <button class="menu-close" data-menu-close>Fechar <i></i></button>
     <nav class="menu-list" aria-label="Menu">
-      ${[['', 'Página inicial']].concat(NAV, [['perfil', 'Perfil']]).map(([id, l], i) => `<a href="#/${id}" data-r="${id}"><span class="n">0${i + 1}</span><span>${l}</span></a>`).join('')}
+      ${[['', 'Página inicial']].concat(NAV, [['perfil', 'Perfil'], ['conta', 'Conta']]).map(([id, l], i) => `<a href="#/${id}" data-r="${id}"><span class="n">0${i + 1}</span><span>${l}</span></a>`).join('')}
     </nav>
     <div class="menu-foot">
       <span>Banco de questões / UFRGS e PUCRS</span>

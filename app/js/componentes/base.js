@@ -85,7 +85,7 @@ function appHeader(active) {
 const appFoot = () => `
   <footer class="a-foot"><div class="wrap">
     <a href="#/" class="serif foot-logo">Zênite</a>
-    <span>Banco de questões<i>/</i>UFRGS e PUCRS</span>
+    <span>Banco de questões<i>/</i>UFRGS e PUCRS<i>/</i><a href="#/conta" class="foot-conta">${window.Conta && window.Conta.conta() ? 'Tua conta' : 'Entrar'}</a></span>
   </div></footer>`;
 
 const statCard = (tone, k, icon, v, s, o = {}) => `

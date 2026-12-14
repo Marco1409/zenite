@@ -30,7 +30,7 @@ Ordem de carga (em `app/index.html`):
 ```
 vendor (gsap, ScrollTrigger, SplitText, lenis)
 → js/efeitos/tear.js
-→ provas/banco.js → js/dados/catalogo.js → js/dados/store.js
+→ provas/banco.js → js/dados/catalogo.js → js/dados/supabase.js → js/dados/store.js → js/dados/nuvem.js
 → js/componentes/base.js
 → js/servicos/sessoes.js → js/servicos/desempenho.js
 → js/paginas/*.js
@@ -76,11 +76,13 @@ zenite/
 │   └── js/
 │       ├── efeitos/tear.js         papel rasgado (canvas)
 │       ├── dados/catalogo.js       conteúdos canônicos, contagens e auditoria do banco
+│       ├── dados/supabase.js       contas (Supabase Auth) e a tabela progresso, sem biblioteca
 │       ├── dados/store.js          dados do aluno: tentativas, sessões, XP, tempo, simulados, revisão
+│       ├── dados/nuvem.js          sincronização com a nuvem quando o perfil tem conta
 │       ├── componentes/base.js     ícones, cabeçalho, rodapé, cartões, barras, textos de questão, utilitários
 │       ├── servicos/sessoes.js     sessões de estudo e recomendação
 │       ├── servicos/desempenho.js  períodos e cálculo de desempenho
-│       ├── paginas/                landing, inicio, perfil, desempenho, questoes, provas, simulados, caderno, revisao
+│       ├── paginas/                landing, inicio, perfil, desempenho, questoes, provas, simulados, caderno, revisao, conta
 │       └── nucleo/app.js           roteador, tema, menu, recompensas, inicialização
 ├── docs/
 │   ├── CONTRATOS.md          ★ contratos de dados e donos dos arquivos
@@ -88,6 +90,7 @@ zenite/
 │   └── PLANO-v2.md
 ├── testes/                   servidor local + testes (Node)
 ├── ferramentas/provas/       pipeline PDF → JSON → banco.js (Python); veja LEIAME.md
+├── ferramentas/supabase/     esquema do banco na nuvem (contas); veja LEIAME.md
 ├── referencias/              telas de referência do design
 └── versoes/                  CÓPIAS CONGELADAS (v0, v1, v2). Não edite.
 ```
@@ -106,7 +109,7 @@ zenite/
 cd testes
 npm install                 # só na primeira vez
 npx playwright install chromium   # só na primeira vez
-npm test                    # tudo: módulos → validação → banco → importação → contratos → fluxos → responsivo (~4 min)
+npm test                    # tudo: módulos → validação → banco → importação → contratos → navegação → simulados → contas → fluxos → responsivo (~6 min)
 npm run rapido              # módulos, banco e ferramentas, sem navegador (~3 s)
 ```
 
@@ -117,6 +120,7 @@ npm run rapido              # módulos, banco e ferramentas, sem navegador (~3 s
 | `auditoria.js` | banco sem ids repetidos, duplicatas, gabarito inválido, texto de apoio ou imagem faltando, lacuna na numeração |
 | `importacao.js` | as ferramentas de `ferramentas/provas/` pegam cada tipo de erro e nunca deixam o banco pela metade (roda numa cópia) |
 | `contratos.js` | `Store.ext`, `extra` nas tentativas e rotas com `rota: true` (docs/CONTRATOS.md §5) |
+| `contas.js` | 31 verificações com um Supabase de mentira: entrar, link do e-mail, dois aparelhos juntando sem duplicar XP, salvas, sem conexão, sair, perfis, cópia de segurança |
 | `fluxos.js` | 59 verificações: usuário novo, sessões, retomada, provas, simulados, revisão, desempenho, XP sem duplicar, migração do formato antigo, duas abas, inatividade |
 | `responsivo.js` | nenhuma página rola na horizontal em iPhone 13, iPad e desktop 1440; sem erros no console |
 

@@ -13,6 +13,7 @@
     "contratos": "node contratos.js",
     "navegacao": "node navegacao.js",
     "simulados": "node simulados.js",
+    "contas": "node contas.js",
     "fluxos": "node fluxos.js",
     "responsivo": "node responsivo.js",
     "instalar-navegador": "playwright install chromium"

@@ -11,6 +11,7 @@ Este documento é a fronteira entre o trabalho do **Claude Code** e do **Codex**
 |---|---|---|---|
 | Banco de questões | `app/provas/**`, `ferramentas/provas/**` | Claude | ler `window.ZBank` |
 | Catálogo e auditoria | `app/js/dados/catalogo.js` | Claude | ler `ZBank.info` |
+| Contas e nuvem | `app/js/dados/{supabase,nuvem}.js`, `app/js/paginas/conta.js`, `app/css/paginas/conta.css`, `ferramentas/supabase/**` | Claude | ler `Conta.conta()`, `Nuvem.estado` |
 | Dados do aluno | `app/js/dados/store.js` | Claude | usar a API pública (§4) e a sua área `Store.ext` (§5) |
 | Sessões de estudo | `app/js/servicos/sessoes.js` | Claude | chamar `Sess.*`, `startSession`, `recommend` |
 | Provas e simulados | `app/js/paginas/provas.js`, `simulados.js`, `caderno.js` | Claude | ler |
@@ -74,6 +75,8 @@ Regras:
 | `zenite:v3:<perfil>` | o documento `D` abaixo |
 | `zenite-v2` | formato antigo; migrado uma vez e **mantido como cópia de segurança** |
 | `zenite:relogio` | trava de qual aba está contando o tempo de estudo |
+| `zenite:conta:<perfil>` | sessão do Supabase do perfil com conta (tokens) |
+| `zenite:conta:pendente`, `zenite:conta:pendente:pedido` | progresso de outro perfil a juntar quando a conta entrar |
 | `zenite-theme` | tema claro/escuro (de `nucleo/app.js`) |
 
 ```js
@@ -83,7 +86,8 @@ D = {
   sessions: { <sid>: Sessao }, activeSid,
   xp: [{ at, day, amount, reason, ref, rule }],   // ref única: o mesmo XP nunca é pago duas vezes
   study: { 'AAAA-MM-DD': segundos },
-  saved: { <qid>: <ms> },
+  saved: { <qid>: <ms> }, savedOff: { <qid>: <ms> },   // savedOff: quando tirou dos salvos (para a sincronização)
+  mod: <ms>,                        // última gravação (a Store marca sozinha)
   sims: { <provaId | 'm:…'>: Simulado },
   simId, lang: 'es' | 'en' | 'de',
   srs: { <qid>: { box: 0..5, due: 'AAAA-MM-DD', erros } },   // caixas de [0,1,3,7,14,30] dias
@@ -132,7 +136,8 @@ Só o que está aqui é estável. O resto pode mudar sem aviso.
 - **Análise:** `Store.query({ from, to, vest, mat })` devolve tentativas; `Store.analyze(lista)` devolve `{ attempts, unique, first, right, wrong, rate, redo, redoRight, redoRate, laterRight, avgMs, byVest, byMat, byCont, byDay, … }`; `Store.reviewItems()`, `Store.week()`, `Store.badges()`, `Store.missions()`.
 - **Escrita:** `Store.answer(q, pick, { sid, extra })` é **o único jeito de registrar uma resposta**. Também: `openSession`, `patchSession`, `closeSession`, `toggleSaved`, `setLang`, `setSim`, `mark`, `finishSim`, `resetSim`, `createSim({ titulo, sub, qids, limite, criterio })`, `removeSim(id)`, `setSimLimit(id, s)`.
 - **Simulados:** `Store.simQs(id)` (questões, de prova ou montado), `Store.simInfo(id)`, `Store.simHist(id)` (todas as entregas). Montado só rende o XP de simulado com `Store.SIM_MIN_XP` (20) questões ou mais, e nunca o de prova.
-- **Eventos:** `Store.on(fn)` recebe `{ type }` com `type` em `answer`, `session`, `streak`, `award`, `tick`, `idle`, `day`, `sync`, `storage`, `clock`. Devolve a função que cancela.
+- **Perfil e cópias:** `Store.pid`, `Store.profile()`, `Store.setProfile({ nome, curso })`, `Store.exportar()` (cópia do documento), `Store.mesclar(doc)` (junta outra cópia: tentativas pelo id, XP pela ref, estudo pelo maior do dia, salvas pela marca mais recente, sessões pela mais atualizada, simulados pela entrega mais nova com o histórico das duas, `ext` da cópia mais nova; refaz `first`/`prev` e a revisão).
+- **Eventos:** `Store.on(fn)` recebe `{ type }` com `type` em `answer`, `session`, `streak`, `award`, `tick`, `idle`, `day`, `sync`, `storage`, `clock`, `save` (toda gravação). Devolve a função que cancela.
 - **Regras fixas de XP:** 5 por acerto, 100 por prova concluída. A sequência (streak) é mantida. Sem ranking.
 
 ## 5. Pontos de extensão (para o Codex não precisar mexer na Store)
@@ -162,7 +167,7 @@ Nomes reservados (um por funcionalidade do Codex): `caderno-erros`, `revisao-esp
 - Campos novos opcionais (como `ext`, `extra`) **não** mudam `v`: quem lê trata a ausência.
 - Nunca remova nem renomeie um campo existente sem migração.
 - `Store.CONTRATO` sobe quando a API pública da §4 muda de forma incompatível. Adição não sobe.
-- Contas e sincronização (tarefa do Claude) vão trocar *onde* `D` é salvo, não o formato. A API da §4 e `Store.ext` continuam iguais.
+- Contas e sincronização (C1/C2, feitas): o mesmo `D` vai para a tabela `public.progresso` do Supabase (`ferramentas/supabase/esquema.sql`), uma linha por aluno. A API da §4 e `Store.ext` continuam iguais. Com dois aparelhos, a área `ext` de cada funcionalidade fica inteira com a cópia gravada por último: se precisar juntar dados de aparelhos diferentes, guarde-os por item com data (ex.: `{ <qid>: { valor, em } }`).
 
 ## 7. Como mudar um arquivo compartilhado
 

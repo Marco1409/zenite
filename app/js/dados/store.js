@@ -166,10 +166,10 @@ if (!D || D.v !== 3) {
   wr(dataKey(pid), JSON.stringify(D));
 }
 ['attempts', 'xp'].forEach(k => Array.isArray(D[k]) || (D[k] = []));
-['sessions', 'study', 'saved', 'sims', 'srs', 'ext'].forEach(k => (D[k] && typeof D[k] === 'object') || (D[k] = {}));
+['sessions', 'study', 'saved', 'savedOff', 'sims', 'srs', 'ext'].forEach(k => (D[k] && typeof D[k] === 'object') || (D[k] = {}));
 
 let dirty = false;
-function persist() { dirty = false; return wr(dataKey(pid), JSON.stringify(D)); }
+function persist() { dirty = false; D.mod = Date.now(); const r = wr(dataKey(pid), JSON.stringify(D)); emit({ type: 'save' }); return r; }
 const later = () => { dirty = true; };
 addEventListener('pagehide', () => persist());
 document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) persist(); });
@@ -629,6 +629,70 @@ function podar() {
 }
 if (B().questoes.length) podar();
 
+/* ── juntar outra cópia do documento (de outro aparelho, da nuvem ou de um backup) com a daqui.
+   Nada se perde: tentativas se juntam pelo id, XP pela ref (nunca paga duas vezes), tempo de estudo
+   fica com o maior de cada dia, salvas pela marca mais recente (salvar/tirar), sessões pela mais
+   atualizada, simulados pela entrega mais nova (com o histórico das duas). A revisão é refeita a
+   partir das tentativas. Devolve o que mudou aqui. ── */
+function exportar() { return JSON.parse(JSON.stringify(D)); }
+function mesclar(R) {
+  if (!R || typeof R !== 'object' || R.v !== 3 || !Array.isArray(R.attempts)) throw new Error('Isso não é uma cópia do Zênite (formato v3).');
+  const antes = { att: D.attempts.length, xp: D.xp.length, xpTotal: X().total, sims: JSON.stringify(D.sims), ses: Object.keys(D.sessions).length, saved: JSON.stringify(D.saved), ext: JSON.stringify(D.ext) };
+  const novoR = (R.mod || 0) > (D.mod || 0);
+  /* tentativas */
+  const ids = new Set(D.attempts.map(a => a.id));
+  R.attempts.forEach(a => { if (a && a.id && a.qid && !ids.has(a.id)) { D.attempts.push(JSON.parse(JSON.stringify(a))); ids.add(a.id); } });
+  D.attempts.sort((x, y) => x.at - y.at);
+  if (D.attempts.length !== antes.att) {
+    const ult = {};
+    D.attempts.forEach(a => { const p = ult[a.qid]; a.first = !p; a.prev = p ? (p.ok ? 'acerto' : 'erro') : null; ult[a.qid] = a; });
+  }
+  /* XP: uma vez por ref, fica a mais antiga */
+  const porRef = new Map(D.xp.map(x => [x.ref, x]));
+  (R.xp || []).forEach(x => { if (!x || !x.ref) return; const t = porRef.get(x.ref); if (!t) { D.xp.push({ ...x }); porRef.set(x.ref, x); } else if (x.at < t.at) Object.assign(t, x); });
+  D.xp.sort((x, y) => x.at - y.at);
+  /* estudo */
+  Object.entries(R.study || {}).forEach(([d, sec]) => { if (typeof sec === 'number' && sec > (D.study[d] || 0)) D.study[d] = sec; });
+  /* salvas: vale a marca mais recente de cada questão */
+  if (!D.savedOff) D.savedOff = {};
+  const on = { ...D.saved }, off = { ...D.savedOff };
+  Object.entries(R.saved || {}).forEach(([q, t]) => { if ((t || 0) > (on[q] || 0)) on[q] = t; });
+  Object.entries(R.savedOff || {}).forEach(([q, t]) => { if ((t || 0) > (off[q] || 0)) off[q] = t; });
+  D.saved = {}; D.savedOff = {};
+  new Set([...Object.keys(on), ...Object.keys(off)]).forEach(q => { if ((on[q] || 0) > (off[q] || 0)) D.saved[q] = on[q]; else D.savedOff[q] = off[q]; });
+  /* sessões */
+  Object.entries(R.sessions || {}).forEach(([id, s]) => { const l = D.sessions[id]; if (!l || (s.updated || 0) > (l.updated || 0)) D.sessions[id] = JSON.parse(JSON.stringify(s)); });
+  if (!D.activeSid || !D.sessions[D.activeSid]) D.activeSid = R.activeSid && D.sessions[R.activeSid] ? R.activeSid : D.activeSid;
+  /* simulados */
+  const peso = m => [((m.hist || []).length + (m.done ? 1 : 0)), m.at || 0, Object.keys(m.marks || {}).length, m.time || 0];
+  const maior = (a, b) => { const x = peso(a), y = peso(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+  Object.entries(R.sims || {}).forEach(([id, m]) => {
+    const l = D.sims[id];
+    if (!l) { D.sims[id] = JSON.parse(JSON.stringify(m)); return; }
+    const [g, p] = maior(m, l) ? [JSON.parse(JSON.stringify(m)), l] : [l, m];
+    const hist = new Map((g.hist || []).map(h => [h.at, h]));
+    (p.hist || []).forEach(h => hist.has(h.at) || hist.set(h.at, h));
+    if (p.done && p.at && p.at !== g.at && !hist.has(p.at)) hist.set(p.at, { right: p.right, answered: p.answered, blank: p.blank, total: p.total, time: p.time, at: p.at, sid: p.sid, limite: p.limite || null, estouro: p.estouro || 0 });
+    g.hist = [...hist.values()].sort((a, b) => a.at - b.at);
+    if (p.arquivado && !g.arquivado) g.arquivado = p.arquivado;
+    D.sims[id] = g;
+  });
+  /* áreas das funcionalidades: fica a da cópia mais nova */
+  Object.entries(R.ext || {}).forEach(([k, v]) => { if (!(k in D.ext) || novoR) D.ext[k] = JSON.parse(JSON.stringify(v)); });
+  if (!D.legado && R.legado) D.legado = R.legado;
+  if (R.criado && R.criado < D.criado) D.criado = R.criado;
+  /* revisão refeita a partir de todas as tentativas */
+  D.srs = {};
+  D.attempts.forEach(a => { if (byId(a.qid)) srs(a); });
+  touch();
+  regrade();
+  if (B().questoes.length) podar();
+  const r = { tentativas: D.attempts.length - antes.att, xp: X().total - antes.xpTotal, mudou: D.attempts.length !== antes.att || D.xp.length !== antes.xp || JSON.stringify(D.sims) !== antes.sims || Object.keys(D.sessions).length !== antes.ses || JSON.stringify(D.saved) !== antes.saved || JSON.stringify(D.ext) !== antes.ext };
+  persist();
+  if (r.mudou) emit({ type: 'sync' });
+  return r;
+}
+
 window.Store = {
   XP_RULES, XP, MISSIONS, WEEK_GOALS, WEEK_DAYS, need, base, title, TITLES, TZ,
   get state() { return state; },
@@ -642,7 +706,22 @@ window.Store = {
   latest: qid => X().latest[qid] || null,
   setLang(l) { D.lang = l; persist(); },
   setSim(eid) { D.simId = eid; persist(); },
-  toggleSaved(qid) { if (D.saved[qid]) delete D.saved[qid]; else D.saved[qid] = Date.now(); persist(); return !!D.saved[qid]; },
+  toggleSaved(qid) {
+    if (!D.savedOff) D.savedOff = {};
+    if (D.saved[qid]) { delete D.saved[qid]; D.savedOff[qid] = Date.now(); } else { D.saved[qid] = Date.now(); delete D.savedOff[qid]; }
+    persist(); return !!D.saved[qid];
+  },
+  pid,
+  setProfile(patch) {
+    const cur = parse(rd(PKEY));
+    if (cur && cur.perfis && cur.perfis[pid]) P = cur;
+    const p = P.perfis[pid];
+    ['nome', 'curso'].forEach(k => { if (typeof patch[k] === 'string' && patch[k].trim()) p[k] = patch[k].trim().slice(0, 60); });
+    wr(PKEY, JSON.stringify(P));
+    emit({ type: 'session' });
+    return p;
+  },
+  mesclar, exportar,
   save: persist,
   on(fn) { subs.add(fn); return () => subs.delete(fn); },
   /* contrato (docs/CONTRATOS.md): versão da API pública da Store e área de dados por funcionalidade */
