@@ -101,6 +101,7 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
 - 2026-12-14 · `app/js/nucleo/app.js` · abrir o site direto numa rota registrada (`rota: true`) travava o véu (faltava a animação de entrada); agora usa a do Início · C1
 - 2026-12-14 · `app/js/nucleo/app.js` · entrada "Conta" no menu · C1
 - 2026-12-14 · `app/js/componentes/base.js` · link "Entrar"/"Tua conta" no rodapé · C1
+- 2026-12-14 · `app/js/componentes/base.js` · botão "Entrar" no cabeçalho, só para quem está sem conta (some abaixo de 1180 px; aí fica no menu) · C1
 - 2026-12-14 · `app/index.html` · `dados/supabase.js`, `dados/nuvem.js`, `paginas/conta.js`, `css/paginas/conta.css` · C1
 
 - 2026-12-14 · `TASKS.md` · Início da X1 em `codex/confianca` · `codex/registro-x1`

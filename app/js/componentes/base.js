@@ -75,6 +75,7 @@ function appHeader(active) {
         ${themeBtn()}
         <span class="divider" aria-hidden="true"></span>
         <span class="streak" title="Dias seguidos estudando"><i class="dot"></i><span data-live="streak">${dias(Store.state.streak)}</span></span>
+        ${window.Conta && !window.Conta.logado() && active !== 'conta' ? '<a href="#/conta" class="a-login">Entrar</a>' : ''}
         ${avatar(active === 'perfil')}
         <button class="menu-btn a-menu-btn" data-menu aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
       </div>
