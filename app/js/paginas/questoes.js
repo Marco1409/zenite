@@ -258,7 +258,7 @@ Pages.questoes = {
       availEl.innerHTML = availText();
       availEl.hidden = !free();
       pager.querySelector('.pager-numeros').innerHTML = list.map((q,k) =>
-        `<button data-q="${k}" data-nivel="${q.dif}">${s.kind === 'prova' ? q.n : k+1}</button>`).join('');
+        `<button data-q="${k}" data-qid="${esc(q.id)}" data-nivel="${q.dif}">${s.kind === 'prova' ? q.n : k+1}</button>`).join('');
       if (list[cur] && s.curId !== list[cur].id) Store.patchSession(s.id, { curId: list[cur].id }, false);
       if (!animate) return render();
       transicao(true);
