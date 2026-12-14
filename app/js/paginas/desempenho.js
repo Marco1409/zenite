@@ -133,6 +133,11 @@ Pages.desempenho = {
         <span class="range-note" data-k="range">${dm(p.from + 'T12:00')}${p.from !== p.to ? ` a ${dm(p.to + 'T12:00')}` : ''}</span>
       </div>
       <p class="perf-note" data-k="note">${perfNote(p)}</p>
+      <nav class="estudo-saltos" aria-label="Ir para análise">
+        <button data-salto=".conf-painel">Confiança</button>
+        <button data-salto="[data-analise]">Tempo e evolução</button>
+        <button data-salto="[data-mapa]">Mapa de domínio</button>
+      </nav>
 
       <section class="stats stats8" aria-label="Resumo do período" data-k="cards">${perfCards(p)}</section>
 
@@ -185,6 +190,15 @@ Pages.desempenho = {
   mount(root, ctx) {
     const st = Pages.desempenho.st;
     const $ = k => root.querySelector(`[data-k="${k}"]`);
+    ctx.on(root.querySelector('.estudo-saltos'),'click',e => {
+      const b = e.target.closest('[data-salto]');
+      if (!b) return;
+      const secao = root.querySelector(b.dataset.salto);
+      const titulo = secao.querySelector('h2');
+      titulo.tabIndex = -1;
+      titulo.focus({ preventScroll: true });
+      ctx.scrollTo(secao,-105);
+    });
     const chartBox = $('chart');
     let p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
 

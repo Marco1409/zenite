@@ -136,6 +136,12 @@
 .ed-e i{font-style:normal;margin:0 .6em;color:var(--muted)}
 .ed-empty{padding:30px 0 10px;display:grid;gap:6px}
 .ed-empty span{color:var(--muted)}
+.q-atalhos{color:var(--muted);margin-top:12px;font-size:14px}
+.q-atalhos summary{cursor:pointer;color:var(--blue);display:list-item;width:fit-content;padding:4px 0}
+.q-atalhos p{margin-top:8px;line-height:1.65}
+.q-atalhos kbd{font:inherit;font-weight:500;background:var(--field);color:var(--ink);padding:3px 6px;border-radius:6px}
+.qs :is(button,textarea,summary){scroll-margin-block:110px}
+.modo-foco .q-atalhos:not([open]){display:none}
 .q-ferramentas{margin-top:18px}
 .q-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .q-tools .chip{font-size:14px;height:40px;padding:0 14px;border-radius:22px}

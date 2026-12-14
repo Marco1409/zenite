@@ -1,4 +1,7 @@
 /* ───────── Desempenho ───────── */
+.estudo-saltos{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;margin:0 0 16px}
+.estudo-saltos button{color:var(--blue);font-size:15px;min-height:40px;font-weight:500}
+.estudo-saltos button:hover{text-decoration:underline;text-underline-offset:4px}
 .perf .stats{margin-bottom:clamp(16px,1.5vw,22px)}
 .area-bars{margin-top:30px;display:grid;gap:15px}
 .area-row{display:grid;grid-template-columns:114px 1fr 64px;align-items:center}

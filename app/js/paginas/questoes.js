@@ -59,7 +59,8 @@ Pages.questoes = {
             ${[['novas', 'Só não respondidas'], ['erradas', 'Só as que errei'], ['salvas', 'Questões salvas']].map(([k, t]) => `<label class="cb"><input type="checkbox" data-chk="${k}"><span class="box">${CHECK}</span>${t}</label>`).join('')}
           </div>
         </aside>
-        <section class="card qs" aria-live="polite" data-a>
+        <section class="card qs" aria-label="Resolução de questões" data-a>
+          <p class="sr" role="status" data-leitor></p>
           <div class="qs-sess" data-sessbar></div>
           <p class="qs-avail" data-avail></p>
           <div class="qs-nav">
@@ -69,6 +70,11 @@ Pages.questoes = {
           </div>
           <div class="pager" aria-label="Questões da sessão" hidden></div>
           ${Foco.html()}
+          <details class="q-atalhos">
+            <summary>Atalhos de teclado</summary>
+            <p><kbd>A</kbd> a <kbd>E</kbd> ou <kbd>1</kbd> a <kbd>5</kbd> para marcar ou riscar. Usa ↑ e ↓ nas alternativas. <kbd>Enter</kbd> confirma a alternativa em foco.</p>
+            <p><kbd>F</kbd> alterna o foco, <kbd>R</kbd> abre o rascunho e <kbd>Esc</kbd> fecha a ferramenta ativa. Depois de responder, usa ← e → para navegar.</p>
+          </details>
           <div class="q-wrap"></div>
         </section>
       </div>
@@ -165,13 +171,14 @@ Pages.questoes = {
 
     const render = () => {
       sel = null; busy = false;
-      if (!list.length) { ferramentas.render(s,null); wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
+      if (!list.length) { $('[data-leitor]').textContent = 'Nenhuma questão com esses filtros.'; ferramentas.render(s,null); wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
       const q = list[cur], a = pickOf(q), e = examOf(q.prova), hist = Store.history(q.id);
+      $('[data-leitor]').textContent = `Questão ${cur+1} de ${list.length}. ${q.materia}. ${q.conteudo}.`;
       const prevA = !a && hist.length ? hist[hist.length - 1] : null;
       const texts = q.texto.map(id => BANK.textos[id]).filter(Boolean);
       wrapEl.innerHTML = `
         <div class="q-meta"><p class="eyebrow">${q.materia}${SEP}${q.conteudo}${q.sub ? `<span class="q-sub"> › ${q.sub}</span>` : ''}</p><span>${q.dif}<i>/</i>${e ? `${examName(e)} · ${e.edicao}` : q.vest}</span></div>
-        <h2 class="q-title serif">Questão ${q.n}${q.lingua ? `<small>${LANG_NAME[q.lingua]}</small>` : ''}</h2>
+        <h2 class="q-title serif" tabindex="-1">Questão ${q.n}${q.lingua ? `<small>${LANG_NAME[q.lingua]}</small>` : ''}</h2>
         ${prevA ? `<p class="q-prev">Tu já respondeu essa questão ${prevA.legado ? 'antes' : `em ${dm(prevA.at)}`} e ${prevA.ok ? 'acertou' : 'errou'}. Responder de novo vale como revisão: a primeira tentativa continua guardada.</p>` : ''}
         ${texts.length ? `<div class="q-texts">${texts.map(t => textHTML(t, texts.length === 1)).join('')}</div>` : ''}
         <div class="q-stem">${q.enunciado.map(blockHTML).join('')}</div>
@@ -224,6 +231,7 @@ Pages.questoes = {
         cur = n; Store.patchSession(s.id, { curId: list[n].id }); lastRes = null; render();
         gsap.fromTo(wrapEl, { autoAlpha: 0, x: 24 * dir, filter: 'blur(4px)' }, { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: .7, ease: 'expo.out', clearProps: 'filter' });
         gsap.from(wrapEl.querySelectorAll('.opt'), { y: 10, autoAlpha: 0, duration: .6, stagger: .04, ease: 'expo.out', delay: .1 });
+        wrapEl.querySelector('.q-title').focus({ preventScroll: true });
         const top = root.querySelector('.qs').getBoundingClientRect().top;
         if (top < 0) ctx.scrollTo(root.querySelector('.qs'), -110);
       } });
@@ -255,7 +263,12 @@ Pages.questoes = {
       if (btn) btn.disabled = true;
       const confianca = wrapEl.querySelector('[data-confianca].on')?.dataset.confianca;
       const res = Store.answer(q, sel, { sid: s.id, extra: confianca ? { confianca } : undefined });
-      if (res.dup) return;
+      if (res.dup) {
+        busy = false;
+        if (btn) btn.disabled = false;
+        ctx.toast('Espera um instante para confirmar de novo.');
+        return;
+      }
       lastRes = res;
       s = Store.data.sessions[s.id];
       const opts = wrapEl.querySelectorAll('.opt');
@@ -275,6 +288,8 @@ Pages.questoes = {
         after.innerHTML = feedbackHTML(q, res.att, res);
         gsap.fromTo(after, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .8, ease: 'expo.out' });
         const fb = after.querySelector('.feedback');
+        fb.tabIndex = -1;
+        fb.focus({ preventScroll: true });
         gsap.from(fb, { clipPath: 'inset(0 0 100% 0 round 14px)', duration: .9, ease: 'expo.out' });
         gsap.from(fb.querySelector('.who img'), { yPercent: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', delay: .15 });
         gsap.from(fb.querySelectorAll('h3, p, .xp'), { y: 12, autoAlpha: 0, duration: .7, stagger: .07, ease: 'expo.out', delay: .1 });
@@ -335,15 +350,33 @@ Pages.questoes = {
       if (p) { if (Store.clock.paused) Store.clock.resume(); else Store.clock.pause(); p.textContent = Store.clock.paused ? 'Retomar tempo' : 'Pausar tempo'; ctx.toast(Store.clock.paused ? 'Tempo pausado' : 'Tempo voltou a contar'); }
     });
     ctx.on(document, 'keydown', e => {
-      if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey) return;
+      if (e.target.closest('input, select, textarea, [contenteditable], .menu, .idle') || e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.defaultPrevented) return;
+      if (e.repeat && ['Enter','f','r'].includes(e.key)) return;
       const k = e.key.toUpperCase();
+      if (list[cur] && k === 'F') return $('[data-foco]').click();
+      if (list[cur] && k === 'R') return $('[data-rascunho]').click();
+      const opt = e.target.closest('.opt');
+      if (opt && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        const n = list[cur].alternativas.length;
+        const dir = ['ArrowUp','ArrowLeft'].includes(e.key) ? -1 : 1;
+        const pos = (+opt.dataset.i + dir + n) % n;
+        wrapEl.querySelectorAll('.opt')[pos].focus();
+        if (!$('[data-riscar]').classList.contains('on')) select(pos);
+        return;
+      }
       const i = LETTERS.indexOf(k);
-      if (i >= 0 && k.length === 1) { select(i); return; }
-      if (k >= '1' && k <= '5') { select(+k - 1); return; }
+      if (k.length === 1 && (i >= 0 || /^[1-5]$/.test(k))) {
+        const indice = i >= 0 ? i : +k - 1;
+        select(indice);
+        wrapEl.querySelectorAll('.opt')[indice]?.focus();
+        return;
+      }
       const q = list[cur];
+      if (e.key === 'Enter' && opt && ($('[data-riscar]').classList.contains('on') || sel !== +opt.dataset.i)) return;
       if (e.key === 'Enter' && sel !== null && !e.target.closest('button:not(.opt):not([data-confirm]),summary,a')) { e.preventDefault(); confirm(); }
       if (e.key === 'ArrowRight' && q && pickOf(q)) go(cur + 1);
-      if (e.key === 'ArrowLeft') go(cur - 1);
+      if (e.key === 'ArrowLeft' && q && pickOf(q)) go(cur - 1);
     });
 
     /* time on each question: only while the clock really counts */
