@@ -22,6 +22,19 @@
 .chart .hover-line{stroke:var(--blue);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .25s}
 .chart-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-135%);transition:opacity .2s}
 
+.conf-painel .card-h{flex-wrap:wrap;gap:12px}
+.conf-painel label{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer}
+.conf-painel input{margin:0;width:17px;height:17px;accent-color:var(--blue)}
+.conf-taxas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 36px}
+.conf-taxas li>div:first-child,.pontos-cegos li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.conf-painel b{font-weight:500}
+.conf-taxas span{font-variant-numeric:tabular-nums}
+.conf-taxas small,.pontos-cegos span{font-size:14px;color:var(--muted)}
+.conf-taxas .bar{margin-top:10px}
+.pontos-cegos{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.pontos-cegos summary{color:var(--t-orange);font-weight:500;cursor:pointer}
+.pontos-cegos li{margin-top:12px}
+
 .subj-table{margin-top:22px}
 .st-row{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(3,minmax(70px,.6fr)) minmax(160px,1.4fr) 36px;align-items:center;gap:14px}
 .st-th{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 0 14px}

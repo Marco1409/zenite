@@ -53,6 +53,24 @@ function subjTable(p) {
     </div>`).join('');
 }
 
+function confiancaHTML({ grupos, pontosCegos }) {
+  if (!grupos.some(g => g.n)) return '<p class="muted">Sem respostas com confiança marcada nesses filtros. Antes de confirmar uma resposta, escolhe o teu grau de confiança.</p>';
+  const linhas = grupos.map(g => {
+    const taxa = g.n ? g.acertos / g.n : 0;
+    return `<li data-grau="${g.id}"><div><b>${g.label}</b><span>${g.n ? `${pct(taxa)}% <small>(${g.acertos}/${g.n})</small>` : '<small>Sem dados</small>'}</span></div>
+      ${bar(taxa)}</li>`;
+  }).join('');
+  const erros = pontosCegos.length ? `
+    <details class="pontos-cegos">
+      <summary>${nn(pontosCegos.length, 'possível ponto cego', 'possíveis pontos cegos')} · Erros com “Tenho certeza”</summary>
+      <ul>${pontosCegos.map(a => {
+        const q = Store.byId(a.qid);
+        return `<li><b>${esc(a.mat)} · ${esc(a.cont)}</b> <span>${esc(a.vest)} ${a.ano}${q ? ` · Questão ${q.n}` : ''} · ${dm(a.at)}</span></li>`;
+      }).join('')}</ul>
+    </details>` : '';
+  return `<ul class="conf-taxas">${linhas}</ul>${erros}`;
+}
+
 function topicsList(p) {
   const tones = ['red', 'orange', 'purple', 'blue', 'teal', 'green'];
   if (!p.worstTopics.length) return `<li class="topics-empty">${p.attempts ? 'Nenhum erro nesse período.' : 'Os tópicos aparecem quando tu errar alguma questão.'}</li>`;
@@ -127,6 +145,14 @@ Pages.desempenho = {
           <h2 class="h2 serif" data-a>Evolução diária da taxa de acerto</h2>
           <div class="chart" data-a data-k="chart">${lineChart(p)}<div class="chart-tip"></div></div>
         </div>
+      </section>
+
+      <section class="card stack conf-painel" aria-labelledby="conf-titulo">
+        <div class="card-h" data-a>
+          <h2 class="h2 serif" id="conf-titulo">Acerto por grau de confiança</h2>
+          <label><input type="checkbox" data-incluir-revisoes${Store.ext('confianca').incluirRevisoes ? ' checked' : ''}> Incluir revisões</label>
+        </div>
+        <div data-k="confianca" aria-live="polite">${confiancaHTML(p.confianca)}</div>
       </section>
 
       <section class="card stack" style="margin-top:clamp(16px,1.5vw,22px)">
@@ -205,6 +231,15 @@ Pages.desempenho = {
     });
     ctx.on(root.querySelector('[data-train]'), 'click', () => startSession(ctx, Sess.topics(p.worstTopics.slice(0, 3).map(t => ({ mat: t.subject, cont: t.name })))));
 
+    ctx.on($('confianca'), 'toggle', () => ctx.refresh(), true);
+    ctx.on(root.querySelector('[data-incluir-revisoes]'), 'change', e => {
+      Store.ext('confianca').incluirRevisoes = e.target.checked;
+      Store.save();
+      p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
+      $('confianca').innerHTML = confiancaHTML(p.confianca);
+      ctx.refresh();
+    });
+
     /* filters: vestibular and period work together */
     ctx.on(root.querySelector('[data-f]'), 'click', e => {
       const b = e.target.closest('.chip');
@@ -229,6 +264,7 @@ Pages.desempenho = {
       const swap = (k, h) => { const el = $(k); if (!el) return; el.innerHTML = h; gsap.fromTo(el, { autoAlpha: .2 }, { autoAlpha: 1, duration: .5, ease: 'power2.out' }); };
       swap('cards', perfCards(p));
       swap('areas', p.subjects.map(areaRow).join(''));
+      swap('confianca', confiancaHTML(p.confianca));
       chartBox.querySelector('svg').outerHTML = lineChart(p);
       const l = chartBox.querySelector('.line');
       if (l.getAttribute('d')) gsap.fromTo(l, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power3.inOut' });
