@@ -109,3 +109,9 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
 ## Conflitos em aberto
 
 - (nenhum)
+
+## [~] Avaliação do Zênite · codex/estudo
+
+- 2026-12-14 · [compartilhado] app/index.html inclui o suplemento de Inglês antes do catálogo e os novos módulos de estudo antes das páginas. A integração parte de 461fb80.
+- Perfil com acesso à conta, gabarito por questão, revisão e planejamento, resolução guiada, metas, cartões e desafios privados. O ranking opcional pedido pelo usuário fica limitado ao grupo de participantes, sem página pública nem mudanças no XP da Store.
+- O caderno externo de Inglês usa identificadores próprios para preservar as tentativas de Alemão. O suplemento é desativado quando o banco principal receber a transcrição.

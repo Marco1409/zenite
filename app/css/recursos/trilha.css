@@ -1,0 +1,58 @@
+.qs .extras-q,.erro-agora,.extras-q form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.qs .extras-q{margin:8px 0 16px}
+.qs .extras-q details,.qs .ajustes-q{margin:0;border:none;padding:0}
+.qs .extras-q details[open]{flex-basis:100%;padding:12px;background:var(--opt);border-radius:16px}
+.extras-q form input,.ajustes-q input[type=number]{width:7em}
+.extras-q form select{background:var(--field);color:var(--ink);padding:10px;border-radius:10px;border:0}
+.extras-q summary,.extras-q .link,.ajustes-q summary{font-size:15px;line-height:1.5}
+.erro-agora,.guia,.pos-q{line-height:1.55}
+.erro-agora{background:var(--opt);padding:16px;border-radius:18px;margin-top:14px}
+.guia ol{list-style:decimal;padding:12px 0 12px 24px}
+.guia p,.guia li{margin-bottom:8px}
+.guia small{margin-bottom:10px}
+.qs.sem-pistas :is(.q-meta,.q-prev,.q-title small,.pager-legenda,.qs-sess-t){display:none}
+.qs.sem-pistas .pager-numeros button[data-nivel]{background:var(--field);color:var(--ink);border-color:var(--line)}
+.qs.sem-pistas .pager-numeros button.cur{outline:2px solid var(--blue)}
+.qb.dirigida{grid-template-columns:minmax(0,1fr);max-width:1020px;margin-inline:auto}
+.qb.dirigida .qb-filters:not(.open){display:none}
+.page:not(.modo-foco) .qb.dirigida .qb-filters-toggle{display:flex;align-items:center;gap:10px;color:var(--blue)}
+.qb.dirigida .qb-filters.open{display:block;position:static}
+.q-html a{color:var(--blue);text-decoration:underline}
+.modo-foco .ajustes-q:not([open]){display:none}
+.modo-foco .qs .qs-nav-t span{display:none}
+.estudo details.subtemas{padding:0;margin:0;border:0}
+.subtemas p{margin:12px 0;line-height:1.5}
+.cartoes article{line-height:1.6;max-width:760px;margin:18px auto}
+.cartoes article img{max-width:100%}
+.cartoes [data-virar]{margin:16px 0}
+.cartoes [hidden]{display:none}
+.home-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,29,72,.44),transparent 78%);pointer-events:none;border-radius:inherit;z-index:1}
+@media(min-width:981px){
+  .banner.home-banner{height:clamp(318px,25vw,370px)}
+  .home-banner .b-copy{top:50%;transform:translateY(-50%);max-width:64%}
+  .home-banner .b-title{font-size:clamp(48px,4.7vw,72px);margin-top:14px}
+  .home-banner .b-actions,.home-banner .b-sub{margin-top:16px}
+  .home-banner .b-sub{max-width:28em}
+}
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:16px;margin:24px 0}
+.notas label{display:grid;gap:8px;align-content:end;min-width:0}
+.meta-curta{width:80px}
+.resultado{font-size:18px;line-height:1.5;color:var(--blue);margin-top:14px}
+.qb [data-nivel="Sem classificação"]{--nivel-fundo:var(--field);--nivel-texto:var(--muted)}
+.calendario{display:grid;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:column;gap:5px;max-width:480px;margin:20px 0}
+.calendario button{aspect-ratio:1;border-radius:5px;background:var(--field);transition:transform .2s}
+.calendario [data-tom="1"]{background:color-mix(in srgb,var(--blue) 28%,var(--card))}
+.calendario [data-tom="2"]{background:color-mix(in srgb,var(--blue) 60%,var(--card))}
+.calendario [data-tom="3"]{background:var(--blue)}
+.perfil-opcoes [data-avatar]{display:grid;justify-items:center;gap:8px;padding:10px;border-radius:14px}
+.perfil-opcoes [aria-pressed="true"]{background:var(--field);outline:2px solid var(--blue)}
+.perfil-opcoes img{border-radius:50%;object-fit:cover;background:var(--field)}
+.perfil-opcoes .theme-btn{display:inline-flex;color:var(--ink)}
+.estudo [disabled]{opacity:.55;cursor:not-allowed}
+[data-desafio] textarea{margin-top:12px}
+[data-desafio] p{line-height:1.55}
+@media(prefers-reduced-motion:no-preference){
+  .calendario button:hover{transform:scale(1.12)}
+  [data-verso]:not([hidden]),[data-avatar][aria-pressed="true"] img{animation:cartao-entra .28s ease-out}
+  @keyframes cartao-entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
