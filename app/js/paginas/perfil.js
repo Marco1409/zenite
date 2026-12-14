@@ -43,6 +43,7 @@ Pages.perfil = {
         </div>
       </section>
 
+      ${Z.Progresso.perfil()}
       <div class="tabs" role="tablist" aria-label="Perfil" data-a>
         <i class="tabs-bar" aria-hidden="true"></i>
         ${['Visão geral', 'Metas', 'Conquistas', 'XP e níveis'].map((t, i) => `<button class="tab${i ? '' : ' on'}" role="tab" aria-selected="${!i}" data-tab="${i}">${t}</button>`).join('')}
@@ -84,6 +85,7 @@ Pages.perfil = {
               </ul>
             </div>
           </div>
+          ${Z.Progresso.html()}
         </section>
 
         <section class="tab-panel" data-panel="1" hidden>
@@ -110,6 +112,7 @@ Pages.perfil = {
         </section>
 
         <section class="tab-panel" data-panel="2" hidden>
+          ${Z.Progresso.conquistas()}
           <div class="card">
             <div class="card-h"><h2 class="h2 serif">Conquistas</h2><span class="xp-goal">${BG.filter(b => b.unlocked).length} de ${BG.length}</span></div>
             <div class="badges">${BG.map(badge).join('')}</div>
@@ -136,6 +139,7 @@ Pages.perfil = {
   </div>`;
   },
   mount(root, ctx) {
+    Z.Progresso.mount(root,ctx);
     ctx.scene(root.querySelector('.prof-img'), {
       mode: 2, paper: IMG.athena(), paper2: IMG.sky(), under: IMG.stars, zoom: 1.02, anchor: [0, .5], sweep: true, sweepDelay: 500, fallbackBg: IMG.athena(),
     });

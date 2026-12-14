@@ -8,7 +8,7 @@ let falhas = 0;
     await p.goto(U + '#/inicio'); await p.waitForTimeout(2500);
     /* some data so every block has content */
     await p.evaluate(() => { const qs = window.ZBank.questoes.filter(q => !q.lingua || q.lingua === 'es').slice(0, 30); const s = Store.active(); qs.forEach((q, i) => Store.answer(q, i % 3 ? q.resposta : (q.resposta + 1) % q.alternativas.length, { sid: s.id })); });
-    for (const r of ['inicio', 'questoes', 'provas', 'simulados', 'desempenho', 'revisao', 'perfil', 'conta']) {
+    for (const r of ['inicio', 'questoes', 'provas', 'simulados', 'desempenho', 'revisao', 'perfil', 'conta', 'aprovacao']) {
       await p.evaluate(h => location.hash = h, '#/' + r); await p.waitForTimeout(1200);
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } window.scrollTo(0, 0); });
       await p.waitForTimeout(800);
