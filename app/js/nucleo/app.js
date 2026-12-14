@@ -671,7 +671,7 @@ async function boot() {
   if (veil.ok) veil.cover0(theme());
   await new Promise(r => gsap.to(mark, { autoAlpha: 0, y: -14, duration: .45, ease: 'power2.in', onComplete: r }));
   ScrollTrigger.refresh();
-  const rev = veil.reveal(ENTER[name](1));
+  const rev = veil.reveal((ENTER[name] || ENTER.inicio)(1));   /* rotas registradas (rota: true) abrem como o Início */
   setTimeout(() => {
     enter(app, current.ctx);
     current.ctx.enterHome && current.ctx.enterHome();
