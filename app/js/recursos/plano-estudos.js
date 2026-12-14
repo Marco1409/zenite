@@ -16,11 +16,11 @@ function gerar(config, hoje) {
   const niveis = new Map(mapa.map(x => [x.mat + '|' + x.cont, x]));
   const fila = new Set(Agenda.fila().vencidas.map(x => x.id));
   const media = Store.analyze(tentativas).avgMs;
-  const porQuestao = media ? Math.max(1, Math.round(media/60000)) : 3;
-  const correcao = minutos >= 15 ? Math.round(minutos/9) : 0;
+  const porQuestao = media ? Math.max(1, Math.min(minutos,Math.round(media/60000))) : 3;
+  const correcao = minutos >= 15 ? Math.min(minutos-porQuestao,Math.round(minutos/9)) : 0;
   const limite = Math.max(1, Math.floor((minutos-correcao)/porQuestao));
   const retaFinal = data <= Store.addDays(hoje, 7);
-  const pool = BANK.questoes.filter(q => qLang(q) && !q.anulada && (!vest || q.vest === vest));
+  const pool = BANK.questoes.filter(q => !config.excluir?.has(q.id) && qLang(q) && !q.anulada && (!vest || q.vest === vest));
   const freq=new Map(), erros=new Map();
   for (const q of pool) {
     const k=q.vest+'|'+q.materia+'|'+q.conteudo;
@@ -108,12 +108,13 @@ function mount(root,ctx) {
       out.innerHTML = '<p class="note">Essa semana terminou. Gera uma nova semana com os dados atualizados.</p>';
       return;
     }
+    const vencidas=new Set(Agenda.fila().vencidas.map(r=>r.id));
     const faltam=Math.round((Date.parse(d.data)-Date.parse(hoje))/86400000);
     out.innerHTML = `<div class="estudo-acoes"><b>${nn(faltam,'dia','dias')} até a prova</b><button class="link" data-reorganizar>Reorganizar o dia</button></div><p class="note">${esc(d.vest || 'UFRGS e PUCRS')} · Prova em ${diaCurto(d.data)}/${d.data.slice(0,4)} · ${esc(d.minutos)} min por dia · ${esc(d.porQuestao)} min por questão ${d.estimado ? '(estimativa inicial)' : '(estimativa pelo teu histórico)'}</p>
       ${lista.map(x => {
         const qs = x.qs.map(id => Store.byId(id)).filter(Boolean);
         const mats = [...new Set(qs.map(q => q.materia))];
-        const blocos=new Map(), vencidas=new Set(Agenda.fila().vencidas.map(r=>r.id));
+        const blocos=new Map();
         for (const q of qs) {
           const nome=vencidas.has(q.id)?'Revisão':q.materia+' · '+q.conteudo;
           blocos.set(nome,(blocos.get(nome)||0)+1);
@@ -151,7 +152,7 @@ function mount(root,ctx) {
       const gastos=Math.floor(Store.query({from:hoje}).reduce((s,a)=>s+(a.ms||0),0)/60000);
       const minutos=Math.max(0,d.minutos-gastos);
       if (minutos<d.porQuestao) return ctx.toast('O tempo previsto para hoje já foi usado.');
-      const novo=gerar({...d,dias:[diaSemana(hoje)],minutos},hoje);
+      const novo=gerar({...d,dias:[diaSemana(hoje)],minutos,excluir:feitos},hoje);
       const lista=novo.plano[0]?.qs.filter(id=>!feitos.has(id))||[];
       if (!lista.length) return ctx.toast('Não há outras questões para hoje.');
       d.plano=[{dia:hoje,qs:lista},...d.plano.filter(x=>x.dia>hoje).map(x=>({...x,qs:x.qs.filter(id=>!lista.includes(id))})).filter(x=>x.qs.length)];

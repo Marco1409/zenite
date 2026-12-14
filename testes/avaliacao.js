@@ -30,6 +30,14 @@ const {chromium,devices,page,U,D}=require('./lib.js');
     assert.equal(await el('[data-anotacao]').inputValue(),'0,9 mol por hora');
     assert.equal(await el('[data-favorito]').getAttribute('aria-pressed'),'true');
     console.log('PASSOU | Comentário, erro imediato, histórico, favorito e anotação');
+    const agenda=await p.evaluate(()=>{
+      const a=Store.query()[0], lista=[a];
+      return [0,1,3,7,15,30].map(i=>{
+        lista.push({...a,day:Store.addDays(a.day,i),at:a.at+i*86400000+1,ok:true,extra:{confianca:'certeza'}});
+        return Z.Agenda.calcular(lista,{})[a.qid].proxima;
+      }).map(d=>Math.round((Date.parse(d)-Date.parse(a.day))/86400000));
+    });
+    assert.deepEqual(agenda,[1,3,7,15,30,60]);
     await go('revisao','[data-ficha]');
     assert.match(await el('[data-fichas]').textContent(),/Cálculo · 1 \(100%\)/);
     await click('[data-cartoes] summary'); await click('[data-virar]');

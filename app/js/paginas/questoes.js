@@ -248,7 +248,7 @@ Pages.questoes = {
             <legend>Grau de confiança <span>(opcional)</span></legend>
             <div class="chips">${CONFIANCA.map(c => `<button type="button" class="chip" data-confianca="${c.id}" aria-pressed="false">${c.label}</button>`).join('')}</div>
           </fieldset>
-          <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${q.gabarito === 'oficial' || e?.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
+          <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${q.gabarito === 'oficial' || e?.gabarito === 'oficial' ? 'Gabarito oficial.' : q.externo ? 'Gabarito de referência (Clique Vestibular).' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
           <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
       ferramentas.render(s,q);
       if (!a && s.sel && s.sel.qid === q.id) select(s.sel.i, true);

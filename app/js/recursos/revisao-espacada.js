@@ -16,15 +16,19 @@ function calcular(lista, base) {
     const ids = [a.qid];
     if (alvo && alvo.id!==q.id && alvo.materia===q.materia && alvo.conteudo===q.conteudo) ids.push(origem);
     for (const id of ids) {
-    const anterior = agenda[id];
-    let etapa = -1;
-    if (a.ok) {
-      etapa = anterior && anterior.dia === a.day ? Math.max(0, anterior.etapa)
-        : Math.min(intervalos.length - 1, (anterior?.etapa ?? -1) + 1);
-      if (a.extra?.confianca === 'chute') etapa = 0;
-      if (a.extra?.confianca === 'duvida') etapa = Math.min(etapa, 1);
-    }
-    agenda[id] = { dia: a.day, etapa, proxima: Store.addDays(a.day, etapa < 0 ? 0 : intervalos[etapa]) };
+      const anterior = agenda[id];
+      let etapa = -1;
+      if (a.ok) {
+        etapa = anterior && anterior.dia === a.day ? Math.max(0, anterior.etapa)
+          : Math.min(intervalos.length - 1, (anterior?.etapa ?? -1) + 1);
+        if (a.extra?.confianca === 'chute') etapa = 0;
+        if (a.extra?.confianca === 'duvida') etapa = Math.min(etapa, 1);
+      }
+      const aposErro = !a.ok || !!anterior?.aposErro;
+      // Um atraso desloca a próxima revisão, preservando o intervalo entre os marcos.
+      const dias = etapa < 0 ? 0 : aposErro && etapa>0 && etapa<6
+        ? intervalos[etapa]-intervalos[etapa-1] : intervalos[etapa];
+      agenda[id] = { dia:a.day, etapa, aposErro, proxima:Store.addDays(a.day,dias) };
     }
   }
   for (const [id, r] of Object.entries(base || {})) {
@@ -87,7 +91,7 @@ function html({ hoje, vencidas, seguinte }) {
           <small>${q.vest} ${q.ano} · Questão ${q.n}</small></div><span>${x.proxima === hoje ? 'Hoje' : 'Desde ' + diaCurto(x.proxima)}</span></div>`;
       }).join('')}</details>` : ''}
     ${vencidas.length?'<button class="link" data-variar>Variar com questões inéditas do mesmo conteúdo</button>':''}
-    <details><summary>Quando rever cada questão?</summary><p class="muted">Errou? A questão volta hoje. Depois de um acerto, os intervalos crescem de 1 até 90 dias. Um chute certo volta amanhã e uma dúvida volta em até 3 dias. A fila começa pelas mais antigas, em blocos de até 10.</p></details>
+    <details><summary>Quando rever cada questão?</summary><p class="muted">Errou? A questão volta hoje. Depois da correção, revisa nos dias 1, 3, 7, 15, 30 e 60 se cumprir a agenda. Se atrasar, o intervalo conta do dia em que revisou. Um chute certo volta amanhã e uma dúvida volta em até 3 dias. A fila começa pelas mais antigas, em blocos de até 10.</p></details>
   </section>`;
 }
 function mount(root, ctx) {

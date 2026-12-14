@@ -54,8 +54,8 @@ function mount(root,ctx,estado,render) {
     $('.qs').classList.toggle('sem-pistas',!!prefs().ocultar || treino || vest);
     painel.innerHTML = vest || treino ? `<div class="estudo-acoes">
       ${treino?'<label><input type="checkbox" data-final '+(prefs().final?'checked':'')+'> Corrigir só ao finalizar</label>':''}
-      <label>Questões <input type="number" min="1" max="${BANK.questoes.length}" value="${Math.min(25,estado().lista.length)||1}" data-tamanho></label>
-      <label>Minutos <input type="number" min="1" max="600" value="${Math.min(75,Math.max(1,estado().lista.length*3))}" data-limite></label>
+      <label>Questões <input type="number" min="1" max="${estado().lista.length || 1}" value="${Math.min(25,estado().lista.length)||1}" data-tamanho></label>
+      <label ${treino&&!prefs().final?'hidden':''}>Minutos <input type="number" min="1" max="600" value="${Math.min(75,Math.max(1,estado().lista.length*3))}" data-limite></label>
       <button class="btn btn-blue" data-iniciar-modo>Começar ${vest?'vestibular':'treino'}</button></div>
       <small>Usa as primeiras questões da seleção atual. ${vest || prefs().final?'Cartão-resposta e correção ao entregar.':'Correção imediata e cronômetro por questão. O limite global só vale para correção ao final.'}</small>` :
       '<small>Correção imediata. Dicas e comentários disponíveis durante o aprendizado.</small>';
@@ -101,6 +101,7 @@ function mount(root,ctx,estado,render) {
     if (el.matches('[data-similar]') && q) treinar(ctx,'similar',q.conteudo,similares(q).slice(0,5).map(x=>x.id));
     if (el.matches('[data-iniciar-modo]')) {
       const tam=$('[data-tamanho]'), tempo=$('[data-limite]');
+      tam.max=String(lista.length);
       if (!lista.length || !tam.value || !tempo.value || !tam.reportValidity() || !tempo.reportValidity()) return ctx.toast('Confere o tamanho, o tempo e os filtros.');
       const qids=lista.slice(0,+tam.value).map(x=>x.id);
       if (modo()==='treino' && !prefs().final) return treinar(ctx,'treino','Treinamento',qids,'rec');
