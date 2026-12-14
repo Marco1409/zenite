@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  CHEV, MIN_SAMPLE, NE, PERIODS, Pages, Perf, Sess, Store, appFoot,
+  CHEV, MIN_SAMPLE, Mapa, NE, PERIODS, Pages, Perf, Sess, Store, appFoot,
   appHeader, bar, dm, esc, nn, pct, periodRange, rateSub, startSession,
   statCard
 } = Z;
@@ -176,6 +176,7 @@ Pages.desempenho = {
           <p class="note" data-a data-k="pnote">${pr.note}</p>
         </div>
       </section>
+      ${Mapa.html()}
     </main>
     ${appFoot()}
   </div>`;
@@ -185,6 +186,9 @@ Pages.desempenho = {
     const $ = k => root.querySelector(`[data-k="${k}"]`);
     const chartBox = $('chart');
     let p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
+
+    const atualizarMapa = Mapa.mount(root, ctx);
+    atualizarMapa(p);
 
     ctx.onEnter(chartBox, () => {
       const l = chartBox.querySelector('.line');
@@ -262,6 +266,7 @@ Pages.desempenho = {
     function update() {
       p = Perf.perf({ vest: st.v, range: periodRange(st.per, st.c) });
       const swap = (k, h) => { const el = $(k); if (!el) return; el.innerHTML = h; gsap.fromTo(el, { autoAlpha: .2 }, { autoAlpha: 1, duration: .5, ease: 'power2.out' }); };
+      atualizarMapa(p);
       swap('cards', perfCards(p));
       swap('areas', p.subjects.map(areaRow).join(''));
       swap('confianca', confiancaHTML(p.confianca));

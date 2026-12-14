@@ -22,6 +22,8 @@
 .chart .hover-line{stroke:var(--blue);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .25s}
 .chart-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-135%);transition:opacity .2s}
 
+.mapa-taxa{min-width:112px;font-size:15px;font-variant-numeric:tabular-nums}
+.mapa-taxa .bar{margin-top:5px;height:5px}
 .conf-painel .card-h{flex-wrap:wrap;gap:12px}
 .conf-painel label{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer}
 .conf-painel input{margin:0;width:17px;height:17px;accent-color:var(--blue)}

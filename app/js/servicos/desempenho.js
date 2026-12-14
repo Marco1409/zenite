@@ -58,7 +58,7 @@ const Perf = {
     const sample = subjects.filter(s => s.n >= MIN_SAMPLE).sort((a, b) => b.rate - a.rate || b.n - a.n);
     const days = []; for (let k = from; k <= to && days.length < 400; k = Store.addDays(k, 1)) days.push(k);
     return Object.assign(an, {
-      from, to, subjects, days,
+      from, to, subjects, days, tentativas: list,
       confianca: porConfianca(list, Store.ext('confianca').incluirRevisoes),
       series: days.map(k => an.byDay[k] && an.byDay[k].n ? Math.round(an.byDay[k].rate * 100) : null),
       seriesN: days.map(k => an.byDay[k] ? an.byDay[k].n : 0),
