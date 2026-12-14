@@ -13,6 +13,7 @@ const {
   resumeSpec, runWord, sessProgress, textHTML
 } = Z;
 
+const dificuldades = ['Fácil','Média','Difícil'];
 const natureza = ['Física', 'Química', 'Biologia'];
 const chaveConteudo = (mat, cont) => mat + '|' + cont;
 function multiFiltro(chave, titulo, todos) {
@@ -63,7 +64,7 @@ Pages.questoes = {
             <p class="fl-hint">O ano é o do ingresso: o Vestibular 2027 foi aplicado no fim de 2026.</p>
           </div>
           <div class="fl-group"><p>Dificuldade</p>
-            <div class="seg chips" role="group" aria-label="Dificuldade" data-dif>${['Fácil', 'Média', 'Difícil'].map(d => `<button class="chip" data-d="${d}" aria-pressed="false">${d}</button>`).join('')}</div>
+            <div class="seg chips" role="group" aria-label="Dificuldade" data-dif>${dificuldades.map(d => `<button class="chip" data-d="${d}" data-nivel="${d}" aria-pressed="false">${d}</button>`).join('')}</div>
           </div>
           <div class="fl-group"><p>Língua estrangeira</p>
             <div class="seg chips" role="group" aria-label="Língua estrangeira" data-lang>${LANGS.map(l => `<button class="chip" data-l="${l}">${LANG_NAME[l]}</button>`).join('')}</div>
@@ -81,7 +82,10 @@ Pages.questoes = {
             <div class="qs-nav-bar"><i data-progbar></i></div>
             <button class="link qs-all" data-pager-toggle aria-expanded="false">Ver todas as questões</button>
           </div>
-          <div class="pager" aria-label="Questões da sessão" hidden></div>
+          <div class="pager" aria-label="Questões da sessão" hidden>
+            <div class="pager-legenda">${dificuldades.map(d => `<span data-nivel="${d}">${d}</span>`).join('')}<span>✓ Acerto</span><span>× Erro</span></div>
+            <div class="pager-numeros"></div>
+          </div>
           ${Foco.html()}
           <details class="q-atalhos">
             <summary>Atalhos de teclado</summary>
@@ -166,6 +170,10 @@ Pages.questoes = {
         const q = list[i], a = pickOf(q);
         b.className = (a ? (a.ok ? 'ok' : 'bad') : Store.latest(q.id) ? 'seen' : '') + (i === cur ? ' cur' : '');
         b.setAttribute('aria-current', i === cur ? 'step' : 'false');
+        const status = a ? (a.ok ? 'Acerto' : 'Erro') : Store.latest(q.id) ? 'Já vista' : 'Sem resposta';
+        const titulo = `Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))} · ${q.dif} · ${status}`;
+        b.title = titulo;
+        b.setAttribute('aria-label',titulo);
       });
       posEl.textContent = list.length ? `Questão ${cur + 1} de ${list.length}` : 'Nenhuma questão';
       countEl.textContent = list.length ? `${done} ${done === 1 ? 'respondida' : 'respondidas'} nesta sessão` : '';
@@ -209,7 +217,7 @@ Pages.questoes = {
       const prevA = !a && hist.length ? hist[hist.length - 1] : null;
       const texts = q.texto.map(id => BANK.textos[id]).filter(Boolean);
       wrapEl.innerHTML = `
-        <div class="q-meta"><p class="eyebrow">${q.materia}${SEP}${q.conteudo}${q.sub ? `<span class="q-sub"> › ${q.sub}</span>` : ''}</p><span>${q.dif}<i>/</i>${e ? `${examName(e)} · ${e.edicao}` : q.vest}</span></div>
+        <div class="q-meta"><p class="eyebrow">${q.materia}${SEP}${q.conteudo}${q.sub ? `<span class="q-sub"> › ${q.sub}</span>` : ''}</p><span><b class="q-nivel" data-nivel="${q.dif}">${q.dif}</b><i>/</i>${e ? `${examName(e)} · ${e.edicao}` : q.vest}</span></div>
         <h2 class="q-title serif" tabindex="-1">Questão ${q.n}${q.lingua ? `<small>${LANG_NAME[q.lingua]}</small>` : ''}</h2>
         ${prevA ? `<p class="q-prev">Tu já respondeu essa questão ${prevA.legado ? 'antes' : `em ${dm(prevA.at)}`} e ${prevA.ok ? 'acertou' : 'errou'}. Responder de novo vale como revisão: a primeira tentativa continua guardada.</p>` : ''}
         ${texts.length ? `<div class="q-texts">${texts.map(t => textHTML(t, texts.length === 1)).join('')}</div>` : ''}
@@ -249,7 +257,8 @@ Pages.questoes = {
       paintSess();
       availEl.innerHTML = availText();
       availEl.hidden = !free();
-      pager.innerHTML = list.map((q, k) => `<button data-q="${k}" aria-label="Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))}">${s.kind === 'prova' ? q.n : k + 1}</button>`).join('');
+      pager.querySelector('.pager-numeros').innerHTML = list.map((q,k) =>
+        `<button data-q="${k}" data-nivel="${q.dif}">${s.kind === 'prova' ? q.n : k+1}</button>`).join('');
       if (list[cur] && s.curId !== list[cur].id) Store.patchSession(s.id, { curId: list[cur].id }, false);
       if (!animate) return render();
       transicao(true);
@@ -353,7 +362,7 @@ Pages.questoes = {
       const open = pager.hidden;
       pager.hidden = !open; ptog.setAttribute('aria-expanded', String(open));
       ptog.textContent = open ? 'Esconder a lista' : 'Ver todas as questões';
-      if (open) gsap.from(pager.children, { autoAlpha: 0, y: 6, duration: .4, stagger: .004, ease: 'expo.out' });
+      if (open) gsap.from(pager.querySelectorAll("button"), { autoAlpha: 0, y: 6, duration: .35, stagger: { amount: .3 }, ease: 'expo.out' });
       ctx.refresh();
     });
     ctx.on(wrapEl, 'click', e => {
