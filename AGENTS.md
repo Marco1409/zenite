@@ -44,7 +44,7 @@ vendor (gsap, ScrollTrigger, SplitText, lenis)
 - Fontes Arimo e Tinos (Google Fonts).
 - Armazenamento: `localStorage`, com cópia em memória quando o navegador bloqueia.
 - Testes: Node 18+ e Playwright (Chromium).
-- Ferramentas de importação de provas: Python 3 com Pillow, mais `pdftotext` e `pdftoppm` do Poppler (`ferramentas/provas/`).
+- Ferramentas de importação de provas (`ferramentas/provas/`): do PDF ao JSON em Python 3 com Pillow e `pdftotext`/`pdftoppm` do Poppler; validação, importação, gabarito e empacotamento em Node, sem dependências.
 
 ## 4. Estrutura de pastas
 
@@ -106,14 +106,16 @@ zenite/
 cd testes
 npm install                 # só na primeira vez
 npx playwright install chromium   # só na primeira vez
-npm test                    # tudo: módulos → banco → contratos → fluxos → responsivo (~4 min)
-npm run rapido              # só módulos e banco, sem navegador (~1 s)
+npm test                    # tudo: módulos → validação → banco → importação → contratos → fluxos → responsivo (~4 min)
+npm run rapido              # módulos, banco e ferramentas, sem navegador (~3 s)
 ```
 
 | Teste | O que garante |
 |---|---|
 | `modulos.js` | todo arquivo está ligado no `index.html`; sintaxe; cada nome pego de `window.Z` foi publicado antes; nenhum nome publicado duas vezes |
+| `validacao.js` | cada JSON de prova segue o contrato; gabaritos oficiais guardados batem; `banco.js` em dia com os JSON |
 | `auditoria.js` | banco sem ids repetidos, duplicatas, gabarito inválido, texto de apoio ou imagem faltando, lacuna na numeração |
+| `importacao.js` | as ferramentas de `ferramentas/provas/` pegam cada tipo de erro e nunca deixam o banco pela metade (roda numa cópia) |
 | `contratos.js` | `Store.ext`, `extra` nas tentativas e rotas com `rota: true` (docs/CONTRATOS.md §5) |
 | `fluxos.js` | 59 verificações: usuário novo, sessões, retomada, provas, simulados, revisão, desempenho, XP sem duplicar, migração do formato antigo, duas abas, inatividade |
 | `responsivo.js` | nenhuma página rola na horizontal em iPhone 13, iPad e desktop 1440; sem erros no console |
@@ -140,7 +142,7 @@ O detalhe completo está em **`docs/CONTRATOS.md`**. Em resumo:
 4. **XP:** 5 por acerto, 100 por prova concluída. A sequência de dias fica. **Sem ranking.**
 5. **Cada um nos seus arquivos.** A tabela de donos está em `docs/CONTRATOS.md` §1. Arquivo compartilhado: só adição, em mudança pequena e separada (§7 do contrato).
 6. **Não edite `versoes/`.** São cópias congeladas. Tudo acontece em `app/`.
-7. **Não edite `app/provas/banco.js` à mão.** Use `ferramentas/provas/` e rode `node testes/auditoria.js`.
+7. **Não edite `app/provas/banco.js` à mão.** Prova nova ou corrigida entra por `node ferramentas/provas/importar.js`; gabarito oficial por `gabarito.js` (veja `ferramentas/provas/LEIAME.md`).
 8. **CSS:** a ordem dos `<link>` no `index.html` é a cascata, então não reordene. Regras de uma página ficam em `css/paginas/<página>.css`; uma funcionalidade nova pode ter o próprio `css/recursos/<nome>.css`, ligado no fim.
 9. **JS:** arquivo novo = IIFE + `'use strict'` + `const {…} = Z;` + `Object.assign(Z, {…})`. Rode `npm run modulos`.
 10. **Textos em português do Brasil**, no tom do site (direto, segunda pessoa "tu"). Comentários de código podem ser em português ou inglês.

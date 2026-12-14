@@ -31,7 +31,7 @@ Arquivos principais: `app/js/dados/*`, `app/js/servicos/sessoes.js`, `app/provas
 | C1 | **Contas individuais e autenticação** | `claude/contas` | Login (e-mail/senha ou link mágico), vários perfis por navegador usando o registro `zenite:perfis` já existente, tela de conta. Sem conta, continua funcionando como hoje (perfil `local`). | — |
 | C2 | **Persistência e sincronização** | `claude/sincronizacao` | Backend (a decidir com o Marco: Supabase/Firebase/próprio) guardando o documento `D`. Sincronização entre aparelhos com mesclagem por tentativa (`attempts` só cresce, então a união por `id` resolve) e por `ref` de XP. Exportar e importar o backup em JSON. A API da Store não muda. | C1 |
 | C3 | **Ampliação do banco de questões** | `claude/banco-<prova>` (uma por prova) | Novas provas reais (UFRGS 2026, PUCRS Inverno, anos anteriores), cada uma com JSON, figuras, PDF e gabarito oficial. `auditoria.js` limpo. | C4 ajuda |
-| C4 | **Importação e validação de provas** | `claude/importacao` | Ferramentas de `ferramentas/provas/` num fluxo único e documentado. Validação de esquema do JSON (campos do contrato §2), checagem de gabarito oficial contra o PDF de gabarito e relatório de diferenças. | — |
+| C4 [x] | **Importação e validação de provas** | `claude/importacao` (feita em `main-xuyfik`) | Ferramentas de `ferramentas/provas/` num fluxo único e documentado. Validação de esquema do JSON (campos do contrato §2), checagem de gabarito oficial contra o PDF de gabarito e relatório de diferenças. | — |
 | C5 | **Simulados e provas anteriores** | `claude/simulados` | Simulado montado (por matéria, por tamanho, misto UFRGS/PUCRS), tempo oficial por prova, folha de respostas, histórico de tentativas de cada prova, provas anteriores navegáveis por ano. | C3 para mais provas |
 
 ## CODEX: estudo inteligente, análise e experiência
@@ -67,6 +67,11 @@ Ordem sugerida: X1 → X2 → X4 → X3 → X6 → X5 → X7, com X8 em paralelo
 
 <!-- Formato: - [ ] (de → para) pedido · branch onde será feito -->
 - (vazio)
+
+## Andamento do Claude Code
+
+- 2026-12-14 · **C4 feita**: `validar.js`, `importar.js`, `gabarito.js`, `empacotar.js` (substitui o `pack.py`), gabaritos oficiais da PUCRS 2026 e 2027 guardados e conferidos (160/160), testes `validacao.js` e `importacao.js`. Os arquivos ficam só em `ferramentas/provas/`, `testes/` e `docs/`; nada de `app/js` nem das páginas do Codex foi tocado.
+- Próxima: C3 (gabarito oficial da UFRGS 2027 e novas provas) e C5 (simulados). C1/C2 aguardam a escolha do backend.
 
 ## Mudanças compartilhadas
 

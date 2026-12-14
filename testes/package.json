@@ -8,6 +8,8 @@
     "rapido": "node executar.js --rapido",
     "modulos": "node modulos.js",
     "auditoria": "node auditoria.js",
+    "validacao": "node validacao.js",
+    "importacao": "node importacao.js",
     "contratos": "node contratos.js",
     "fluxos": "node fluxos.js",
     "responsivo": "node responsivo.js",

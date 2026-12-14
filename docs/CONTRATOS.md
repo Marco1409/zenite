@@ -22,7 +22,7 @@ Este documento é a fronteira entre o trabalho do **Claude Code** e do **Codex**
 
 ## 2. Banco de questões (`window.ZBank`), somente leitura em tempo de execução
 
-Gerado por `ferramentas/provas/pack.py` a partir dos JSON em `app/provas/`. **Nunca edite `banco.js` à mão.**
+Gerado por `ferramentas/provas/empacotar.js` a partir dos JSON em `app/provas/`. **Nunca edite `banco.js` à mão.** Prova nova entra por `ferramentas/provas/importar.js`, que valida antes de gravar (veja `ferramentas/provas/LEIAME.md`).
 
 ```js
 ZBank = {
@@ -59,7 +59,8 @@ ZBank = {
 Regras:
 - `questao.id` e `prova.id` não mudam nunca. Corrigir uma questão = mudar o conteúdo, mantendo o id.
 - Imagens moram em `app/provas/<id-da-prova>/` e são referenciadas como `provas/<id>/arquivo.webp`.
-- Toda mudança no banco passa por `node testes/auditoria.js` sem problemas.
+- Toda mudança no banco passa por `node ferramentas/provas/validar.js` e `node testes/auditoria.js` sem erros.
+- Gabarito oficial guardado em `ferramentas/provas/gabaritos/<id>.txt` é a referência: o validador acusa qualquer resposta do JSON que discorde dele.
 
 ## 3. Dados do aluno (localStorage)
 
