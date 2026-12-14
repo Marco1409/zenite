@@ -133,6 +133,7 @@ Pages.desempenho = {
         <span class="range-note" data-k="range">${dm(p.from + 'T12:00')}${p.from !== p.to ? ` a ${dm(p.to + 'T12:00')}` : ''}</span>
       </div>
       <p class="perf-note" data-k="note">${perfNote(p)}</p>
+      <p class="estudo"><a class="link" href="#/aprovacao">Rumo à aprovação · notas, metas e incidência ↗</a></p>
       <nav class="estudo-saltos" aria-label="Ir para análise">
         <button data-salto=".conf-painel">Confiança</button>
         <button data-salto="[data-analise]">Tempo e evolução</button>
