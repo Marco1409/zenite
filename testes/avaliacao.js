@@ -15,7 +15,7 @@ const {chromium,devices,page,U,D}=require('./lib.js');
     }
     await go('inicio','[data-plano]');
     assert.deepEqual(await p.evaluate(()=>[ZBank.questoes.length,ZBank.info.problemas.length,Store.examQs('ufrgs-2027-d2').length,Store.query().length]),[295,0,60,0]);
-    assert.equal(await p.evaluate(()=>ZBank.questoes.filter(q=>Z.comentario(q)).length),8);
+    assert.equal(await p.evaluate(()=>ZBank.questoes.filter(q=>Z.comentario(q)).length),20);
     await p.evaluate(()=>Store.openSession({kind:'rec',key:'test',title:'Química',qids:['pucrs-2027-verao-39']}));
     await go('questoes','.q-title');
     await click('[data-favorito]');
