@@ -22,6 +22,7 @@ async function answer(p, right) {
 const clickR = async (p, sel) => { await p.$eval(sel, e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(1300); await p.click(sel); };
 const next = async p => { await p.click('[data-next]'); await p.waitForTimeout(800); };
 const filterTo = async (p, mat, cont) => {
+  if (!await p.locator('[data-clear]').isVisible()) await p.click('[data-ftoggle]');
   await p.click('[data-clear]');
   await p.locator('[data-multi="mat"] details').evaluate(d => d.open = true);
   await p.locator(`[data-disc][value="${mat}"]`).check();

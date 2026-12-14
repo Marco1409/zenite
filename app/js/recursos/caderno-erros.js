@@ -2,8 +2,46 @@
 'use strict';
 const Z = window.Z;
 const { BANK, Store, CONFIANCA, esc, filtro, treinar, nn, dm, ARR } = Z;
-const causas = [['', 'Sem classificação'], ['conteudo', 'Conteúdo'], ['distracao', 'Distração'], ['chute', 'Chute'], ['tempo', 'Tempo']];
+const causas = [['', 'Sem classificação'], ['conteudo', 'Conteúdo'], ['interpretacao','Interpretação'], ['calculo','Cálculo'], ['duas','Entre duas alternativas'], ['distracao', 'Distração'], ['chute', 'Chute'], ['tempo', 'Tempo']];
 const dados = () => Store.ext('caderno-erros');
+function causaDe(a) {
+  const d = dados(), atual = d[a.qid];
+  return d.porTentativa?.[a.id] ?? (atual?.tentativa && atual.tentativa !== a.id ? undefined : atual?.causa) ?? (a.extra?.confianca === 'chute' ? 'chute' : '');
+}
+function imediato(q,a) {
+  return `<div class="erro-agora" data-tentativa="${esc(a.id)}">
+    <b>Por que tu errou?</b>
+    ${filtro('data-motivo','Motivo do erro',causas,causaDe(a))}
+    <textarea rows="2" maxlength="1200" placeholder="O que vale lembrar na próxima vez?" data-lembrete aria-label="Nota no caderno de erros">${esc(dados()[q.id]?.nota||'')}</textarea>
+    <small>Salvo automaticamente no caderno de erros</small></div>`;
+}
+function atualizar(id,a,campo,valor) {
+  const d=dados();
+  if (campo==='causa') {
+    if (!d.porTentativa) d.porTentativa={};
+    d.porTentativa[a.id]=valor;
+  }
+  const ultimo = Store.history(id).filter(t=>!t.ok).pop();
+  if (campo==='nota' || a.id === ultimo?.id) d[id]={...d[id],[campo]:valor,...(campo==='causa'?{tentativa:a.id}:{})};
+  Store.save();
+}
+function registrar(root,ctx) {
+  ctx.on(root,'input',e=>{
+    if (!e.target.matches('[data-motivo],[data-lembrete]')) return;
+    const a=Store.attById(e.target.closest('[data-tentativa]').dataset.tentativa);
+    if (a) atualizar(a.qid,a,e.target.matches('[data-motivo]')?'causa':'nota',e.target.value);
+  });
+}
+function relatorio(lista,causa) {
+  const ids=new Set(lista.map(x=>x.q.id));
+  const erros=Store.query().filter(a=>!a.ok && ids.has(a.qid) && (causa==='todas'||causaDe(a)===causa));
+  if (!erros.length) return '';
+  return `<details><summary>Motivos · ${nn(erros.length,'tentativa errada','tentativas erradas')}</summary>
+    ${causas.map(([k,nome])=>{
+      const n=erros.filter(a=>causaDe(a)===k).length;
+      return n?`<p class="estudo-row">${nome} · ${n} (${Math.round(100*n/erros.length)}%)</p>`:'';
+    }).join('')}</details>`;
+}
 function historico() {
   const erros = new Map();
   for (const a of Store.query()) {
@@ -13,7 +51,7 @@ function historico() {
   }
   return [...erros.values()].sort((x, y) => y.a.at - x.a.at).map(({ a, n }) => {
     const q = Store.byId(a.qid), ficha = dados()[q.id] || {};
-    const causa = ficha.causa ?? (a.extra?.confianca === 'chute' ? 'chute' : '');
+    const causa = causaDe(a);
     return { a, q, n, causa, nota: ficha.nota || '', corrigida: Store.latest(q.id).ok };
   });
 }
@@ -59,14 +97,12 @@ function mount(root, ctx) {
       return itens.length ? `<details open><summary>${nome} · ${nn(itens.length,'questão','questões')}</summary><ul>${itens.map(ficha).join('')}</ul></details>` : '';
     });
     out.innerHTML = `<div class="estudo-acoes"><span role="status">${lista.length ? nn(lista.length,'questão','questões') : 'Nenhuma questão com esses filtros.'}</span>
-      ${lista.length ? `<button class="btn btn-blue" data-refazer-filtro>Refazer só estas ${ARR}</button>` : '<button class="link" data-erro-limpar>Limpar filtros</button>'}</div>${grupos.join('')}`;
+      ${lista.length ? `<button class="btn btn-blue" data-refazer-filtro>Refazer só estas ${ARR}</button>` : '<button class="link" data-erro-limpar>Limpar filtros</button>'}</div>${relatorio(lista,causa)}${grupos.join('')}`;
     ctx.refresh();
   }
   function guardar(el, campo) {
     const id = el.closest('[data-ficha]').dataset.ficha;
-    const d = dados();
-    d[id] = { ...d[id], [campo]: el.value };
-    Store.save();
+    atualizar(id,lista.find(x=>x.q.id===id).a,campo,el.value);
     return id;
   }
   ctx.on(box, 'input', e => { if (e.target.matches('[data-nota]')) guardar(e.target, 'nota'); });
@@ -90,6 +126,6 @@ function mount(root, ctx) {
   ctx.on(out, 'toggle', () => ctx.refresh(), true);
   pintar();
 }
-const CadernoErros = { html, mount };
+const CadernoErros = { html, mount, imediato, registrar, causaDe };
 Object.assign(Z, { CadernoErros });
 })();

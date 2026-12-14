@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  ARR, BANK, CHECK, CHEV, CONFIANCA, Foco, IMG, KIND_NAME, LANGS, LANG_NAME, LETTERS,
+  ARR, BANK, CHECK, CHEV, CONFIANCA, CadernoErros, Resolucao, Foco, IMG, KIND_NAME, LANGS, LANG_NAME, LETTERS,
   Pages, SEARCH, SEP, Sess, Store, YEARS, appFoot, appHeader, bankConts,
   bankMats, blockHTML, dm, esc, examName, examOf, nn, norm, qLang, qText,
   resumeSpec, runWord, sessProgress, textHTML
@@ -87,6 +87,7 @@ Pages.questoes = {
             <div class="pager-numeros"></div>
           </div>
           ${Foco.html()}
+          ${Resolucao.painel()}
           <details class="q-atalhos">
             <summary>Atalhos de teclado</summary>
             <p><kbd>A</kbd> a <kbd>E</kbd> ou <kbd>1</kbd> a <kbd>5</kbd> para marcar uma alternativa. Usa ↑ e ↓ nas alternativas. <kbd>Enter</kbd> confirma a alternativa em foco.</p>
@@ -159,6 +160,12 @@ Pages.questoes = {
         ${s.note && !free() ? `<p class="qs-note">${esc(s.note)}</p>` : ''}
         ${s.kind === 'prova' ? `<p class="qs-note">Prova completa, na ordem do caderno, ${(l => l ? `com ${LANG_NAME[l].toLowerCase()} de língua estrangeira` : 'sem língua estrangeira')(Store.langFor(s.eid))}. O progresso desta prova conta só o que tu responde aqui. Termina as ${s.qids.length} e ganha +${Store.XP.prova} XP.</p>` : ''}`;
       filters.classList.toggle('dim', !free());
+      $('.qb').classList.toggle('dirigida',!free());
+      if (!free() && !filters.dataset.sessao) {
+        filters.classList.remove('open');
+        $('[data-ftoggle]').setAttribute('aria-expanded','false');
+      }
+      filters.dataset.sessao=free()?'':s.id;
       const lock = $('[data-flock]');
       lock.hidden = free();
       lock.textContent = 'Os filtros valem só no banco livre. Esta sessão tem as questões dela.';
@@ -171,18 +178,20 @@ Pages.questoes = {
         b.className = (a ? (a.ok ? 'ok' : 'bad') : Store.latest(q.id) ? 'seen' : '') + (i === cur ? ' cur' : '');
         b.setAttribute('aria-current', i === cur ? 'step' : 'false');
         const status = a ? (a.ok ? 'Acerto' : 'Erro') : Store.latest(q.id) ? 'Já vista' : 'Sem resposta';
-        const titulo = `Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))} · ${q.dif} · ${status}`;
+        const titulo = `Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))} · ${$('.qs').classList.contains('sem-pistas') ? '' : q.dif+' · '}${status}`;
         b.title = titulo;
         b.setAttribute('aria-label',titulo);
       });
       posEl.textContent = list.length ? `Questão ${cur + 1} de ${list.length}` : 'Nenhuma questão';
-      countEl.textContent = list.length ? `${done} ${done === 1 ? 'respondida' : 'respondidas'} nesta sessão` : '';
+      const acertos = list.filter(q=>pickOf(q)?.ok).length;
+      countEl.textContent = list.length ? `${Math.round(100*done/list.length)}% · ${nn(acertos,'acerto','acertos')} · ${nn(done-acertos,'erro','erros')}` : '';
       barEl.style.transform = `scaleX(${list.length ? done / list.length : 0})`;
     };
 
     const feedbackHTML = (q, a, res) => {
-      const ok = a.ok, L = LETTERS[q.resposta], e = examOf(q.prova), off = e && e.gabarito === 'oficial';
-      const src = q.anulada ? `Questão anulada pela ${q.vest}: vale como acerto pra todo mundo.` : `Letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}.`;
+      const ok = a.ok, L = LETTERS[q.resposta], e = examOf(q.prova), off = q.gabarito === 'oficial' || e?.gabarito === 'oficial';
+      const fonte = off ? 'oficial' : q.externo ? 'de referência (Clique Vestibular)' : 'do Zênite';
+      const src = q.anulada ? `Questão anulada pela ${q.vest}: vale como acerto pra todo mundo.` : `Letra ${L}, pelo gabarito ${fonte}.`;
       const last = cur >= list.length - 1, rest = list.filter(x => !s.picks[x.id]).length;
       const next = `<button class="btn btn-blue" data-next>${!last ? 'Próxima questão' : rest ? 'Ir pra que falta' : s.kind === 'prova' ? 'Ver as provas' : s.kind === 'revisao' || s.kind === 'erradas' ? 'Voltar pra revisão' : 'Ver desempenho'} ${ARR}</button>`;
       const xp = res && res.events.find(ev => ev.reason && ev.reason.startsWith('Acerto'));
@@ -191,11 +200,11 @@ Pages.questoes = {
       const redo = !a.first ? `<p class="redo">Tentativa ${Store.history(q.id).indexOf(a) + 1} nesta questão: conta como revisão, não muda a taxa principal${ok && !xp ? '; o XP dela já tinha sido ganho' : ''}.</p>` : '';
       const grau = CONFIANCA.find(c => c.id === a.extra?.confianca);
       const registro = grau ? `<p class="redo">Tua escolha foi “${grau.label}”.${!ok && grau.id === 'certeza' ? ' Esse erro pode indicar um ponto cego.' : ''}</p>` : '';
-      return ok
+      return (ok
         ? `<div class="feedback right"><div class="tx"><h3>${q.anulada ? 'Questão anulada' : res && res.run >= 2 ? runWord(res.run) : 'Acertou!'}</h3><p>${src}</p>${registro}${redo}</div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div>${xpTag}</div>
            <div class="q-act">${next}<span class="side">${r} de ${done.length} certas nesta sessão</span></div>`
-        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}. Vale rever ${q.conteudo.toLowerCase()}. Ela já está na tua revisão.</p>${registro}${redo}</div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
-           <div class="q-act">${next}<button class="side link" data-save-q>${Store.state.saved[q.id] ? 'Salva' : 'Salvar questão'}</button></div>`;
+        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${fonte}. Vale rever ${q.conteudo.toLowerCase()}. Ela já está na tua revisão.</p>${registro}${redo}</div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
+           <div class="q-act">${next}</div>`) + Resolucao.depois(q,a);
     };
 
     const emptyHTML = () => free()
@@ -213,12 +222,13 @@ Pages.questoes = {
       sel = null; busy = false;
       if (!list.length) { $('[data-leitor]').textContent = 'Nenhuma questão com esses filtros.'; ferramentas.render(s,null); wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
       const q = list[cur], a = pickOf(q), e = examOf(q.prova), hist = Store.history(q.id);
-      $('[data-leitor]').textContent = `Questão ${cur+1} de ${list.length}. ${q.materia}. ${q.conteudo}.`;
+      $('[data-leitor]').textContent = `Questão ${cur+1} de ${list.length}.${$('.qs').classList.contains('sem-pistas') ? '' : ' '+q.materia+'. '+q.conteudo+'.'}`;
       const prevA = !a && hist.length ? hist[hist.length - 1] : null;
       const texts = q.texto.map(id => BANK.textos[id]).filter(Boolean);
       wrapEl.innerHTML = `
         <div class="q-meta"><p class="eyebrow">${q.materia}${SEP}${q.conteudo}${q.sub ? `<span class="q-sub"> › ${q.sub}</span>` : ''}</p><span><b class="q-nivel" data-nivel="${q.dif}">${q.dif}</b><i>/</i>${e ? `${examName(e)} · ${e.edicao}` : q.vest}</span></div>
         <h2 class="q-title serif" tabindex="-1">Questão ${q.n}${q.lingua ? `<small>${LANG_NAME[q.lingua]}</small>` : ''}</h2>
+        ${Resolucao.ferramentas(q,a,s)}
         ${prevA ? `<p class="q-prev">Tu já respondeu essa questão ${prevA.legado ? 'antes' : `em ${dm(prevA.at)}`} e ${prevA.ok ? 'acertou' : 'errou'}. Responder de novo vale como revisão: a primeira tentativa continua guardada.</p>` : ''}
         ${texts.length ? `<div class="q-texts">${texts.map(t => textHTML(t, texts.length === 1)).join('')}</div>` : ''}
         <div class="q-stem">${q.enunciado.map(blockHTML).join('')}</div>
@@ -238,7 +248,7 @@ Pages.questoes = {
             <legend>Grau de confiança <span>(opcional)</span></legend>
             <div class="chips">${CONFIANCA.map(c => `<button type="button" class="chip" data-confianca="${c.id}" aria-pressed="false">${c.label}</button>`).join('')}</div>
           </fieldset>
-          <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${e && e.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
+          <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${q.gabarito === 'oficial' || e?.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
           <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
       ferramentas.render(s,q);
       if (!a && s.sel && s.sel.qid === q.id) select(s.sel.i, true);
@@ -306,7 +316,9 @@ Pages.questoes = {
       const btn = wrapEl.querySelector('[data-confirm]');
       if (btn) btn.disabled = true;
       const confianca = wrapEl.querySelector('[data-confianca].on')?.dataset.confianca;
-      const res = Store.answer(q, sel, { sid: s.id, extra: confianca ? { confianca } : undefined });
+      const revisa=Store.ext('revisao-espacada').origens?.[s.id]?.[q.id];
+      const extra={...(confianca?{confianca}:{}),...(revisa?{revisa}:{})};
+      const res = Store.answer(q, sel, { sid: s.id, extra:Object.keys(extra).length?extra:undefined });
       if (res.dup) {
         busy = false;
         if (btn) btn.disabled = false;
@@ -329,6 +341,8 @@ Pages.questoes = {
       }
       const after = wrapEl.querySelector('.q-after');
       gsap.to(after, { autoAlpha: 0, y: 8, duration: .2, onComplete() {
+        if (!after.isConnected) return;
+        wrapEl.querySelector('.extras-q').outerHTML=Resolucao.ferramentas(q,res.att,s);
         after.innerHTML = feedbackHTML(q, res.att, res);
         gsap.fromTo(after, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .8, ease: 'expo.out' });
         const fb = after.querySelector('.feedback');
@@ -399,8 +413,6 @@ Pages.questoes = {
       if (e.target.closest('[data-clear2]')) return clear();
       if (e.target.closest('[data-free]')) return switchTo(Sess.free(false));
       if (e.target.closest('[data-next]')) return nextStep();
-      const sv = e.target.closest('[data-save-q]');
-      if (sv) { const on = Store.toggleSaved(list[cur].id); sv.textContent = on ? 'Salva' : 'Salvar questão'; ctx.toast(on ? 'Questão salva' : 'Tirada das salvas'); }
     });
     ctx.on(sessEl, 'change', e => { const sw = e.target.closest('[data-switch]'); if (!sw) return; const x = Store.data.sessions[sw.value]; if (x) switchTo(Store.openSession(resumeSpec(x))); });
     ctx.on(sessEl, 'click', e => {
@@ -599,6 +611,8 @@ Pages.questoes = {
     let tSearch = 0;
     ctx.on($('[data-search]'), 'input', e => { clearTimeout(tSearch); tSearch = setTimeout(() => { F.q = e.target.value.trim(); if (!free()) { s = Sess.free(false).s; paintSess(); } reload(); }, 220); });
 
+    CadernoErros.registrar(root,ctx);
+    Resolucao.mount(root,ctx,()=>({q:list[cur],lista:list}),()=>{ if (!wrapEl.inert) render(); });
     paintFilters();
     reload(false);
   },
