@@ -8,6 +8,12 @@ const cur = p => p.evaluate(() => { const s = Store.active(); const q = Store.by
 const data = p => p.evaluate(() => JSON.parse(localStorage.getItem('zenite:v3:local')));
 const go = async (p, h) => { await p.evaluate(h => (location.hash = h), h); await p.waitForTimeout(1100); };
 const txt = (p, sel) => p.$eval(sel, e => e.innerText.replace(/\s+/g, ' ').trim()).catch(() => null);
+// Os contadores só iniciam quando o cartão aparece na tela.
+async function revelar(p, seletor) {
+  await p.locator(seletor).first().evaluate(el=>el.scrollIntoView({block:'center'}));
+  await p.locator(seletor).first().waitFor({state:'visible'});
+  await p.waitForTimeout(1800);
+}
 const statV = (p, root, i) => p.$$eval(`${root} .stat`, (els, i) => els[i] && els[i].querySelector('.stat-v').innerText.trim() + ' || ' + els[i].querySelector('.stat-s').innerText.trim(), i);
 async function skipAnulada(p) { for (let k = 0; k < 5; k++) { const c = await cur(p); if (!c.anul) return; await p.click('[data-pager-toggle]'); const b = await p.$$('.pager button'); await b[k + 1].click(); await p.waitForTimeout(700); await p.click('[data-pager-toggle]'); } }
 async function answer(p, right) {
@@ -42,11 +48,13 @@ const filterTo = async (p, mat, cont) => {
   /* 1 — novo usuário */
   {
     const d = await data(p);
+    await revelar(p,'.home .stats');
     const home = [await statV(p, '.stats', 0), await statV(p, '.stats', 1), await statV(p, '.stats', 2), await statV(p, '.stats', 3)];
     ok('T1 dados salvos começam vazios', d.attempts.length === 0 && d.xp.length === 0 && Object.keys(d.study).length === 0, { attempts: d.attempts.length, xp: d.xp.length });
     ok('T1 Início: nível 1, 0 XP, taxa —, 0 questões, 0 dias', /^1 \|\| 0 de 230 XP/.test(home[0]) && /^— \|\|/.test(home[1]) && /^0 \|\|/.test(home[2]) && /^0 dias/.test(home[3]), home);
     ok('T1 Início: sem sessão em andamento', /Nenhuma sessão em andamento/.test(await txt(p, '.continue')));
     await go(p, '#/perfil');
+    await revelar(p,'.rev-none');
     const prof = await txt(p, '.tab-panel[data-panel="0"]');
     ok('T1 Perfil: nenhuma sessão, nada pra revisar', /Nenhuma sessão aberta/.test(prof) && /Nada pra revisar/.test(prof));
     const bad = await p.$$eval('.badge:not(.locked)', l => l.length);
@@ -73,6 +81,7 @@ const filterTo = async (p, mat, cont) => {
     const r = await statV(p, '[data-k="cards"]', 0);
     ok('T2 Desempenho 100% com aviso de amostra pequena', /^100% \|\| 1 de 1 na primeira tentativa · amostra pequena/.test(r), r);
     await go(p, '#/inicio');
+    await revelar(p,'.home .stats');
     ok('T2 Início mostra sequência de 1 dia', /^1 dia/.test(await statV(p, '.stats', 3)));
   }
 
@@ -206,6 +215,7 @@ const filterTo = async (p, mat, cont) => {
     const n = await p.evaluate(() => Store.analyze(Store.query()));
     const xp = await p.evaluate(() => Store.state.total);
     await go(p, '#/inicio'); await p.waitForTimeout(2000);
+    await revelar(p,'.home .stats');
     const home = await statV(p, '.stats', 2), rate = await statV(p, '.stats', 1);
     await go(p, '#/perfil');
     const donut = await p.$eval('.donut b span', e => e.getAttribute('data-count')), xpP = await txt(p, '[data-live="total"]');
