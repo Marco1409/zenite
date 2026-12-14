@@ -600,13 +600,14 @@ const runWord = n => n > 20 ? `${n} acertos seguidos!` : `${NUM_WORD[n]} acertos
 
 /* ── the real bank (provas/banco.js) ── */
 const BANK = window.ZBank || { provas: [], textos: {}, questoes: [] };
-const MAT_ORDER = ['Português', 'Literatura', 'Espanhol', 'Inglês', 'Matemática', 'Física', 'Química', 'Biologia', 'História', 'Geografia'];
+const MAT_ORDER = ['Português', 'Literatura', 'Espanhol', 'Inglês', 'Alemão', 'Matemática', 'Física', 'Química', 'Biologia', 'História', 'Geografia'];
 const bankMats = () => MAT_ORDER.filter(m => BANK.questoes.some(q => q.materia === m));
 const bankConts = m => [...new Set(BANK.questoes.filter(q => m === 'all' || q.materia === m).map(q => q.conteudo))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const YEARS = BANK.questoes.length ? [Math.min(...BANK.questoes.map(q => q.ano)), Math.max(...BANK.questoes.map(q => q.ano))] : [today.getFullYear(), today.getFullYear()];
 const examOf = id => BANK.provas.find(e => e.id === id);
 const examName = e => `${e.vestibular} ${e.ano}`;
-const LANG_NAME = { es: 'Espanhol', en: 'Inglês' };
+const LANG_NAME = { es: 'Espanhol', en: 'Inglês', de: 'Alemão' };
+const LANGS = [...new Set(BANK.provas.flatMap(e => e.linguas || []))].sort((a, b) => Object.keys(LANG_NAME).indexOf(a) - Object.keys(LANG_NAME).indexOf(b));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const plain = s => String(s).replace(/<[^>]+>/g, ' ');
 const norm = s => plain(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -629,7 +630,7 @@ function textHTML(t, open) {
       ${t.intro ? `<p class="q-text-intro">${t.intro}</p>` : ''}
       ${t.author ? `<p class="q-text-by">${t.author}</p>` : ''}
       ${t.img ? `<img src="${t.img}" alt="" loading="lazy">` : ''}
-      <ol class="q-lines${t.numbered ? '' : ' prose'}">${t.lines.map((l, i) => `<li>${t.numbered ? `<i>${n2(i)}</i>` : ''}<span>${l}</span></li>`).join('')}</ol>
+      <ol class="q-lines${t.numbered ? '' : t.verse ? ' verse' : ' prose'}">${t.lines.map((l, i) => `<li>${t.numbered ? `<i>${n2(i)}</i>` : ''}<span>${l}</span></li>`).join('')}</ol>
       ${t.nota ? `<p class="q-text-note">${t.nota}</p>` : ''}
       ${t.src ? `<cite>${t.src}</cite>` : ''}
     </div>
@@ -674,7 +675,7 @@ Pages.questoes = {
             <div class="seg chips" role="group" aria-label="Dificuldade" data-dif>${['Fácil', 'Média', 'Difícil'].map(d => `<button class="chip" data-d="${d}" aria-pressed="false">${d}</button>`).join('')}</div>
           </div>
           <div class="fl-group"><p>Língua estrangeira</p>
-            <div class="seg chips" role="group" aria-label="Língua estrangeira" data-lang><button class="chip" data-l="es">Espanhol</button><button class="chip" data-l="en">Inglês</button></div>
+            <div class="seg chips" role="group" aria-label="Língua estrangeira" data-lang>${LANGS.map(l => `<button class="chip" data-l="${l}">${LANG_NAME[l]}</button>`).join('')}</div>
           </div>
           <div class="checks">
             ${[['novas', 'Só não respondidas'], ['erradas', 'Só as que errei'], ['salvas', 'Questões salvas']].map(([k, t]) => `<label class="cb"><input type="checkbox" data-chk="${k}"><span class="box">${CHECK}</span>${t}</label>`).join('')}
@@ -708,7 +709,7 @@ Pages.questoes = {
 
     /* which questions are in the session */
     const build = () => {
-      const lang = q => !q.lingua || q.lingua === S.lang;
+      const lang = q => !q.lingua || q.lingua === Store.langFor(q.prova);
       if (S.focus && examOf(S.focus)) return Store.examQs(S.focus);
       const words = norm(F.q).split(/\s+/).filter(Boolean);
       return BANK.questoes.filter(q => lang(q)
@@ -718,7 +719,7 @@ Pages.questoes = {
         && q.ano >= F.y0 && q.ano <= F.y1
         && (!F.dif.length || F.dif.includes(q.dif))
         && (!F.chk.includes('novas') || S.answers[q.id] === undefined)
-        && (!F.chk.includes('erradas') || (S.answers[q.id] !== undefined && S.answers[q.id] !== q.resposta))
+        && (!F.chk.includes('erradas') || (S.answers[q.id] !== undefined && !Store.isRight(q, S.answers[q.id])))
         && (!F.chk.includes('salvas') || S.saved[q.id])
         && (!words.length || (t => words.every(w => t.includes(w)))(qText(q))));
     };
@@ -726,7 +727,7 @@ Pages.questoes = {
     const paintPager = () => {
       pager.querySelectorAll('button').forEach((b, i) => {
         const q = list[i], a = S.answers[q.id];
-        b.className = (a === undefined ? '' : a === q.resposta ? 'ok' : 'bad') + (i === cur ? ' cur' : '');
+        b.className = (a === undefined ? '' : Store.isRight(q, a) ? 'ok' : 'bad') + (i === cur ? ' cur' : '');
         b.setAttribute('aria-current', i === cur ? 'step' : 'false');
       });
       const st = Store.stats(list);
@@ -735,19 +736,19 @@ Pages.questoes = {
 
     const feedbackHTML = (q, ok, run) => {
       const st = Store.stats(list);
-      const L = LETTERS[q.resposta];
+      const L = LETTERS[q.resposta], e = examOf(q.prova), off = e && e.gabarito === 'oficial';
+      const src = q.anulada ? `Questão anulada pela ${q.vest}: vale como acerto pra todo mundo.` : `Letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}.`;
       const next = `<button class="btn btn-blue" data-next>${cur < list.length - 1 ? 'Próxima questão' : S.focus ? 'Ver as provas' : 'Ver desempenho'} ${ARR}</button>`;
       return ok
-        ? `<div class="feedback right"><div class="tx"><h3>${run >= 2 ? runWord(run) : 'Acertou!'}</h3><p>Letra ${L}, pelo gabarito do Zênite.</p></div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div><span class="xp">+${Store.XP.acerto} XP</span></div>
+        ? `<div class="feedback right"><div class="tx"><h3>${q.anulada ? 'Questão anulada' : run >= 2 ? runWord(run) : 'Acertou!'}</h3><p>${src}</p></div><div class="who"><img src="${IMG.comemora}" alt="" width="1100" height="1100"></div><span class="xp">+${Store.XP.acerto} XP</span></div>
            <div class="q-act">${next}<span class="side">${st.right} acertos em ${st.answered} questões</span></div>`
-        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito do Zênite. Vale rever ${q.conteudo.toLowerCase()}.</p></div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
+        : `<div class="feedback wrong"><div class="tx"><h3>Onde foi a confusão?</h3><p>A resposta é a letra ${L}, pelo gabarito ${off ? 'oficial' : 'do Zênite'}. Vale rever ${q.conteudo.toLowerCase()}.</p></div><div class="who"><img src="${IMG.pensando}" alt="" width="1100" height="1100"></div></div>
            <div class="q-act">${next}<button class="side link" data-save-q>${S.saved[q.id] ? 'Salva na revisão' : 'Salvar pra revisão'}</button></div>`;
     };
 
     const emptyHTML = () => {
-      const onlyU = F.vest.length === 1 && F.vest[0] === 'UFRGS';
-      return `<div class="q-empty"><h2 class="serif">${onlyU ? 'A UFRGS chega em breve.' : 'Nenhuma questão com esses filtros.'}</h2>
-        <p>${onlyU ? 'Por enquanto o banco tem as provas de Medicina da PUCRS. As da UFRGS são as próximas.' : 'Tira algum filtro ou limpa a busca pra ver mais questões.'}</p>
+      return `<div class="q-empty"><h2 class="serif">Nenhuma questão com esses filtros.</h2>
+        <p>Tira algum filtro ou limpa a busca pra ver mais questões.</p>
         <button class="btn btn-blue" data-clear2>Limpar filtros ${ARR}</button></div>`;
     };
 
@@ -765,14 +766,15 @@ Pages.questoes = {
           ${q.alternativas.map((t, i) => {
             let cls = '', msg = '';
             if (answered) {
-              if (i === q.resposta) { cls = ' right'; msg = a === q.resposta ? 'Acertou!' : 'Correta'; }
+              if (q.anulada) { if (i === a) { cls = ' right'; msg = 'Anulada'; } }
+              else if (i === q.resposta) { cls = ' right'; msg = a === q.resposta ? 'Acertou!' : 'Correta'; }
               else if (i === a) { cls = ' wrong'; msg = 'Tua resposta'; }
             }
             return `<button class="opt${cls}${t.startsWith('<img') ? ' opt-img' : ''}" data-i="${i}" role="radio" aria-checked="${answered && i === a}"${answered ? ' disabled' : ''}><span class="l">${LETTERS[i]}</span><span class="t">${t}</span><span class="msg">${msg}</span></button>`;
           }).join('')}
         </div>
-        <div class="q-after">${answered ? feedbackHTML(q, a === q.resposta, a === q.resposta ? Math.max(1, S.run) : 0) : `
-          <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. Gabarito do Zênite, não oficial.</span><span>${cur + 1} de ${list.length}</span></div>
+        <div class="q-after">${answered ? feedbackHTML(q, Store.isRight(q, a), Store.isRight(q, a) ? Math.max(1, S.run) : 0) : `
+          <div class="q-hint"><span>Confirma a alternativa pra ver a resposta. ${e && e.gabarito === 'oficial' ? 'Gabarito oficial.' : 'Gabarito do Zênite, ainda sem o oficial.'}</span><span>${cur + 1} de ${list.length}</span></div>
           <div class="q-act"><button class="btn btn-blue" data-confirm disabled>Confirmar resposta ${ARR}</button></div>`}</div>`;
       paintPager();
       ctx.refresh && ctx.refresh();
@@ -788,7 +790,7 @@ Pages.questoes = {
       const ex = S.focus && examOf(S.focus);
       sessEl.textContent = ex ? `${ex.titulo}` : list.length ? `Sessão de ${list.length} ${list.length === 1 ? 'questão' : 'questões'}` : 'Sessão vazia';
       focusEl.hidden = !ex;
-      if (ex) focusEl.innerHTML = `<span>Prova completa, na ordem do caderno, com ${LANG_NAME[S.lang].toLowerCase()} de língua estrangeira. Termina as ${list.length} e ganha +${Store.XP.prova} XP.</span><button class="link" data-unfocus>Voltar aos filtros</button>`;
+      if (ex) focusEl.innerHTML = `<span>Prova completa, na ordem do caderno, ${(l => l ? `com ${LANG_NAME[l].toLowerCase()} de língua estrangeira` : 'sem língua estrangeira')(Store.langFor(ex.id))}. Termina as ${list.length} e ganha +${Store.XP.prova} XP.</span><button class="link" data-unfocus>Voltar aos filtros</button>`;
       root.querySelector('.qb-filters').classList.toggle('dim', !!ex);
       pager.innerHTML = list.map((q, k) => `<button data-q="${k}" aria-label="Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))}">${ex ? q.n : k + 1}</button>`).join('');
       if (list[cur]) Store.setCur(list[cur].id);
@@ -831,9 +833,9 @@ Pages.questoes = {
       const res = Store.answer(q, sel);
       const opts = wrapEl.querySelectorAll('.opt');
       opts.forEach(o => { o.disabled = true; o.classList.remove('sel'); o.querySelector('.msg').textContent = ''; });
-      const right = opts[q.resposta], picked = opts[sel];
+      const right = q.anulada ? opts[sel] : opts[q.resposta], picked = opts[sel];
       if (res.ok) {
-        right.classList.add('right'); right.querySelector('.msg').textContent = 'Acertou!';
+        right.classList.add('right'); right.querySelector('.msg').textContent = q.anulada ? 'Anulada' : 'Acertou!';
         gsap.fromTo(right, { scale: .98 }, { scale: 1, duration: .9, ease: 'elastic.out(1,.45)' });
       } else {
         picked.classList.add('wrong'); picked.querySelector('.msg').textContent = 'Tua resposta';
@@ -1007,7 +1009,7 @@ Pages.provas = {
           <div class="ed-row ed-th" role="row" data-a><span role="columnheader">ANO</span><span role="columnheader">VESTIBULAR</span><span role="columnheader">EDIÇÃO</span><span role="columnheader">PROGRESSO</span><span role="columnheader">SITUAÇÃO</span><span></span></div>
           <div class="ed-rows" role="rowgroup"></div>
         </div>
-        <p class="note" data-a>As respostas são do gabarito do Zênite, feito por nós e ainda não conferido com o oficial.</p>
+        <p class="note" data-a>As provas da PUCRS usam o gabarito oficial; as anuladas contam como acerto. As da UFRGS usam o gabarito do Zênite até sair o oficial.</p>
       </section>
     </main>
     ${appFoot()}
@@ -1030,7 +1032,7 @@ Pages.provas = {
     const list = () => { let l = BANK.provas.map(examRow).filter(r => st.f === 'all' || r.v === st.f); if (st.asc) l = l.slice().reverse(); return l; };
     const render = animate => {
       const l = list();
-      rowsEl.innerHTML = l.length ? l.map(rowHTML).join('') : `<div class="ed-empty"><b>As provas da ${st.f} entram no banco em breve.</b><span>Por enquanto tem Medicina da PUCRS, Verão 2026 e 2027.</span></div>`;
+      rowsEl.innerHTML = l.length ? l.map(rowHTML).join('') : `<div class="ed-empty"><b>As provas da ${st.f} entram no banco em breve.</b><span>Por enquanto tem UFRGS 2027 e PUCRS Verão 2026 e 2027.</span></div>`;
       if (animate) {
         gsap.from(rowsEl.children, { autoAlpha: 0, y: 14, duration: .7, stagger: .045, ease: 'expo.out' });
         rowsEl.querySelectorAll('.bar>i').forEach((b, i) => gsap.fromTo(b, { '--v': 0 }, { '--v': parseFloat(b.style.getPropertyValue('--v')), duration: 1.2, ease: 'expo.out', delay: .1 + i * .04 }));
@@ -1063,15 +1065,23 @@ Pages.provas = {
 };
 
 /* ═════════════════════════ Simulados ═════════════════════════ */
-const SIM = {
-  vest: [['UFRGS', 'UFRGS'], ['PUCRS', 'PUCRS'], ['Ambos', 'UFRGS e PUCRS']],
-  disc: [['Biologia', 'Biologia'], ['Química', 'Química'], ['Física', 'Física'], ['Todas', 'Todas as matérias']],
-  qtd: [['10', 10], ['25', 25], ['45', 45], ['90', 90]],
-  dur: [['30 min', 30], ['1 hora', 60], ['2 horas', 120], ['Livre', 0]],
-  dif: [['Fácil', 'Só fáceis'], ['Média', 'Nível médio'], ['Difícil', 'Só difíceis'], ['Todas', 'Todos os níveis']],
+const pad2 = n => String(n).padStart(2, '0');
+const clock = s => `${Math.floor(s / 3600)}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}`;
+const DOWN = '<svg class="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5L8 11.5l4-4M2.5 14h11"/></svg>';
+/* "01 a 07 e 15" */
+const ranges = ns => {
+  const out = [];
+  ns.forEach(n => { const r = out[out.length - 1]; if (r && n === r[1] + 1) r[1] = n; else out.push([n, n]); });
+  const t = out.map(([a, b]) => a === b ? pad2(a) : `${pad2(a)} a ${pad2(b)}`);
+  return t.length > 1 ? t.slice(0, -1).join(', ') + ' e ' + t[t.length - 1] : t[0];
 };
-const durText = m => m === 0 ? 'Sem limite de tempo' : m < 60 ? `${m} minutos de prova` : m === 60 ? '1 hora de prova' : `${m / 60} horas de prova`;
-const avgText = (m, q) => { if (!m) return 'Livre'; const s = Math.round(m * 60 / q); return `${Math.floor(s / 60)}min${String(s % 60).padStart(2, '0')}s`; };
+const simStatus = e => {
+  const m = Store.state.sims[e.id], total = Store.examQs(e.id).length;
+  if (!m || (!m.done && !Object.keys(m.marks).length && !m.time)) return { k: '', t: 'Não iniciado', s: `${total} questões`, go: 'Fazer simulado' };
+  if (m.done) return { k: 'done', t: `${m.right} de ${m.total}`, s: `Entregue · ${clock(m.time)}`, go: 'Ver resultado' };
+  const n = Object.keys(m.marks).length;
+  return { k: 'going', t: 'Em andamento', s: `${n} de ${total} marcadas · ${clock(m.time)}`, go: 'Continuar' };
+};
 
 Pages.simulados = {
   title: 'Simulados — Zênite',
@@ -1084,49 +1094,301 @@ Pages.simulados = {
         <div class="kid" data-kid><img src="${IMG.pensando}" alt="Estudante pensando" width="1100" height="1100"></div>
         <div class="b-copy">
           <p class="eyebrow" data-a>Simulados</p>
-          <h1 class="b-title serif" data-split>Monta o teu <em>treino.</em></h1>
-          <p class="b-sub" data-a>Escolhe a prova, o tempo e a quantidade de questões.</p>
+          <h1 class="b-title serif" data-split>A prova, como <em>no caderno.</em></h1>
+          <p class="b-sub" data-a>Duas colunas, linhas numeradas e cartão-resposta. Ou baixa o PDF original.</p>
         </div>
       </section>
 
-      <div class="sim-grid">
-        <section class="card">
-          <h2 class="h2 serif" data-a>Configuração</h2>
-          <div class="cfg">
-            ${[['vest', 'Vestibular', 2], ['disc', 'Disciplina', 0], ['qtd', 'Questões', 1], ['dur', 'Duração', 1], ['dif', 'Dificuldade', 3]].map(([k, l, d]) =>
-              `<div class="cfg-row" data-a><b id="cfg-${k}">${l}</b><div class="chips" role="radiogroup" aria-labelledby="cfg-${k}" data-g="${k}" data-sel="${d}">${SIM[k].map(([t], i) => `<button class="chip${i === d ? ' on' : ''}" role="radio" aria-checked="${i === d}" data-i="${i}">${t}</button>`).join('')}</div></div>`).join('')}
-          </div>
-        </section>
-        <aside class="sum" data-a aria-live="polite">
-          <p class="eyebrow">Teu simulado</p>
-          <h2 class="serif"><span class="swap" data-s="disc">Biologia</span></h2>
-          <p class="v"><span class="swap" data-s="vest">UFRGS e PUCRS</span></p>
-          <hr>
-          <ul><li><span class="swap" data-s="qtd">25 questões</span></li><li><span class="swap" data-s="dur">1 hora de prova</span></li><li><span class="swap" data-s="dif">Todos os níveis</span></li></ul>
-          <hr>
-          <p class="avg"><span>Tempo médio por questão</span><b class="swap" data-s="avg">2min24s</b></p>
-          <button class="btn btn-blue btn-full" data-start>Começar simulado ${ARR}</button>
-          <p class="reward">+${Store.XP.simulado} XP ao terminar</p>
-        </aside>
-      </div>
+      <section class="card cad-list">
+        <div class="card-h">
+          <h2 class="h2 serif" data-a>Cadernos</h2>
+          <p class="cad-list-sub" data-a>O tempo corre enquanto o caderno está aberto. A correção só aparece quando tu entrega.</p>
+        </div>
+        <div class="cad-rows">
+          ${BANK.provas.map(e => {
+            const st = simStatus(e), ls = e.linguas || [];
+            return `<article class="cad-row" data-a>
+              <span class="pill vest-${e.vestibular.toLowerCase()}">${e.vestibular}</span>
+              <div class="cad-row-t"><h3>${e.vestibular} ${e.ano}<span>${e.edicao}</span></h3><p>${e.curso}<i>/</i>${new Date(e.data + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
+              <div class="cad-row-l">${ls.length > 1 ? `<div class="chips" role="group" aria-label="Língua estrangeira" data-lang-of="${e.id}">${ls.map(l => `<button class="chip${Store.langFor(e.id) === l ? ' on' : ''}" data-l="${l}" aria-pressed="${Store.langFor(e.id) === l}">${LANG_NAME[l]}</button>`).join('')}</div>` : ls.length ? `<span class="cad-lang">${LANG_NAME[ls[0]]}</span>` : ''}</div>
+              <div class="cad-row-s ${st.k}"><b>${st.t}</b><small>${st.s}</small></div>
+              <div class="cad-row-a">
+                ${e.pdf ? `<a class="cad-pdf" href="${e.pdf}" download>${DOWN}<span>Baixar PDF</span></a>` : ''}
+                <button class="btn btn-blue" data-sim="${e.id}">${st.go} ${ARR}</button>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+        <p class="note" data-a>Ao entregar, as marcações entram no teu banco: +${Store.XP.acerto} XP por acerto novo e +${Store.XP.prova} XP quando a prova inteira fica respondida.</p>
+      </section>
     </main>
     ${appFoot()}
   </div>`,
   mount(root, ctx) {
     ctx.scene(root.querySelector('.sim-banner'), { mode: 0, paper: IMG.sky(), under: IMG.stars, zoom: 1.5, anchor: [.97, .98], fallbackBg: IMG.sky() });
-    const sel = { vest: 2, disc: 0, qtd: 1, dur: 1, dif: 3 };
-    const text = k => k === 'qtd' ? `${SIM.qtd[sel.qtd][1]} questões` : k === 'dur' ? durText(SIM.dur[sel.dur][1]) : SIM[k][sel[k]][1];
-    root.querySelectorAll('[data-g]').forEach(g => ctx.on(g, 'click', e => {
-      const b = e.target.closest('.chip');
-      if (!b || b.classList.contains('on')) return;
-      g.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-checked', String(c === b)); });
-      gsap.fromTo(b, { scale: .92 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.5)' });
-      const k = g.dataset.g;
-      sel[k] = +b.dataset.i;
-      ctx.swapText(root.querySelector(`[data-s="${k}"]`), text(k));
-      if (k === 'qtd' || k === 'dur') ctx.swapText(root.querySelector('[data-s="avg"]'), avgText(SIM.dur[sel.dur][1], SIM.qtd[sel.qtd][1]));
-    }));
-    ctx.on(root.querySelector('[data-start]'), 'click', () => { ctx.toast('Simulado montado. Boa prova!'); setTimeout(() => ctx.go('#/questoes'), 700); });
+    ctx.on(root.querySelector('.cad-rows'), 'click', e => {
+      const l = e.target.closest('[data-lang-of] .chip');
+      if (l) {
+        if (l.classList.contains('on')) return;
+        Store.set('lang', l.dataset.l);
+        root.querySelectorAll('[data-lang-of]').forEach(g => g.querySelectorAll('.chip').forEach(c => { const on = Store.langFor(g.dataset.langOf) === c.dataset.l; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); }));
+        gsap.fromTo(l, { scale: .92 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.5)' });
+        ctx.toast(`Língua estrangeira: ${LANG_NAME[l.dataset.l].toLowerCase()}`);
+        return;
+      }
+      const b = e.target.closest('[data-sim]');
+      if (b) { Store.set('simId', b.dataset.sim); ctx.go('#/caderno'); }
+    });
+  },
+};
+
+/* ── the caderno: the exam laid out like the printed booklet ── */
+const cadExam = () => examOf(Store.state.simId) || BANK.provas.find(e => Store.state.sims[e.id] && !Store.state.sims[e.id].done) || BANK.provas[0];
+
+/* every piece of the booklet, in reading order; k = keep with the next piece */
+function cadUnits(e, qs) {
+  const U = [], put = (h, k) => U.push({ h, k: !!k });
+  const uses = {};
+  qs.forEach(q => q.texto.forEach(t => (uses[t] = uses[t] || []).push(q.n)));
+  const seen = new Set();
+  let mat = null;
+  qs.forEach(q => {
+    if (q.materia !== mat) { mat = q.materia; put(`<h3 class="cad-sec">${mat}</h3>`, 1); }
+    q.texto.forEach(id => {
+      const t = BANK.textos[id];
+      if (!t || seen.has(id)) return;
+      seen.add(id);
+      const ns = uses[id];
+      put(`<p class="cad-instr"><b>Instrução:</b> ${ns.length > 1 ? `As questões ${ranges(ns)} estão relacionadas` : `A questão ${pad2(ns[0])} está relacionada`} ao texto abaixo.</p>`, 1);
+      const key = x => norm(x).replace(/[^a-z0-9]/g, '').slice(0, 24);
+      if (t.title && !(t.lines[0] && key(t.lines.slice(0, 2).join(' ')).startsWith(key(t.title)))) put(`<p class="cad-ttl">${t.title}</p>`, 1);
+      if (t.intro) put(`<p class="cad-intro">${t.intro}</p>`, 1);
+      if (t.author) put(`<p class="cad-by">${t.author}</p>`, 1);
+      if (t.img) put(`<figure class="cad-fig"><img src="${t.img}" alt=""></figure>`);
+      t.lines.forEach((l, i) => {
+        if (t.numbered) put(`<div class="cad-ln"><i>${(i + 1) % 5 === 0 ? pad2(i + 1) : ''}</i><span>${l}</span></div>`, i === 0);
+        else if (t.verse) put(`<p class="cad-vs">${l || '&nbsp;'}</p>`, i === 0);
+        else put(`<p class="cad-pr">${l}</p>`, i === 0);
+      });
+      if (t.nota) put(`<p class="cad-note">${t.nota}</p>`);
+      if (t.src) put(`<p class="cad-src">${t.src}</p>`);
+    });
+    const [b0, ...bs] = q.enunciado;
+    put(`<div class="cad-q" id="cq-${q.id}"><b class="cad-n">${pad2(q.n)}.</b>${b0 ? blockHTML(b0) : ''}</div>`, 1);
+    bs.forEach(b => put(`<div class="cad-qb">${blockHTML(b)}</div>`, 1));
+    put(`<div class="cad-opts" data-q="${q.id}">${q.alternativas.map((t, i) => `<button class="cad-opt${t.startsWith('<img') ? ' img' : ''}" data-i="${i}" aria-pressed="false"><span class="bub">${LETTERS[i]}</span><span class="t">${t}</span></button>`).join('')}</div>`);
+  });
+  return U;
+}
+
+Pages.caderno = {
+  title: 'Simulado — Zênite',
+  html: () => {
+    const e = cadExam();
+    if (!e) return `<div class="page">${appHeader('simulados')}<main class="wrap"><p class="cad-wait">Nenhuma prova no banco ainda.</p></main>${appFoot()}</div>`;
+    const qs = Store.examQs(e.id), lg = Store.langFor(e.id);
+    return `
+  <div class="page cad-page">
+    ${appHeader('simulados')}
+    <main class="wrap">
+      <section class="p-head cad-head">
+        <div>
+          <p class="eyebrow" data-a><a href="#/simulados">Simulados</a>${SEP}${e.vestibular} ${e.ano}${SEP}${e.edicao}</p>
+          <h1 class="p-title serif" data-split>${e.vestibular} <em>${e.ano}</em></h1>
+        </div>
+        <p class="cad-head-r" data-a>${qs.length} questões${lg ? `<i>/</i>${LANG_NAME[lg]}` : ''}<i>/</i>${e.gabarito === 'oficial' ? 'gabarito oficial' : 'gabarito do Zênite'}</p>
+      </section>
+      <div class="cad">
+        <div class="cad-sheets" data-sheets aria-label="Caderno de questões"><p class="cad-wait">Montando o caderno…</p></div>
+        <aside class="cad-side" data-side aria-label="Cartão-resposta">
+          <div class="cad-card">
+            <div class="cad-time"><span>Tempo de prova</span><b data-clock>0:00:00</b></div>
+            <div class="cad-count"><span data-cnt></span><div class="cad-prog"><i></i></div></div>
+            <div class="cad-res" data-res hidden></div>
+            <p class="cad-card-h">Cartão-resposta</p>
+            <div class="cad-grid" data-grid>${qs.map(q => `<button data-go="${q.id}" aria-label="Questão ${q.n}"><i>${pad2(q.n)}</i><b></b></button>`).join('')}</div>
+            <div class="cad-acts">
+              <button class="btn btn-blue btn-full" data-hand>Entregar prova ${ARR}</button>
+              <div class="cad-links">${e.pdf ? `<a href="${e.pdf}" download>${DOWN}<span>Baixar PDF</span></a>` : ''}<a href="#/simulados">Sair do caderno</a></div>
+            </div>
+          </div>
+        </aside>
+        <button class="cad-fab" data-fab aria-expanded="false"><span data-fab-t></span><b data-fab-c></b></button>
+      </div>
+    </main>
+    ${appFoot()}
+  </div>`;
+  },
+  mount(root, ctx) {
+    const e = cadExam();
+    if (!e) return;
+    Store.set('simId', e.id);
+    const S = Store.state, qs = Store.examQs(e.id), byId = Object.fromEntries(qs.map(q => [q.id, q]));
+    let m = Store.sim(e.id);
+    const $ = s => root.querySelector(s);
+    const sheets = $('[data-sheets]'), side = $('[data-side]'), grid = $('[data-grid]'), clockEl = $('[data-clock]'), resEl = $('[data-res]'), hand = $('[data-hand]'), fab = $('[data-fab]');
+    const units = cadUnits(e, qs);
+    const head = `<span><b>${e.vestibular}</b> – Vestibular ${e.ano}</span><span>${e.edicao}</span>`;
+
+    /* ── lay the pieces out on A4 sheets with two columns (one column on phones) ── */
+    let laid = 0;
+    const layout = () => {
+      const anchor = [...sheets.querySelectorAll('.cad-q')].find(x => x.getBoundingClientRect().bottom > 90);
+      const keepY = anchor && anchor.getBoundingClientRect().top;
+      const W = sheets.clientWidth;
+      laid = W;
+      sheets.innerHTML = '';
+      const nodes = units.map(u => { const d = document.createElement('div'); d.innerHTML = u.h; return d.firstElementChild; });
+      if (W < 700) {
+        const one = document.createElement('div');
+        one.className = 'cad-sheet flow';
+        one.innerHTML = `<header class="cad-ph">${head}</header><div class="cad-col"></div>`;
+        sheets.appendChild(one);
+        nodes.forEach(n => one.lastChild.appendChild(n));
+      } else {
+        const H = Math.round(W * 1.414);
+        let page = 0, col = null, cols = [];
+        const newPage = () => {
+          page++;
+          const p = document.createElement('section');
+          p.className = 'cad-sheet';
+          p.style.height = H + 'px';
+          p.innerHTML = `<header class="cad-ph">${head}</header><div class="cad-cols"><div class="cad-col"></div><div class="cad-col"></div></div><footer class="cad-pf">${page}</footer>`;
+          sheets.appendChild(p);
+          cols = [...p.querySelectorAll('.cad-col')];
+          col = cols[0];
+        };
+        const next = () => { if (col === cols[0]) col = cols[1]; else newPage(); };
+        const over = () => col.scrollHeight > col.clientHeight + 1;
+        newPage();
+        /* groups: a piece marked k stays with the one after it */
+        const groups = [];
+        let g = [];
+        units.forEach((u, i) => { g.push(nodes[i]); if (!u.k) { groups.push(g); g = []; } });
+        if (g.length) groups.push(g);
+        groups.forEach(gr => {
+          const had = col.children.length;
+          gr.forEach(n => col.appendChild(n));
+          if (!over()) return;
+          if (had) { next(); gr.forEach(n => col.appendChild(n)); if (!over()) return; }
+          /* too tall for one column: let it run piece by piece */
+          gr.forEach(n => { col.appendChild(n); if (over() && col.children.length > 1) { next(); col.appendChild(n); } });
+        });
+      }
+      paint();
+      if (anchor) { const a = document.getElementById(anchor.id); if (a) window.scrollBy(0, a.getBoundingClientRect().top - keepY); }
+      ctx.refresh();
+    };
+
+    /* ── marks, answer sheet, result ── */
+    const right = q => q.anulada ? -1 : q.resposta;
+    function paint() {
+      const done = m.done, n = Object.keys(m.marks).length;
+      sheets.querySelectorAll('.cad-opts').forEach(box => {
+        const q = byId[box.dataset.q], a = m.marks[q.id];
+        box.classList.toggle('graded', done);
+        box.querySelectorAll('.cad-opt').forEach(o => {
+          const i = +o.dataset.i, on = a === i;
+          o.classList.toggle('on', on);
+          o.setAttribute('aria-pressed', String(on));
+          o.classList.toggle('ok', done && (q.anulada ? on : i === q.resposta));
+          o.classList.toggle('bad', done && on && !Store.isRight(q, i));
+          o.disabled = done;
+        });
+        const q0 = document.getElementById('cq-' + q.id);
+        if (q0) q0.dataset.st = done ? (a === undefined ? 'blank' : Store.isRight(q, a) ? 'ok' : 'bad') : '';
+      });
+      grid.querySelectorAll('[data-go]').forEach(b => {
+        const q = byId[b.dataset.go], a = m.marks[q.id];
+        b.querySelector('b').textContent = a === undefined ? '' : LETTERS[a];
+        b.className = a === undefined ? (done ? 'blank' : '') : done ? (Store.isRight(q, a) ? 'ok' : 'bad') : 'on';
+        b.title = done && a === undefined ? `Em branco · gabarito ${q.anulada ? 'anulada' : LETTERS[right(q)]}` : done && !Store.isRight(q, a) ? `Gabarito ${LETTERS[right(q)]}` : '';
+      });
+      $("[data-cnt]").textContent = done ? `${n} de ${qs.length} marcadas · entregue` : `${n} de ${qs.length} marcadas`;
+      side.querySelector('.cad-prog>i').style.transform = `scaleX(${n / qs.length})`;
+      $('[data-fab-t]').textContent = done ? `${m.right} de ${m.total} acertos` : `${n} de ${qs.length} marcadas`;
+      $('[data-fab-c]').textContent = clock(m.time);
+      hand.hidden = done;
+      resEl.hidden = !done;
+      if (done) resEl.innerHTML = resultHTML();
+    }
+    const resultHTML = () => {
+      const mats = [...new Set(qs.map(q => q.materia))].map(mt => {
+        const l = qs.filter(q => q.materia === mt), r = l.filter(q => Store.isRight(q, m.marks[q.id])).length;
+        return `<li><span>${mt}</span>${bar(r / l.length, r / l.length >= .6 ? 'done' : '')}<b>${r}/${l.length}</b></li>`;
+      }).join('');
+      return `<p class="eyebrow">Resultado</p><p class="cad-score serif"><b>${m.right}</b> de ${m.total}</p>
+        <p class="cad-score-s">${pct(m.right / m.total)}% de acerto · ${m.total - m.answered} em branco · ${clock(m.time)}</p>
+        <ul class="cad-mats">${mats}</ul>
+        <p class="cad-legend"><i class="ok"></i>certa<i class="bad"></i>errada<i class="blank"></i>em branco</p>
+        <button class="btn btn-dark btn-full" data-redo>Refazer o simulado ${ARR}</button>`;
+    };
+
+    ctx.on(sheets, 'click', ev => {
+      const o = ev.target.closest('.cad-opt');
+      if (!o || m.done) return;
+      const q = o.closest('.cad-opts').dataset.q;
+      m = Store.mark(e.id, q, +o.dataset.i);
+      paint();
+      if (o.classList.contains('on')) gsap.fromTo(o.querySelector('.bub'), { scale: .6 }, { scale: 1, duration: .55, ease: 'back.out(3)' });
+      disarm();
+    });
+    const goTo = id => { const el = document.getElementById('cq-' + id); if (el) ctx.scrollTo(el, -110); };
+    ctx.on(grid, 'click', ev => { const b = ev.target.closest('[data-go]'); if (b) { goTo(b.dataset.go); closeSide(); } });
+
+    /* handing in asks twice when there are blanks */
+    let armed = 0;
+    const disarm = () => { if (armed) { clearTimeout(armed); armed = 0; hand.firstChild.textContent = 'Entregar prova '; hand.classList.remove('armed'); } };
+    ctx.on(hand, 'click', () => {
+      const blank = qs.length - Object.keys(m.marks).length;
+      if (blank && !armed) {
+        hand.firstChild.textContent = `${blank} em branco. Entregar? `;
+        hand.classList.add('armed');
+        armed = setTimeout(disarm, 4000);
+        return;
+      }
+      disarm();
+      const res = Store.finishSim(e.id);
+      m = Store.sim(e.id);
+      paint();
+      gsap.from(resEl, { autoAlpha: 0, y: 14, duration: .8, ease: 'expo.out' });
+      gsap.from(sheets.querySelectorAll('.cad-opt.ok, .cad-opt.bad'), { scale: .97, duration: .6, stagger: .004, ease: 'expo.out' });
+      ctx.toast(`Prova entregue: ${res.right} de ${res.total}`);
+      if (res.events.length) ctx.reward(res.events, resEl);
+    });
+    ctx.on(side, 'click', ev => {
+      if (!ev.target.closest('[data-redo]')) return;
+      m = Store.resetSim(e.id);
+      paint();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      ctx.toast('Caderno limpo. Boa prova!');
+    });
+
+    /* phones: the answer sheet opens from a button at the bottom */
+    const closeSide = () => { side.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); };
+    ctx.on(fab, 'click', () => { const o = !side.classList.contains('open'); side.classList.toggle('open', o); fab.setAttribute('aria-expanded', String(o)); if (o) gsap.fromTo(side, { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'expo.out' }); });
+
+    /* the clock runs while the caderno is open and the tab is visible */
+    let tick = 0;
+    const iv = setInterval(() => {
+      if (m.done || document.hidden) return;
+      m.time++;
+      clockEl.textContent = clock(m.time);
+      $('[data-fab-c]').textContent = clock(m.time);
+      if (++tick % 15 === 0) Store.save();
+    }, 1000);
+    ctx.cleanup.push(() => { clearInterval(iv); Store.save(); });
+    clockEl.textContent = clock(m.time);
+
+    /* wait for the figures, so the sheets are measured with them */
+    const imgs = [...new Set(units.flatMap(u => [...u.h.matchAll(/src="([^"]+)"/g)].map(x => x[1])))];
+    Promise.all(imgs.map(src => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }))).then(() => {
+      if (!root.isConnected) return;
+      layout();
+      gsap.from(sheets.children, { autoAlpha: 0, y: 24, duration: .8, stagger: .06, ease: 'expo.out' });
+    });
+    let rt = 0;
+    ctx.on(window, 'resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(sheets.clientWidth - laid) > 2) layout(); }, 200); });
   },
 };
 

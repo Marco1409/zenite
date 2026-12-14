@@ -20,7 +20,7 @@ const veil = new Veil(veilEl, {
 /* ── one transition per pair of tabs ──
    The page you leave decides how the paper closes, the page you open decides
    how it tears away, and the menu order decides the direction. */
-const ORDER = ['', 'inicio', 'questoes', 'provas', 'simulados', 'desempenho', 'revisao', 'perfil'];
+const ORDER = ['', 'inicio', 'questoes', 'provas', 'simulados', 'caderno', 'desempenho', 'revisao', 'perfil'];
 const avatarPoint = () => {
   const a = document.querySelector('.a-head .avatar, .prof-ava');
   if (!a) return [innerWidth - 60, 46];
@@ -33,6 +33,7 @@ const EXIT = {
   questoes: d => ({ style: 4, dir: d, dur: 760 }),                      /* shredder strips */
   provas: d => ({ style: 3, dir: d, paper: 'athena' }),                 /* diagonal, statue paper */
   simulados: () => ({ style: 1, origin: [innerWidth / 2, innerHeight / 2] }), /* iris closing */
+  caderno: d => ({ style: 0, dir: -d }),                                /* the page turns back */
   desempenho: () => ({ style: 2, dir: 1 }),                             /* falls from the top */
   revisao: d => ({ style: 1, origin: d > 0 ? [innerWidth, innerHeight] : [0, 0], paper: 'athena' }), /* from a corner */
   perfil: () => ({ style: 1, origin: avatarPoint() }),                  /* closes on the avatar */
@@ -43,6 +44,7 @@ const ENTER = {
   questoes: () => ({ style: 6, dur: 1200 }),                            /* punched holes */
   provas: () => ({ style: 5 }),                                         /* cracks down the middle */
   simulados: d => ({ style: 4, dir: -d, dur: 1150 }),                   /* strips */
+  caderno: d => ({ style: 0, dir: d }),                                 /* turns like a page */
   desempenho: d => ({ style: 8, dir: d, dur: 1200 }),                   /* columns rising, like a chart */
   revisao: d => ({ style: 3, dir: -d }),                                /* diagonal */
   perfil: () => ({ style: 1, origin: avatarPoint() }),                  /* opens from the avatar */
@@ -51,7 +53,7 @@ const transition = (from, to) => {
   const d = ORDER.indexOf(to) >= ORDER.indexOf(from) ? 1 : -1;
   return { out: EXIT[from](d), in: ENTER[to](d) };
 };
-const ROUTES = ['', 'inicio', 'questoes', 'provas', 'simulados', 'desempenho', 'revisao', 'perfil'];
+const ROUTES = ['', 'inicio', 'questoes', 'provas', 'simulados', 'caderno', 'desempenho', 'revisao', 'perfil'];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const html = document.documentElement;
 

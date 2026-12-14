@@ -6,7 +6,7 @@ EXAM = dict(
     id='pucrs-2026-verao', src=D + 'o2026.txt',
     vestibular='PUCRS', ano=2026, edicao='Verão', curso='Medicina', data='2025-11-22',
     titulo='PUCRS Verão 2026 · Medicina',
-    gabarito='zenite',
+    gabarito='oficial',
 )
 IMG = 'provas/pucrs-2026-verao/'
 
@@ -73,7 +73,7 @@ Q = {
     'en1': dict(m=EN, c='Preposições', r='A', t=['en-t1'], d='Média'),
     'en2': dict(m=EN, c='Interpretação de texto', r='B', t=['en-t1'], d='Difícil'),
     'en3': dict(m=EN, c='Vocabulário', r='C', t=['en-t1'], d='Fácil'),
-    'en4': dict(m=EN, c='Pronomes relativos', r='D', t=['en-t1'], d='Difícil'),
+    'en4': dict(m=EN, c='Pronomes relativos', r='ANULADA', t=['en-t1'], d='Difícil'),
     'en5': dict(m=EN, c='Phrasal verbs', r='D', t=['en-t1'], d='Média'),
     'en6': dict(m=EN, c='Semântica', r='C', t=['en-t1'], d='Média'),
     'en7': dict(m=EN, c='Vocabulário', r='C', t=['en-t1'], d='Média'),
@@ -134,7 +134,7 @@ Q = {
                     (982, H('<table><tr><td>1</td><td>Secador de cabelo</td><td>1980 W</td></tr><tr><td>2</td><td>Lâmpada</td><td>11 W</td></tr>'
                             '<tr><td>3</td><td>Aquecedor</td><td>880 W</td></tr><tr><td>4</td><td>Chuveiro</td><td>5500 W</td></tr></table>'))]),
     '32': dict(m=FIS, c='Física moderna', r='D', d='Fácil'),
-    '33': dict(m=FIS, c='Calorimetria', r='A', d='Média'),
+    '33': dict(m=FIS, c='Calorimetria', r='ANULADA', d='Média'),
     '34': dict(m=FIS, c='Trabalho e potência', r='A', d='Fácil', quote=[dict(r=(1036, 1041), src=(1042, 1044), prose=True)], sub=SUP),
     '35': dict(m=FIS, c='Física moderna', r='C', d='Fácil'),
     '36': dict(m=FIS, c='Estática', r='A', d='Fácil', drop=[(1075, 1077)], ins=[(1075, IM('q36.webp'))],
@@ -153,7 +153,7 @@ Q = {
                sub={'H 2 O 2': 'H<sub>2</sub>O<sub>2</sub>', 'O 2 nas': 'O<sub>2</sub> nas', 'g L -1': 'g L<sup>−1</sup>',
                     'atm.L.K -1 .mol -1': 'atm·L·K<sup>−1</sup>·mol<sup>−1</sup>'}),
     '42': dict(m=QUI, c='Nomenclatura orgânica', r='A', d='Fácil', drop=[(1208, 1208)], ins=[(1208, IM('q42.webp'))]),
-    '43': dict(m=QUI, c='Termoquímica (entropia)', r='D', d='Média', drop=[(1223, 1223)],
+    '43': dict(m=QUI, c='Termoquímica (entropia)', r='ANULADA', d='Média', drop=[(1223, 1223)],
                ins=[(1223, H('<p class="eq">NH<sub>3(g)</sub> + O<sub>2(g)</sub> → NO<sub>(g)</sub> + H<sub>2</sub>O<sub>(g)</sub></p>'))]),
     '44': dict(m=BIO, c='Embriologia', r='D', d='Fácil'),
     '45': dict(m=BIO, c='Citologia', r='C', d='Fácil'),

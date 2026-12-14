@@ -7,7 +7,7 @@
   "curso": "Medicina",
   "data": "2026-12-05",
   "titulo": "PUCRS Verão 2027 · Medicina",
-  "gabarito": "zenite"
+  "gabarito": "oficial"
  },
  "textos": {
   "es-t1": {
@@ -2389,7 +2389,7 @@
     "II e IV.",
     "II, III e IV."
    ],
-   "resposta": 3,
+   "resposta": 2,
    "dif": "Média"
   },
   {

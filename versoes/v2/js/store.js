@@ -38,11 +38,13 @@ const fresh = () => ({
   streak: 27, best: 27,
   run: 1,                         /* correct answers in a row */
   answers: {},                    /* question id -> option index */
-  lang: 'es',                     /* foreign language: 'es' | 'en' */
+  lang: 'es',                     /* foreign language: 'es' | 'en' | 'de' */
   focus: null,                    /* exam being solved from the Provas page */
   filt: null,                     /* last filters on the Questões page */
   cur: null,                      /* question id on screen */
   examsDone: {},                  /* exams already paid with XP */
+  sims: {},                       /* exam id -> simulado in the caderno: marks, time, result */
+  simId: null,                    /* caderno open on the Simulados page */
   missions: { ufrgs: 8, pucrs: 3, foco: 70, erros: 0 },
   done: {},                       /* missions already paid */
   badges: ['primeira', 'dez', 'cem-bio'],
@@ -55,6 +57,7 @@ if (S && S.v === 1) {             /* keep XP and streak from the demo bank, drop
   S = Object.assign(f, { total: S.total, today: S.today, streak: S.streak, best: S.best, missions: S.missions, done: S.done, badges: S.badges });
 }
 if (!S || S.v !== 2) S = fresh();
+if (!S.sims) S.sims = {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const subs = new Set();
@@ -93,19 +96,26 @@ function bumpMission(id, by = 1) {
 
 /* ── question bank helpers ── */
 const B = () => window.ZBank || { provas: [], textos: {}, questoes: [] };
+/* an annulled question counts as right whatever was marked */
+const isRight = (q, a) => a !== undefined && (q.anulada || a === q.resposta);
 const byId = id => B().questoes.find(q => q.id === id);
 /* questions of an exam for the chosen foreign language, in exam order */
-const examQs = (eid, lang = S.lang) => B().questoes.filter(q => q.prova === eid && (!q.lingua || q.lingua === lang));
+/* the foreign language used for an exam: the chosen one, or the one its caderno has */
+function langFor(eid) {
+  const e = B().provas.find(x => x.id === eid), ls = (e && e.linguas) || [];
+  return ls.includes(S.lang) ? S.lang : ls[0] || null;
+}
+const examQs = (eid, lang = langFor(eid)) => B().questoes.filter(q => q.prova === eid && (!q.lingua || q.lingua === lang));
 function examProgress(eid) {
   const qs = examQs(eid);
   const done = qs.filter(q => S.answers[q.id] !== undefined);
-  return { total: qs.length, answered: done.length, right: done.filter(q => S.answers[q.id] === q.resposta).length, p: qs.length ? done.length / qs.length : 0 };
+  return { total: qs.length, answered: done.length, right: done.filter(q => isRight(q, S.answers[q.id])).length, p: qs.length ? done.length / qs.length : 0 };
 }
 
 /* answer question q with option i; returns what happened */
 function answer(q, i) {
-  const ok = i === q.resposta;
-  const wasWrong = S.answers[q.id] !== undefined && S.answers[q.id] !== q.resposta;
+  const ok = isRight(q, i);
+  const wasWrong = S.answers[q.id] !== undefined && !isRight(q, S.answers[q.id]);
   S.answers[q.id] = i;
   S.run = ok ? S.run + 1 : 0;
   save();
@@ -123,9 +133,46 @@ function answer(q, i) {
   return { ok, run: S.run, events };
 }
 
+/* ── simulado in the caderno: marks are free until the exam is handed in ── */
+const sim = eid => S.sims[eid] || (S.sims[eid] = { marks: {}, time: 0, done: false });
+function mark(eid, qid, i) {
+  const m = sim(eid);
+  if (m.done) return m;
+  if (i === null || m.marks[qid] === i) delete m.marks[qid]; else m.marks[qid] = i;
+  save();
+  return m;
+}
+function finishSim(eid) {
+  const m = sim(eid), qs = examQs(eid), e = B().provas.find(x => x.id === eid);
+  if (m.done) return { events: [] };
+  let right = 0, fresh = 0, answered = 0;
+  qs.forEach(q => {
+    const a = m.marks[q.id];
+    if (a === undefined) return;
+    answered++;
+    const was = isRight(q, S.answers[q.id]);
+    if (isRight(q, a)) { right++; if (!was) fresh++; }
+    S.answers[q.id] = a;
+  });
+  Object.assign(m, { done: true, right, answered, total: qs.length, at: Date.now() });
+  save();
+  const events = [];
+  /* XP only for questions that were not right in the bank already */
+  if (fresh) events.push(gain(fresh * XP.acerto, `Simulado: ${fresh} ${fresh === 1 ? 'acerto' : 'acertos'}`));
+  if (answered) { const mi = bumpMission(e && e.vestibular === 'UFRGS' ? 'ufrgs' : 'pucrs', answered); if (mi) events.push(mi); }
+  const ex = examProgress(eid);
+  if (ex.answered === ex.total && !S.examsDone[eid]) {
+    S.examsDone[eid] = true;
+    save();
+    events.push(gain(XP.prova, `Prova concluída: ${e ? e.titulo : eid}`));
+  }
+  return { right, answered, total: qs.length, events };
+}
+function resetSim(eid) { S.sims[eid] = { marks: {}, time: 0, done: false }; save(); return S.sims[eid]; }
+
 function stats(list) {
   const qs = (list || B().questoes).filter(q => S.answers[q.id] !== undefined);
-  const right = qs.filter(q => S.answers[q.id] === q.resposta).length;
+  const right = qs.filter(q => isRight(q, S.answers[q.id])).length;
   return { answered: qs.length, right, wrong: qs.length - right };
 }
 
@@ -134,7 +181,7 @@ function reset() { S = fresh(); save(); emit({ type: 'reset' }); }
 window.Store = {
   XP_RULES, XP, MISSIONS, need, base, title, TITLES,
   get state() { return S; },
-  level, gain, answer, bumpMission, stats, reset, byId, examQs, examProgress,
+  level, gain, answer, bumpMission, stats, reset, byId, isRight, langFor, examQs, examProgress, sim, mark, finishSim, resetSim, save,
   set(k, v) { S[k] = v; save(); },
   setCur(id) { S.cur = id; save(); },
   on(fn) { subs.add(fn); return () => subs.delete(fn); },

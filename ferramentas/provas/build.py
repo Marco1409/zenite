@@ -234,8 +234,10 @@ for q in qs:
     d = {
         'id': f"{EX['id']}-{key}", 'n': q['n'], 'materia': sp['m'], 'conteudo': sp['c'],
         'texto': sp.get('t', []), 'enunciado': blocks, 'alternativas': alts,
-        'resposta': 'ABCD'.index(sp['r']), 'dif': sp.get('d', 'Média'),
+        'resposta': None if sp['r'] == 'ANULADA' else 'ABCDE'.index(sp['r']), 'dif': sp.get('d', 'Média'),
     }
+    if sp['r'] == 'ANULADA':
+        d['anulada'] = True
     if lang:
         d['lingua'] = lang
     out_q.append(d)

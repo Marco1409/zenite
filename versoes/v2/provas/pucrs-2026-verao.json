@@ -7,7 +7,7 @@
   "curso": "Medicina",
   "data": "2025-11-22",
   "titulo": "PUCRS Verão 2026 · Medicina",
-  "gabarito": "zenite"
+  "gabarito": "oficial"
  },
  "textos": {
   "es-t1": {
@@ -662,8 +662,9 @@
     "II and III, only.",
     "I, II, and III."
    ],
-   "resposta": 3,
+   "resposta": null,
    "dif": "Difícil",
+   "anulada": true,
    "lingua": "en"
   },
   {
@@ -1376,8 +1377,9 @@
     "o calor específico do café é menor que o da cerâmica.",
     "o calor específico do café é menor que o do vidro."
    ],
-   "resposta": 0,
-   "dif": "Média"
+   "resposta": null,
+   "dif": "Média",
+   "anulada": true
   },
   {
    "id": "pucrs-2026-verao-34",
@@ -1640,8 +1642,9 @@
     "+90,0",
     "+181"
    ],
-   "resposta": 3,
-   "dif": "Média"
+   "resposta": null,
+   "dif": "Média",
+   "anulada": true
   },
   {
    "id": "pucrs-2026-verao-44",

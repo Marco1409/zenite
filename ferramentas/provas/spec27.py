@@ -6,7 +6,7 @@ EXAM = dict(
     id='pucrs-2027-verao', src=D + 'o2027.txt',
     vestibular='PUCRS', ano=2027, edicao='Verão', curso='Medicina', data='2026-12-05',
     titulo='PUCRS Verão 2027 · Medicina',
-    gabarito='zenite',     # answers worked out by Zênite; swap for the official key when it comes out
+    gabarito='oficial',     # answers worked out by Zênite; swap for the official key when it comes out
 )
 IMG = 'provas/pucrs-2027-verao/'
 
@@ -227,7 +227,7 @@ Q = {
                   QT(['O mapa-múndi, também chamado de planisfério, busca representar a superfície do planeta em um plano. Para isso, são utilizadas diferentes projeções cartográficas. Nesse processo, algumas dimensões da área da superfície terrestre podem ser preservadas, enquanto outras acabam por sofrer deformação.'],
                      src='Mapa disponível em: https://www.deviantart.com/unusable/art/World-Map-Template-%28Robinson-Projection%29-839813593. Acesso em: 15 out. 2026.'),
                   P('Sobre as projeções cartográficas, assinale a alternativa correta:')]),
-    '65': dict(m=GEO, c='Demografia', r='D', d='Média'),
+    '65': dict(m=GEO, c='Demografia', r='C', d='Média'),
     '66': dict(m=GEO, c='Paisagem e território', r='A', d='Fácil'),
     '67': dict(m=GEO, c='Climatologia', r='D', d='Difícil'),
     '68': dict(m=GEO, c='Geologia', r='A', d='Fácil'),
