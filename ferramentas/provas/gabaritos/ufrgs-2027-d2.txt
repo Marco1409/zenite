@@ -1,0 +1,41 @@
+# Gabarito oficial · UFRGS 2027 · 2º dia
+# parcial: 38 de 60 questões têm resposta oficial; as outras seguem com o gabarito do Zênite
+# formato: <questão> <letra>  (ANULADA para anulada)
+1 D
+2 B
+3 A
+4 A
+5 D
+6 B
+7 C
+8 B
+9 C
+10 C
+11 E
+12 D
+13 C
+14 C
+15 E
+31 A
+32 ANULADA
+33 A
+34 C
+35 E
+36 E
+37 D
+45 B
+46 B
+47 A
+48 B
+49 D
+50 A
+51 E
+52 C
+53 C
+54 A
+55 D
+56 E
+57 B
+58 D
+59 E
+60 C

@@ -6,7 +6,7 @@ EXAM = dict(
     id='ufrgs-2027-d1', src=D + 'ou27d1.txt', imgdir='provas/ufrgs-2027-d1/',
     vestibular='UFRGS', ano=2027, edicao='1º dia', curso='Todos os cursos', data='2026-11-28',
     titulo='UFRGS 2027 · 1º dia', pdf='provas/pdf/ufrgs-2027-1o-dia.pdf',
-    gabarito='zenite',     # resolvido pelo Zênite; trocar pelo oficial quando sair
+    gabarito='oficial',    # gabarito oficial da UFRGS (gabaritos/ufrgs-2027-d1.txt)
 )
 
 MAT = 'Matemática'; FIS = 'Física'; QUI = 'Química'; BIO = 'Biologia'; HIS = 'História'
@@ -38,7 +38,7 @@ Q = {
     4: dict(m=MAT, c='Sequências', r='E', d='Fácil',
             e=['Considere o padrão de construção com palitos, representados nas etapas indicadas, nas figuras abaixo.',
                IM('q04.webp'), 'O número de palitos usados para construir a figura da etapa 50 é']),
-    5: dict(m=MAT, c='Frações', r='D', d='Fácil',
+    5: dict(m=MAT, c='Frações', r='ANULADA', d='Fácil',
             e=[f'Em uma fazenda, {F(1,3)} dos animais se alimentam exclusivamente com a ração do tipo A. Do restante, {F(2,5)} dos animais se alimentam exclusivamente com a ração do tipo B.',
                'A razão que representa os animais dessa fazenda que não se alimentam com a ração do tipo A nem com a ração do tipo B é'],
             a=[F(4, 15) + '.', F(1, 3) + '.', F(2, 3) + '.', F(2, 5) + '.', F(3, 5) + '.']),

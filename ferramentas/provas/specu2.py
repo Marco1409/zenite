@@ -1,13 +1,18 @@
-# UFRGS · Vestibular 2027 · 2º dia, caderno de Alemão (Português, Alemão, Literatura, Geografia)
+# UFRGS · Vestibular 2027 · 2º dia (Português, Literatura, Geografia).
+# O texto vem do caderno de Alemão. As questões de Alemão (16 a 30) e os textos delas continuam
+# descritos aqui (o construtor precisa deles para separar as linhas), mas ficam fora do banco
+# a pedido do Marco (PULAR) até a prova de Inglês ser transcrita.
 # Line numbers point to ou27d2.txt (tools/order.py output).
 import os
 D = os.environ.get('PROVAS', 'trabalho') + '/'
 EXAM = dict(
     id='ufrgs-2027-d2', src=D + 'ou27d2.txt', imgdir='provas/ufrgs-2027-d2/',
-    vestibular='UFRGS', ano=2027, edicao='2º dia · Alemão', curso='Todos os cursos', data='2026-11-29',
+    vestibular='UFRGS', ano=2027, edicao='2º dia', curso='Todos os cursos', data='2026-11-29',
     titulo='UFRGS 2027 · 2º dia', pdf='provas/pdf/ufrgs-2027-2o-dia-alemao.pdf',
     gabarito='zenite',
+    pendente=dict(questoes=list(range(16, 31)), motivo='Língua estrangeira: a prova de Alemão foi retirada a pedido do Marco; a de Inglês ainda não foi transcrita'),
 )
+PULAR = range(16, 31)
 PT = 'Português'; DE = 'Alemão'; LIT = 'Literatura'; GEO = 'Geografia'
 
 def H(x): return {'t': 'html', 'x': x}
@@ -70,7 +75,7 @@ Q = {
     11: dict(m=PT, c='Coesão referencial', r='E', t=['pt-t2'], d='Difícil'),
     12: dict(m=PT, c='Figuras de linguagem', r='D', t=['pt-t2'], d='Média'),
     13: dict(m=PT, c='Semântica', r='C', t=['pt-t2'], d='Difícil'),
-    14: dict(m=PT, c='Paráfrase', r='A', t=['pt-t2'], d='Difícil'),
+    14: dict(m=PT, c='Paráfrase', r='C', t=['pt-t2'], d='Difícil'),
     15: dict(m=PT, c='Tipologia textual', r='E', t=['pt-t1', 'pt-t2'], d='Fácil'),
     # ── Alemão ──
     16: dict(m=DE, c='Gramática', r='D', t=['de-t1'], d='Média', lang='de'),
@@ -90,7 +95,7 @@ Q = {
     30: dict(m=DE, c='Vocabulário', r='B', t=['de-t2'], d='Média', lang='de'),
     # ── Literatura ──
     31: dict(m=LIT, c='Barroco e canção', r='A', t=['epilogos', 'brasil'], d='Média'),
-    32: dict(m=LIT, c='Romantismo', r='B', t=['demonio', 'sangue'], d='Difícil'),
+    32: dict(m=LIT, c='Romantismo', r='ANULADA', t=['demonio', 'sangue'], d='Difícil'),
     33: dict(m=LIT, c='Canção brasileira', r='A', t=['mariarosa', 'moinho'], d='Média'),
     34: dict(m=LIT, c='Literatura gaúcha', r='C', d='Média'),
     35: dict(m=LIT, c='Literatura indígena', r='E', t=['krenak'], d='Fácil'),

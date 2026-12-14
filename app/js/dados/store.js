@@ -166,10 +166,10 @@ if (!D || D.v !== 3) {
   wr(dataKey(pid), JSON.stringify(D));
 }
 ['attempts', 'xp'].forEach(k => Array.isArray(D[k]) || (D[k] = []));
-['sessions', 'study', 'saved', 'sims', 'srs', 'ext'].forEach(k => (D[k] && typeof D[k] === 'object') || (D[k] = {}));
+['sessions', 'study', 'saved', 'savedOff', 'sims', 'srs', 'ext'].forEach(k => (D[k] && typeof D[k] === 'object') || (D[k] = {}));
 
 let dirty = false;
-function persist() { dirty = false; return wr(dataKey(pid), JSON.stringify(D)); }
+function persist() { dirty = false; D.mod = Date.now(); const r = wr(dataKey(pid), JSON.stringify(D)); emit({ type: 'save' }); return r; }
 const later = () => { dirty = true; };
 addEventListener('pagehide', () => persist());
 document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) persist(); });
@@ -210,7 +210,7 @@ function X() {
   const examsDone = {};
   ((D.legado && D.legado.provas) || []).forEach(e => (examsDone[e] = 'legado'));
   Object.values(D.sessions).forEach(s => { if (s.kind === 'prova' && s.status === 'concluida') examsDone[s.eid] = s.ended || s.updated; });
-  Object.entries(D.sims).forEach(([e, m]) => { (m.hist || []).concat(m.done ? [m] : []).forEach(h => { if (h.answered && h.answered === h.total) examsDone[e] = examsDone[e] || h.at; }); });
+  Object.entries(D.sims).forEach(([e, m]) => { if (m.montado) return; (m.hist || []).concat(m.done ? [m] : []).forEach(h => { if (h.answered && h.answered === h.total) examsDone[e] = examsDone[e] || h.at; }); });
   return (cache = { byQ, latest, answers, days, streak, best, run, bestRun, refs, total, todayXP, pending, examsDone, today });
 }
 
@@ -397,6 +397,36 @@ function attById(id) {
 
 /* ── simulado in the caderno: marks are free until it is handed in ── */
 const sim = eid => D.sims[eid] || (D.sims[eid] = { marks: {}, time: 0, done: false, started: Date.now() });
+/* simulado montado: as questões ficam guardadas no próprio simulado (id "m:…").
+   O de prova usa o id da prova e as questões da prova na língua escolhida. */
+const SIM_MIN_XP = 20; /* montado só rende o XP de simulado com 20 questões ou mais */
+const simQs = id => { const m = D.sims[id]; return m && m.montado ? m.montado.qids.map(byId).filter(Boolean) : examQs(id); };
+function simInfo(id) {
+  const m = D.sims[id], e = examOf(id);
+  if (m && m.montado) return { id, montado: true, titulo: m.montado.titulo, sub: m.montado.sub || '', vestibular: m.montado.vest || 'Misto', criterio: m.montado.criterio || null, criado: m.montado.criado };
+  return e ? { id, montado: false, titulo: e.titulo, sub: e.edicao, vestibular: e.vestibular, ano: e.ano, prova: e } : null;
+}
+function createSim(spec) {
+  const qids = [...new Set((spec.qids || []).filter(id => byId(id)))];
+  if (!qids.length) throw new Error('Store.createSim: nenhuma questão');
+  const id = uid('m:');
+  const vs = [...new Set(qids.map(q => byId(q).vest))];
+  D.sims[id] = { marks: {}, time: 0, done: false, started: Date.now(), limite: spec.limite || null,
+    montado: { titulo: spec.titulo || 'Simulado montado', sub: spec.sub || '', qids, vest: vs.length === 1 ? vs[0] : 'Misto', criterio: spec.criterio || null, criado: Date.now() } };
+  D.simId = id;
+  persist();
+  return id;
+}
+function removeSim(id) {
+  const m = D.sims[id];
+  if (!m || !m.montado) return false;
+  if (m.done || (m.hist && m.hist.length)) { m.arquivado = Date.now(); } else delete D.sims[id];
+  if (D.simId === id) D.simId = null;
+  persist();
+  return true;
+}
+/* limite em segundos (null = sem limite); vale para a tentativa atual e as próximas */
+function setSimLimit(id, s) { const m = sim(id); m.limite = s > 0 ? Math.round(s) : null; persist(); return m; }
 function mark(eid, qid, i) {
   const m = sim(eid);
   if (m.done) return m;
@@ -405,7 +435,7 @@ function mark(eid, qid, i) {
   return m;
 }
 function finishSim(eid) {
-  const m = sim(eid), qs = examQs(eid), e = examOf(eid);
+  const m = sim(eid), qs = simQs(eid), e = examOf(eid), nome = m.montado ? m.montado.titulo : e ? e.titulo : eid;
   if (m.done) return { events: [], right: m.right, answered: m.answered, total: m.total };
   const wasActive = X().days.has(dk());
   const sid = `sim:${eid}:${m.started || Date.now()}`;
@@ -426,11 +456,11 @@ function finishSim(eid) {
       if (ev) gained += ev.amount;
     }
   });
-  Object.assign(m, { done: true, right, answered, blank: qs.length - answered, total: qs.length, at: Date.now(), sid });
+  Object.assign(m, { done: true, right, answered, blank: qs.length - answered, total: qs.length, at: Date.now(), sid, estouro: m.limite && m.time > m.limite ? m.time - m.limite : 0 });
   touch();
   if (gained) events.push({ type: 'xp', amount: gained, reason: 'Acertos do simulado', before, after: level(), leveled: level().n > before.n });
-  if (answered * 2 >= qs.length) give('simulado', `sim:${eid}`, `Simulado entregue: ${e ? e.titulo : eid}`, events);
-  if (answered === qs.length) give('prova', `prova:${eid}`, `Prova concluída: ${e ? e.titulo : eid}`, events);
+  if (answered * 2 >= qs.length && (!m.montado || qs.length >= SIM_MIN_XP)) give('simulado', `sim:${eid}`, `Simulado entregue: ${nome}`, events);
+  if (!m.montado && answered === qs.length) give('prova', `prova:${eid}`, `Prova concluída: ${nome}`, events);
   if (answered) after(events, wasActive, null);
   persist();
   emit({ type: 'answer' });
@@ -439,8 +469,9 @@ function finishSim(eid) {
 /* starting over keeps the earlier result in the history */
 function resetSim(eid) {
   const m = sim(eid), hist = (m.hist || []).slice();
-  if (m.done) hist.push({ right: m.right, answered: m.answered, blank: m.blank, total: m.total, time: m.time, at: m.at, sid: m.sid });
-  D.sims[eid] = { marks: {}, time: 0, done: false, started: Date.now(), hist };
+  if (m.done) hist.push({ right: m.right, answered: m.answered, blank: m.blank, total: m.total, time: m.time, at: m.at, sid: m.sid, limite: m.limite || null, estouro: m.estouro || 0 });
+  D.sims[eid] = { marks: {}, time: 0, done: false, started: Date.now(), hist, limite: m.limite || null };
+  if (m.montado) D.sims[eid].montado = m.montado;
   persist();
   return D.sims[eid];
 }
@@ -553,6 +584,115 @@ const state = {
   dailyGoal: 225,
 };
 
+/* todas as entregas de um simulado, da mais antiga para a mais nova */
+const simHist = id => { const m = D.sims[id]; return m ? (m.hist || []).concat(m.done ? [{ right: m.right, answered: m.answered, blank: m.blank, total: m.total, time: m.time, at: m.at, sid: m.sid, limite: m.limite || null, estouro: m.estouro || 0 }] : []) : []; };
+
+/* ── gabarito corrigido no banco (por exemplo, saiu o oficial): as tentativas antigas passam a
+   valer pelo gabarito atual. O XP já ganho fica; a correção fica anotada em a.regrade e a revisão
+   (srs) da questão é refeita a partir das tentativas. ── */
+function regrade() {
+  const mudou = new Set();
+  D.attempts.forEach(a => {
+    const q = byId(a.qid);
+    if (!q) return;
+    const gab = q.anulada ? null : q.resposta;
+    if (a.gab === gab) return;
+    const ok = isRight(q, a.pick);
+    a.regrade = { at: Date.now(), gab: a.gab, ok: a.ok };
+    a.gab = gab; a.ok = ok;
+    mudou.add(a.qid);
+  });
+  mudou.forEach(qid => { delete D.srs[qid]; D.attempts.filter(a => a.qid === qid).sort((x, y) => x.at - y.at).forEach(srs); });
+  if (mudou.size) { touch(); persist(); }
+  return mudou.size;
+}
+regrade();
+
+/* questões que saíram do banco (por decisão do Marco): as sessões deixam de apontar para elas.
+   As tentativas ficam, porque o histórico só cresce. */
+function podar() {
+  let n = 0;
+  Object.values(D.sessions).forEach(s => {
+    if (!Array.isArray(s.qids)) return;
+    const k = s.qids.filter(id => byId(id));
+    if (k.length === s.qids.length) return;
+    n += s.qids.length - k.length;
+    s.qids = k;
+    if (s.curId && !byId(s.curId)) s.curId = k[0] || null;
+    if (s.kind !== 'livre' && s.status === 'aberta' && k.length && k.every(id => s.picks[id])) s.status = 'concluida';
+  });
+  Object.values(D.sims).forEach(m => { Object.keys(m.marks || {}).forEach(id => { if (!byId(id)) { delete m.marks[id]; n++; } }); if (m.montado) { const k = m.montado.qids.filter(id => byId(id)); if (k.length !== m.montado.qids.length) { n += m.montado.qids.length - k.length; m.montado.qids = k; } } });
+  Object.keys(D.saved).forEach(id => { if (!byId(id)) { delete D.saved[id]; n++; } });
+  Object.keys(D.srs).forEach(id => { if (!byId(id)) { delete D.srs[id]; n++; } });
+  if (n) { touch(); persist(); }
+  return n;
+}
+if (B().questoes.length) podar();
+
+/* ── juntar outra cópia do documento (de outro aparelho, da nuvem ou de um backup) com a daqui.
+   Nada se perde: tentativas se juntam pelo id, XP pela ref (nunca paga duas vezes), tempo de estudo
+   fica com o maior de cada dia, salvas pela marca mais recente (salvar/tirar), sessões pela mais
+   atualizada, simulados pela entrega mais nova (com o histórico das duas). A revisão é refeita a
+   partir das tentativas. Devolve o que mudou aqui. ── */
+function exportar() { return JSON.parse(JSON.stringify(D)); }
+function mesclar(R) {
+  if (!R || typeof R !== 'object' || R.v !== 3 || !Array.isArray(R.attempts)) throw new Error('Isso não é uma cópia do Zênite (formato v3).');
+  const antes = { att: D.attempts.length, xp: D.xp.length, xpTotal: X().total, sims: JSON.stringify(D.sims), ses: Object.keys(D.sessions).length, saved: JSON.stringify(D.saved), ext: JSON.stringify(D.ext) };
+  const novoR = (R.mod || 0) > (D.mod || 0);
+  /* tentativas */
+  const ids = new Set(D.attempts.map(a => a.id));
+  R.attempts.forEach(a => { if (a && a.id && a.qid && !ids.has(a.id)) { D.attempts.push(JSON.parse(JSON.stringify(a))); ids.add(a.id); } });
+  D.attempts.sort((x, y) => x.at - y.at);
+  if (D.attempts.length !== antes.att) {
+    const ult = {};
+    D.attempts.forEach(a => { const p = ult[a.qid]; a.first = !p; a.prev = p ? (p.ok ? 'acerto' : 'erro') : null; ult[a.qid] = a; });
+  }
+  /* XP: uma vez por ref, fica a mais antiga */
+  const porRef = new Map(D.xp.map(x => [x.ref, x]));
+  (R.xp || []).forEach(x => { if (!x || !x.ref) return; const t = porRef.get(x.ref); if (!t) { D.xp.push({ ...x }); porRef.set(x.ref, x); } else if (x.at < t.at) Object.assign(t, x); });
+  D.xp.sort((x, y) => x.at - y.at);
+  /* estudo */
+  Object.entries(R.study || {}).forEach(([d, sec]) => { if (typeof sec === 'number' && sec > (D.study[d] || 0)) D.study[d] = sec; });
+  /* salvas: vale a marca mais recente de cada questão */
+  if (!D.savedOff) D.savedOff = {};
+  const on = { ...D.saved }, off = { ...D.savedOff };
+  Object.entries(R.saved || {}).forEach(([q, t]) => { if ((t || 0) > (on[q] || 0)) on[q] = t; });
+  Object.entries(R.savedOff || {}).forEach(([q, t]) => { if ((t || 0) > (off[q] || 0)) off[q] = t; });
+  D.saved = {}; D.savedOff = {};
+  new Set([...Object.keys(on), ...Object.keys(off)]).forEach(q => { if ((on[q] || 0) > (off[q] || 0)) D.saved[q] = on[q]; else D.savedOff[q] = off[q]; });
+  /* sessões */
+  Object.entries(R.sessions || {}).forEach(([id, s]) => { const l = D.sessions[id]; if (!l || (s.updated || 0) > (l.updated || 0)) D.sessions[id] = JSON.parse(JSON.stringify(s)); });
+  if (!D.activeSid || !D.sessions[D.activeSid]) D.activeSid = R.activeSid && D.sessions[R.activeSid] ? R.activeSid : D.activeSid;
+  /* simulados */
+  const peso = m => [((m.hist || []).length + (m.done ? 1 : 0)), m.at || 0, Object.keys(m.marks || {}).length, m.time || 0];
+  const maior = (a, b) => { const x = peso(a), y = peso(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+  Object.entries(R.sims || {}).forEach(([id, m]) => {
+    const l = D.sims[id];
+    if (!l) { D.sims[id] = JSON.parse(JSON.stringify(m)); return; }
+    const [g, p] = maior(m, l) ? [JSON.parse(JSON.stringify(m)), l] : [l, m];
+    const hist = new Map((g.hist || []).map(h => [h.at, h]));
+    (p.hist || []).forEach(h => hist.has(h.at) || hist.set(h.at, h));
+    if (p.done && p.at && p.at !== g.at && !hist.has(p.at)) hist.set(p.at, { right: p.right, answered: p.answered, blank: p.blank, total: p.total, time: p.time, at: p.at, sid: p.sid, limite: p.limite || null, estouro: p.estouro || 0 });
+    g.hist = [...hist.values()].sort((a, b) => a.at - b.at);
+    if (p.arquivado && !g.arquivado) g.arquivado = p.arquivado;
+    D.sims[id] = g;
+  });
+  /* áreas das funcionalidades: fica a da cópia mais nova */
+  Object.entries(R.ext || {}).forEach(([k, v]) => { if (!(k in D.ext) || novoR) D.ext[k] = JSON.parse(JSON.stringify(v)); });
+  if (!D.legado && R.legado) D.legado = R.legado;
+  if (R.criado && R.criado < D.criado) D.criado = R.criado;
+  /* revisão refeita a partir de todas as tentativas */
+  D.srs = {};
+  D.attempts.forEach(a => { if (byId(a.qid)) srs(a); });
+  touch();
+  regrade();
+  if (B().questoes.length) podar();
+  const r = { tentativas: D.attempts.length - antes.att, xp: X().total - antes.xpTotal, mudou: D.attempts.length !== antes.att || D.xp.length !== antes.xp || JSON.stringify(D.sims) !== antes.sims || Object.keys(D.sessions).length !== antes.ses || JSON.stringify(D.saved) !== antes.saved || JSON.stringify(D.ext) !== antes.ext };
+  persist();
+  if (r.mudou) emit({ type: 'sync' });
+  return r;
+}
+
 window.Store = {
   XP_RULES, XP, MISSIONS, WEEK_GOALS, WEEK_DAYS, need, base, title, TITLES, TZ,
   get state() { return state; },
@@ -560,13 +700,28 @@ window.Store = {
   get canSave() { return canSave; },
   profile: () => P.perfis[pid],
   level, answer, byId, isRight, langFor, examQs, examProgress, examSession, openExam, dayKey: dk, addDays, weekStart,
-  sim, mark, finishSim, resetSim, missions, week, query, analyze, reviewItems, badges, attById,
+  sim, mark, finishSim, resetSim, simQs, simInfo, simHist, createSim, removeSim, setSimLimit, SIM_MIN_XP, missions, week, query, analyze, reviewItems, badges, attById,
   openSession, active, livre, openSessions, patchSession, closeSession, resumeTarget, tickQ, clock,
   history: qid => X().byQ.get(qid) || [],
   latest: qid => X().latest[qid] || null,
   setLang(l) { D.lang = l; persist(); },
   setSim(eid) { D.simId = eid; persist(); },
-  toggleSaved(qid) { if (D.saved[qid]) delete D.saved[qid]; else D.saved[qid] = Date.now(); persist(); return !!D.saved[qid]; },
+  toggleSaved(qid) {
+    if (!D.savedOff) D.savedOff = {};
+    if (D.saved[qid]) { delete D.saved[qid]; D.savedOff[qid] = Date.now(); } else { D.saved[qid] = Date.now(); delete D.savedOff[qid]; }
+    persist(); return !!D.saved[qid];
+  },
+  pid,
+  setProfile(patch) {
+    const cur = parse(rd(PKEY));
+    if (cur && cur.perfis && cur.perfis[pid]) P = cur;
+    const p = P.perfis[pid];
+    ['nome', 'curso'].forEach(k => { if (typeof patch[k] === 'string' && patch[k].trim()) p[k] = patch[k].trim().slice(0, 60); });
+    wr(PKEY, JSON.stringify(P));
+    emit({ type: 'session' });
+    return p;
+  },
+  mesclar, exportar,
   save: persist,
   on(fn) { subs.add(fn); return () => subs.delete(fn); },
   /* contrato (docs/CONTRATOS.md): versão da API pública da Store e área de dados por funcionalidade */

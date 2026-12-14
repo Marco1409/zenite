@@ -3,12 +3,32 @@
   "id": "ufrgs-2027-d2",
   "vestibular": "UFRGS",
   "ano": 2027,
-  "edicao": "2º dia · Alemão",
+  "edicao": "2º dia",
   "curso": "Todos os cursos",
   "data": "2026-11-29",
   "titulo": "UFRGS 2027 · 2º dia",
   "pdf": "provas/pdf/ufrgs-2027-2o-dia-alemao.pdf",
-  "gabarito": "zenite"
+  "gabarito": "zenite",
+  "pendente": {
+   "questoes": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "motivo": "Língua estrangeira: a prova de Alemão foi retirada a pedido do Marco; a de Inglês ainda não foi transcrita"
+  }
  },
  "textos": {
   "pt-t1": {
@@ -194,117 +214,6 @@
     "que o plural de qualquer é quaisquer."
    ],
    "src": "Adaptado de: GALINDO, Caetano. Na ponta da língua: o nosso português da cabeça aos pés. São Paulo: Companhia das Letras, 2025."
-  },
-  "de-t1": {
-   "id": "de-t1",
-   "label": "Text 1",
-   "title": "Geselliges Essen",
-   "lang": "de",
-   "numbered": true,
-   "lines": [
-    "Geselliges Essen, bei dem alle ihre",
-    "Gerichte teilen.",
-    "Geselliges Essen, bei dem alle von denselben",
-    "Tellern probieren – für viele Menschen auf der",
-    "Welt ist das …….. Selbstverständlichkeit. In",
-    "Deutschland hingegen haben viele am liebsten",
-    "ihr eigenes Gericht. Auf Social Media wird diese",
-    "deutsche Eigenheit lebhaft diskutiert. In einem",
-    "TikTok-Video will eine Frau mit ihren",
-    "Freundinnen alles teilen, aber die bestellen",
-    "lieber „was eigenes“. Die Kommentarspalte",
-    "füllt sich mit Zustimmung. „Ich hasse es, Essen",
-    "zu teilen“, schreibt ein Nutzer. Ein anderer",
-    "kommentiert: „Ich will nur das essen, was ich",
-    "mir aussuche. Und davon auch alles.“ Für",
-    "manche kommt …….. auf die Speise an: „Pizza",
-    "und Pommes sind okay, aber alles andere",
-    "absolut nicht“.",
-    "Es gibt offenbar mehrere Gründe, warum das",
-    "gemeinsame Essen von einem Teller für viele",
-    "unangenehm ist. Manche fürchten, am Ende zu",
-    "wenig abzubekommen und hungrig nach",
-    "Hause zu gehen. Andere können sich nicht",
-    "entspannen, weil sie darauf achten, nicht „zu",
-    "viel“ zu nehmen. Auch Hygiene spielt eine",
-    "Rolle: „Sobald jemand mit seinem Besteck in",
-    "mein Essen will, ist es vorbei“, schreibt jemand",
-    "bei TikTok. Hinzu kommt, dass das Aufteilen",
-    "der Rechnung durch geteilte Gerichte",
-    "komplizierter wird. Soziologin Alexandra Sept",
-    "bestätigt, dass wir „in Deutschland nicht so",
-    "gern Gerichte teilen.“ …….. jungen Menschen",
-    "der Gen Z in Deutschland seien Restaurants, in",
-    "denen Gerichte geteilt werden, zwar",
-    "zunehmend beliebt. Dass sich diese Esskultur",
-    "grundsätzlich stärker etabliert, würde jedoch",
-    "mehr als eine Generation dauern, erklärt die",
-    "Expertin."
-   ],
-   "src": "Adaptado de: https://www.fr.de/panorama/restaurant-in-anderen-laendern-normal-daran-scheitern-deutsche-im-zr-94407440.html. Acesso em: 22 jul. 2026."
-  },
-  "de-t2": {
-   "id": "de-t2",
-   "label": "Text 2",
-   "title": "„Ich glaube, wir brauchen wieder eine Anwesenheitspflicht“",
-   "lang": "de",
-   "numbered": true,
-   "lines": [
-    "\"Ich glaube, wir brauchen wieder eine",
-    "Anwesenheitspflicht\"",
-    "Eine allgemeine Anwesenheitspflicht für alle",
-    "Vorlesungen gibt es an deutschen",
-    "Universitäten grundsätzlich nicht. Ein Interview",
-    "der ZEIT mit Jürgen Overhoff.",
-    "DIE ZEIT: Herr Overhoff, Sie haben die",
-    "Beobachtung gemacht, dass immer weniger",
-    "Studierende in die Seminare und Vorlesungen",
-    "kommen. Was passiert da?",
-    "Jürgen Overhoff: Zu Beginn kommen immer",
-    "alle. Die wollen wissen, wie es läuft. In der",
-    "zweiten Woche kommen schon sehr viel",
-    "weniger, manchmal nur noch die Hälfte. Ab der",
-    "vierten Woche kam jetzt im Wintersemester",
-    "nur noch ein Drittel, ab der siebten, achten",
-    "Woche war sogar nur noch ein Fünftel bis ein",
-    "Sechstel der Angemeldeten da.",
-    "ZEIT: Ist das zum Semesterende nicht",
-    "normal?",
-    "Overhoff: Gegen Ende des Semesters fehlte",
-    "früher vielleicht mal ein Drittel. Dass jetzt",
-    "schon früh so viele wegbleiben, ist etwas",
-    "vollkommen Neues. Ich habe nichts",
-    "dergleichen in den vergangenen 40 Jahren als",
-    "Student, Dozent und Professor erlebt.",
-    "ZEIT: Sie sind Bildungsforscher. Die",
-    "pädagogische Lehrmeinung lautet seit je:",
-    "Wenn die Studierenden fernbleiben, liegt es an",
-    "den Lehrenden.",
-    "Overhoff: Deswegen habe ich bei den",
-    "Kollegen nachgefragt. Die waren zuerst nicht",
-    "gerade gesprächsfreudig, weil sie sich vielleicht",
-    "ein bisschen geschämt haben. Es ging im",
-    "vergangenen Semester hier in Münster nämlich",
-    "fast allen so. Und ich habe Ähnliches",
-    "inzwischen verbürgt von Kollegen aus den",
-    "meisten anderen deutschen Unis gehört. In",
-    "Münster hat unser Rektorat das Thema nun",
-    "offiziell ganz oben auf die Agenda gesetzt.",
-    "ZEIT: Welche Disziplinen sind betroffen?",
-    "Overhoff: Vor allem die",
-    "Geisteswissenschaften.",
-    "ZEIT: Haben Sie dafür eine Erklärung?",
-    "Overhoff: In den Naturwissenschaften gibt es",
-    "häufiger praktische Elemente, etwa die Arbeit",
-    "im Labor. In den Geisteswissenschaften geht",
-    "es dagegen meist um Texte. Man soll sich im",
-    "Seminar Gedanken machen, Argumente",
-    "entwickeln, sich austauschen, reflektieren. Und",
-    "offenbar meinen deshalb viele Studierende, sie",
-    "könnten sich diese Art Wissen auch ohne",
-    "Anwesenheit aneignen."
-   ],
-   "src": "Nach: https://www.zeit.de/2026/06/anwesenheit-universitaeten-geisteswissenschaftenjuergen-overhoff. Abgerufen am: 23 jul. 2026."
   },
   "epilogos": {
    "id": "epilogos",
@@ -624,7 +533,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-2",
@@ -648,7 +558,8 @@
     "I, II e III."
    ],
    "resposta": 1,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-3",
@@ -672,7 +583,8 @@
     "Cinco."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-4",
@@ -696,7 +608,8 @@
     "F – V – F – F."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-5",
@@ -720,7 +633,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-6",
@@ -744,7 +658,8 @@
     "visa caracterizar a fala informal presente em diálogos internos ao discurso narrativo."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-7",
@@ -768,7 +683,8 @@
     "Rejeitar acessórios que expressassem fragilidade ou fofura."
    ],
    "resposta": 2,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-8",
@@ -792,7 +708,8 @@
     "provém – à – há – à."
    ],
    "resposta": 1,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-9",
@@ -816,7 +733,8 @@
     "O texto aborda o fato de que, muitas vezes, o falante, ao se corrigir no uso de palavras existentes apenas como plurais (óculos, férias, lápis, pires), comete erros não aceitos pela gramática tradicional."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-10",
@@ -840,7 +758,8 @@
     "V – V – V – F."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-11",
@@ -864,7 +783,8 @@
     "F – V – V – F."
    ],
    "resposta": 4,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-12",
@@ -888,7 +808,8 @@
     "atualidade, despojamento e usos técnicos."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-13",
@@ -912,7 +833,8 @@
     "I, II e III."
    ],
    "resposta": 2,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-14",
@@ -935,8 +857,9 @@
     "Apenas II e III.",
     "I, II e III."
    ],
-   "resposta": 0,
-   "dif": "Difícil"
+   "resposta": 2,
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-15",
@@ -961,382 +884,8 @@
     "descritivo-narrativo – explicativo"
    ],
    "resposta": 4,
-   "dif": "Fácil"
-  },
-  {
-   "id": "ufrgs-2027-d2-16",
-   "n": 16,
-   "materia": "Alemão",
-   "conteudo": "Gramática",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Assinale a alternativa que preenche corretamente as lacunas das linhas 05, 16 e 32, nesta ordem."
-    }
-   ],
-   "alternativas": [
-    "eine – sie – Für",
-    "einen – es – In",
-    "eins – diese – Für",
-    "eine – es – Bei",
-    "einen – diesen – In"
-   ],
-   "resposta": 3,
-   "dif": "Média",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-17",
-   "n": 17,
-   "materia": "Alemão",
-   "conteudo": "Interpretação de texto",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Assinale a alternativa que expressa melhor a ideia central do texto."
-    }
-   ],
-   "alternativas": [
-    "Compartilhar os pratos é praxe na Alemanha.",
-    "Não há consenso referente à ideia de todos compartilharem os pratos.",
-    "A tendência de todos compartilharem os pratos vai se estabelecer logo na Alemanha.",
-    "Quase ninguém tem o hábito de compartilhar os pratos na Alemanha.",
-    "Compartilhar os pratos tem mais vantagens do que desvantagens."
-   ],
-   "resposta": 1,
-   "dif": "Média",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-18",
-   "n": 18,
-   "materia": "Alemão",
-   "conteudo": "Interpretação de texto",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Assinale com V (verdadeiro) ou F (falso) as afirmações abaixo, conforme elas estejam ou não de acordo com o texto.\n( ) As pessoas que compartilham todos os pratos fazem isso para poupar dinheiro.\n( ) O hábito de compartilhar os pratos é o assunto mais popular no TikTok.\n( ) A socióloga Alexandra Sept observa uma tendência nos jovens de frequentar restaurantes onde todos compartilham os pratos.\n( ) Provavelmente vai demorar mais do que uma geração para que a tendência de compartilhar os pratos se consolide na Alemanha.\nA sequência correta de preenchimento dos parênteses, de cima para baixo, é"
-    }
-   ],
-   "alternativas": [
-    "V – F – F – V.",
-    "V – F – V – F.",
-    "F – F – V – V.",
-    "V – V – F – F.",
-    "F – V – F – V."
-   ],
-   "resposta": 2,
    "dif": "Fácil",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-19",
-   "n": 19,
-   "materia": "Alemão",
-   "conteudo": "Vocabulário",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Assinale a alternativa em que a palavra extraída do texto está acompanhada de um sinônimo correto, pelo qual pode ser substituída no texto, sem alteração do sentido ou da estrutura frasal.\nI - <em>lebhaft</em> (l. 08) – intensiv\nII - <em>nur</em> (l. 14) – ausschließlich\nIII - <em>absolut</em> (l. 18) – gar\nQuais estão corretas?"
-    }
-   ],
-   "alternativas": [
-    "Apenas I.",
-    "Apenas III.",
-    "Apenas I e II.",
-    "Apenas II e III.",
-    "I, II e III."
-   ],
-   "resposta": 4,
-   "dif": "Média",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-20",
-   "n": 20,
-   "materia": "Alemão",
-   "conteudo": "Vocabulário",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "O sinônimo mais adequado para a expressão <em>hingegen</em> (l. 06), no contexto em que se encontra, é"
-    }
-   ],
-   "alternativas": [
-    "jedoch.",
-    "dafür.",
-    "denn.",
-    "trotz.",
-    "daher."
-   ],
-   "resposta": 0,
-   "dif": "Média",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-21",
-   "n": 21,
-   "materia": "Alemão",
-   "conteudo": "Tradução",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Qual é a melhor tradução do seguinte segmento <em>In einem TikTok-Video will eine Frau mit ihren Freundinnen alles teilen, aber die bestellen lieber „was eigenes“.</em> (l. 08-11)?"
-    }
-   ],
-   "alternativas": [
-    "Em um vídeo do TikTok, uma mulher e suas amigas querem compartilhar tudo, ao invés de pedir “algo específico para cada uma”.",
-    "Em um vídeo do TikTok, uma mulher não quer compartilhar tudo com as amigas, em vez disso prefere “algo só para si”.",
-    "Um vídeo do TikTok mostra uma mulher que quer compartilhar tudo com as amigas, mas elas preferem não “dividir a conta”.",
-    "Em um vídeo do TikTok, uma mulher compartilha tudo com suas amigas, apesar de as amigas terem preferido pedir “algo só para elas”.",
-    "Em um vídeo do TikTok, uma mulher quer compartilhar tudo com as amigas, mas as amigas preferem pedir “algo só para elas”."
-   ],
-   "resposta": 4,
-   "dif": "Fácil",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-22",
-   "n": 22,
-   "materia": "Alemão",
-   "conteudo": "Gramática",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Substituindo o substantivo na expressão <em>mit seinem Besteck</em> (l. 26) por Gabel, com o artigo possesivo, assinale a alternativa que preenche corretamente a lacuna abaixo. mit ……… Gabel."
-    }
-   ],
-   "alternativas": [
-    "sein",
-    "seines",
-    "seine",
-    "seiner",
-    "seinem"
-   ],
-   "resposta": 3,
-   "dif": "Média",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-23",
-   "n": 23,
-   "materia": "Alemão",
-   "conteudo": "Vocabulário",
-   "texto": [
-    "de-t1"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "A expressão idiomática <em>ist es vorbei</em> (l. 27) significa, no contexto em que se encontra,"
-    }
-   ],
-   "alternativas": [
-    "ist Schluss.",
-    "ist es geschehen.",
-    "geschieht es.",
-    "ist es besser.",
-    "ist es vergangen."
-   ],
-   "resposta": 0,
-   "dif": "Média",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-24",
-   "n": 24,
-   "materia": "Alemão",
-   "conteudo": "Interpretação de texto",
-   "texto": [
-    "de-t2"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Welche Information steht im Text?\nI - Jürgen Overhoff ist Student in Münster.\nII - Die meisten Studierenden kommen nicht mehr in die Kurse, weil die Professoren schlecht unterrichten.\nIII- Die Geisteswissenschaften haben die höchste Abwesenheitsquote.\nWelche Vorschläge sind korrekt?"
-    }
-   ],
-   "alternativas": [
-    "Nur I.",
-    "Nur II.",
-    "Nur III.",
-    "Nur II und III.",
-    "I, II und III."
-   ],
-   "resposta": 2,
-   "dif": "Fácil",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-25",
-   "n": 25,
-   "materia": "Alemão",
-   "conteudo": "Vocabulário",
-   "texto": [
-    "de-t2"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Betrachten Sie die folgenden Vorschläge für Wortersetzungen.\nI - <em>grundsätzlich</em> (Z. 05) – im Prinzip\nII - <em>wegbleiben</em> (Z. 23) – nicht kommen\nIII - <em>meinen</em> (Z. 51) – glauben\nWelche Vorschläge sind korrekt?"
-    }
-   ],
-   "alternativas": [
-    "Nur I.",
-    "Nur II.",
-    "Nur I und III.",
-    "Nur II und III.",
-    "I, II und III."
-   ],
-   "resposta": 4,
-   "dif": "Média",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-26",
-   "n": 26,
-   "materia": "Alemão",
-   "conteudo": "Vocabulário",
-   "texto": [
-    "de-t2"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Der Ausdruck <em>Bildungsforscher</em> (Z. 27) bezeichnet jemanden,"
-    }
-   ],
-   "alternativas": [
-    "der gebildet ist.",
-    "der im Bereich Bildung Studien durchführt.",
-    "der forscht, ob jemand gebildet ist.",
-    "der sich ein Bild macht.",
-    "der wissen möchte, was Bildung ist."
-   ],
-   "resposta": 1,
-   "dif": "Fácil",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-27",
-   "n": 27,
-   "materia": "Alemão",
-   "conteudo": "Vocabulário",
-   "texto": [
-    "de-t2"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Ein Antonym für das Wort <em>zuerst</em> (Z. 32) ist"
-    }
-   ],
-   "alternativas": [
-    "am Anfang.",
-    "später.",
-    "weiterhin.",
-    "niemals.",
-    "manchmal."
-   ],
-   "resposta": 1,
-   "dif": "Fácil",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-28",
-   "n": 28,
-   "materia": "Alemão",
-   "conteudo": "Gramática",
-   "texto": [
-    "de-t2"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Den Satz <em>In Münster hat unser Rektorat das Thema nun offiziell ganz oben auf die Agenda gesetzt.</em> (Z. 38 - 40) kann man auch passivisch ausdrücken.\nWelche Alternative füllt die Lücken richtig aus?\nIn Münster ........ das Thema nun offiziell von ……. Rektorat ganz oben auf die Agenda ........."
-    }
-   ],
-   "alternativas": [
-    "wird – unseren – setzen",
-    "wurde – unseres – gesetzt",
-    "wird – unseres – setzte",
-    "wurde – unserem – gesetzt",
-    "würde – unser – setzte"
-   ],
-   "resposta": 3,
-   "dif": "Difícil",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-29",
-   "n": 29,
-   "materia": "Alemão",
-   "conteudo": "Tradução",
-   "texto": [
-    "de-t2"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Die beste portugiesische Übersetzung für das Wort <em>betroffen</em> (Z. 41) ist"
-    }
-   ],
-   "alternativas": [
-    "afetadas.",
-    "encontradas.",
-    "causadas.",
-    "interessadas.",
-    "faladas."
-   ],
-   "resposta": 0,
-   "dif": "Fácil",
-   "lingua": "de"
-  },
-  {
-   "id": "ufrgs-2027-d2-30",
-   "n": 30,
-   "materia": "Alemão",
-   "conteudo": "Vocabulário",
-   "texto": [
-    "de-t2"
-   ],
-   "enunciado": [
-    {
-     "t": "p",
-     "x": "Den Satz <em>In den Geisteswissenschaften geht es dagegen meist um Texte</em> (Z. 47 - 48) kann man auch anders formulieren. Welcher Ausdruck passt in die Lücke?\nIn den Geisteswissenschaften dagegen stehen meist Texte ........."
-    }
-   ],
-   "alternativas": [
-    "in der Mitte",
-    "im Mittelpunkt",
-    "vordergründig",
-    "dafür",
-    "überhaupt"
-   ],
-   "resposta": 1,
-   "dif": "Média",
-   "lingua": "de"
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-31",
@@ -1361,7 +910,8 @@
     "V – F – F – V."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-32",
@@ -1385,8 +935,10 @@
     "Enquanto Eduardo, ao restaurar a harmonia entre Henriqueta, Carlotinha, Alfredo e Azevedo, associa a liberdade de Pedro à submissão às normas sociais como condição para a convivência familiar; a canção defende que a conformidade com os valores coletivos constitui a única forma de alcançar autonomia e reconhecimento individual.",
     "Enquanto Eduardo, diante dos conflitos provocados por Pedro e testemunhados por D. Antônia, considera impossível qualquer transformação moral do escravizado; a canção afirma que a identidade individual depende exclusivamente da origem étnica do sujeito e da submissão total às tradições familiares."
    ],
-   "resposta": 1,
-   "dif": "Difícil"
+   "resposta": null,
+   "dif": "Difícil",
+   "anulada": true,
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-33",
@@ -1411,7 +963,8 @@
     "V – F – F – V."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-34",
@@ -1433,7 +986,8 @@
     "1 – 2 – 5 – 4 – 3."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-35",
@@ -1457,7 +1011,8 @@
     "I, II e III."
    ],
    "resposta": 4,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-36",
@@ -1482,7 +1037,8 @@
     "V – V – F – V."
    ],
    "resposta": 4,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-37",
@@ -1504,7 +1060,8 @@
     "1 – 3 – 2 – 5 – 4."
    ],
    "resposta": 3,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-38",
@@ -1690,7 +1247,8 @@
     "Guimarães Rosa alia duas dimensões em sua obra: recontar contos da tradição sertaneja e recuperar, qual um antropólogo, o falar regional."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-46",
@@ -1712,7 +1270,8 @@
     "I, II e III."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-47",
@@ -1753,7 +1312,8 @@
     "I, II e III."
    ],
    "resposta": 0,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-48",
@@ -1775,7 +1335,8 @@
     "I, II e III."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-49",
@@ -1797,7 +1358,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-50",
@@ -1819,7 +1381,8 @@
     "As florestas equatoriais localizam-se entre florestas tropicais e áreas de clima árido ou semiárido, em regiões quentes e com grande amplitude térmica, o que influencia diretamente sua vegetação e biodiversidade."
    ],
    "resposta": 0,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-51",
@@ -1841,7 +1404,8 @@
     "O tempo de concentração da água na bacia diminui em áreas urbanizadas, devido à impermeabilização do solo, o que contribui para a ocorrência de enchentes."
    ],
    "resposta": 4,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-52",
@@ -1875,7 +1439,8 @@
     "Os dados apresentados indicam uma estabilização recente das alterações físicas dos oceanos em escala global."
    ],
    "resposta": 2,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-53",
@@ -1897,7 +1462,8 @@
     "As ilhas de Cabo Verde são consideradas ilhas residuais, pois correspondem a áreas continentais isoladas pela erosão e pelo avanço do mar."
    ],
    "resposta": 2,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-54",
@@ -1927,7 +1493,8 @@
     "I, II e III."
    ],
    "resposta": 0,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-55",
@@ -1949,7 +1516,8 @@
     "I, II e III."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-56",
@@ -1980,7 +1548,8 @@
     "F – F – V – V."
    ],
    "resposta": 4,
-   "dif": "Difícil"
+   "dif": "Difícil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-57",
@@ -2011,7 +1580,8 @@
     "Os babaçuais são uma formação vegetal de clima temperado que se desenvolve naturalmente nas áreas úmidas do extremo sul do Rio Grande do Sul e nas praias litorâneas de Santa Catarina, onde o frio intenso estimula a produção industrial de seu óleo vegetal."
    ],
    "resposta": 1,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-58",
@@ -2033,7 +1603,8 @@
     "F – V – V – F."
    ],
    "resposta": 3,
-   "dif": "Média"
+   "dif": "Média",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-59",
@@ -2055,7 +1626,8 @@
     "I, II e III."
    ],
    "resposta": 4,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   },
   {
    "id": "ufrgs-2027-d2-60",
@@ -2084,7 +1656,8 @@
     "Roraima – adultos – oficial"
    ],
    "resposta": 2,
-   "dif": "Fácil"
+   "dif": "Fácil",
+   "gabarito": "oficial"
   }
  ]
 }

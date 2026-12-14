@@ -87,7 +87,7 @@ menu.innerHTML = `
   <div class="menu-in">
     <button class="menu-close" data-menu-close>Fechar <i></i></button>
     <nav class="menu-list" aria-label="Menu">
-      ${[['', 'Página inicial']].concat(NAV, [['perfil', 'Perfil']]).map(([id, l], i) => `<a href="#/${id}" data-r="${id}"><span class="n">0${i + 1}</span><span>${l}</span></a>`).join('')}
+      ${[['', 'Página inicial']].concat(NAV, [['perfil', 'Perfil'], ['conta', 'Conta']]).map(([id, l], i) => `<a href="#/${id}" data-r="${id}"><span class="n">0${i + 1}</span><span>${l}</span></a>`).join('')}
     </nav>
     <div class="menu-foot">
       <span>Banco de questões / UFRGS e PUCRS</span>
@@ -671,7 +671,7 @@ async function boot() {
   if (veil.ok) veil.cover0(theme());
   await new Promise(r => gsap.to(mark, { autoAlpha: 0, y: -14, duration: .45, ease: 'power2.in', onComplete: r }));
   ScrollTrigger.refresh();
-  const rev = veil.reveal(ENTER[name](1));
+  const rev = veil.reveal((ENTER[name] || ENTER.inicio)(1));   /* rotas registradas (rota: true) abrem como o Início */
   setTimeout(() => {
     enter(app, current.ctx);
     current.ctx.enterHome && current.ctx.enterHome();

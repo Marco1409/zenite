@@ -55,7 +55,7 @@ const filterTo = async (p, mat, cont) => {
     await go(p, '#/revisao');
     ok('T1 Revisão: "Tudo em dia!" com o texto pedido', /Tudo em dia!/.test(await txt(p, '.rev-banner')) && /Quando tu errar uma questão, ela vai aparecer aqui para revisar\./.test(await txt(p, '.rev-banner')) && !!(await p.$('[data-free]')));
     await go(p, '#/desempenho');
-    ok('T1 Desempenho: taxa —, todas as disciplinas "Sem dados"', /^— \|\|/.test(await statV(p, '[data-k="cards"]', 0)) && (await p.$$eval('.area-row', l => l.every(r => /Sem dados/.test(r.innerText)) && l.length)) === 11);
+    ok('T1 Desempenho: taxa —, todas as disciplinas "Sem dados"', /^— \|\|/.test(await statV(p, '[data-k="cards"]', 0)) && (await p.$$eval('.area-row', l => l.every(r => /Sem dados/.test(r.innerText)) && l.length)) === await p.evaluate(() => new Set(ZBank.questoes.map(q => q.materia)).size));
     await go(p, '#/provas');
     ok('T1 Provas: todas 0/total', (await p.$$eval('.ed-p span', l => l.map(x => x.textContent))).every(t => /^0\//.test(t)));
   }
