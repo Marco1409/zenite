@@ -169,7 +169,14 @@ Pages.questoes = {
       ? `<div class="q-empty"><h2 class="serif">Nenhuma questão com esses filtros.</h2><p>Tira algum filtro ou limpa a busca pra ver mais questões.</p><button class="btn btn-blue" data-clear2>Limpar filtros ${ARR}</button></div>`
       : `<div class="q-empty"><h2 class="serif">Esta sessão ficou sem questões.</h2><p>Volta pro banco livre pra continuar.</p><button class="btn btn-blue" data-free>Banco livre ${ARR}</button></div>`;
 
+    // A sessão já mudou enquanto a questão anterior ainda está saindo.
+    const transicao = on => {
+      wrapEl.inert = on;
+      $('.q-ferramentas').inert = on;
+      $('.qs').setAttribute('aria-busy', String(on));
+    };
     const render = () => {
+      transicao(false);
       sel = null; busy = false;
       if (!list.length) { $('[data-leitor]').textContent = 'Nenhuma questão com esses filtros.'; ferramentas.render(s,null); wrapEl.innerHTML = emptyHTML(); paintPager(); return; }
       const q = list[cur], a = pickOf(q), e = examOf(q.prova), hist = Store.history(q.id);
@@ -208,6 +215,8 @@ Pages.questoes = {
 
     /* rebuild the list (after a filter change, or a session switch) */
     const reload = (animate = true) => {
+      gsap.killTweensOf(wrapEl);
+      gsap.set(wrapEl, { x: 0, clearProps: 'filter' });
       list = build();
       let i = list.findIndex(q => q.id === s.curId);
       if (i < 0 && !free()) i = list.findIndex(q => !s.picks[q.id]);
@@ -218,6 +227,7 @@ Pages.questoes = {
       pager.innerHTML = list.map((q, k) => `<button data-q="${k}" aria-label="Questão ${q.n}${q.lingua ? ' de ' + LANG_NAME[q.lingua] : ''}, ${examName(examOf(q.prova))}">${s.kind === 'prova' ? q.n : k + 1}</button>`).join('');
       if (list[cur] && s.curId !== list[cur].id) Store.patchSession(s.id, { curId: list[cur].id }, false);
       if (!animate) return render();
+      transicao(true);
       gsap.to(wrapEl, { autoAlpha: 0, y: 8, duration: .18, onComplete() {
         render();
         gsap.fromTo(wrapEl, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out' });
@@ -225,7 +235,8 @@ Pages.questoes = {
     };
 
     const go = n => {
-      if (n === cur || n < 0 || n >= list.length) return;
+      if (wrapEl.inert || n === cur || n < 0 || n >= list.length) return;
+      transicao(true);
       const dir = n > cur ? 1 : -1;
       gsap.to(wrapEl, { autoAlpha: 0, x: -24 * dir, filter: 'blur(4px)', duration: .26, ease: 'power2.in', onComplete() {
         cur = n; Store.patchSession(s.id, { curId: list[n].id }); lastRes = null; render();
@@ -322,6 +333,7 @@ Pages.questoes = {
       ctx.refresh();
     });
     ctx.on(wrapEl, 'click', e => {
+      if (wrapEl.inert) return;
       const grau = e.target.closest('[data-confianca]');
       if (grau && !busy) {
         wrapEl.querySelectorAll('[data-confianca]').forEach(b => {
@@ -350,7 +362,7 @@ Pages.questoes = {
       if (p) { if (Store.clock.paused) Store.clock.resume(); else Store.clock.pause(); p.textContent = Store.clock.paused ? 'Retomar tempo' : 'Pausar tempo'; ctx.toast(Store.clock.paused ? 'Tempo pausado' : 'Tempo voltou a contar'); }
     });
     ctx.on(document, 'keydown', e => {
-      if (e.target.closest('input, select, textarea, [contenteditable], .menu, .idle') || e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.defaultPrevented) return;
+      if (wrapEl.inert || e.target.closest('input, select, textarea, [contenteditable], .menu, .idle') || e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.defaultPrevented) return;
       if (e.repeat && ['Enter','f','r'].includes(e.key)) return;
       const k = e.key.toUpperCase();
       if (list[cur] && k === 'F') return $('[data-foco]').click();

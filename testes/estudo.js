@@ -106,12 +106,16 @@ const { chromium, devices, page, U } = require('./lib.js');
 
     await el('[data-free]').click();
     await el('[data-free]').waitFor({state:'detached'});
-    await el('.q-confianca').waitFor();
+    await el('.qs[aria-busy="false"] .q-confianca').waitFor();
     await p.keyboard.press('f');
     await el('.modo-foco').waitFor();
     assert(await el('[data-head]').isHidden());
     await p.keyboard.press('r');
     await el('#q-notas').fill('a, b, c, 4');
+    assert.equal(await p.evaluate(() => {
+      const s = Store.active();
+      return Store.ext('foco')[s.id + ':' + s.curId].texto;
+    }), 'a, b, c, 4');
     await p.keyboard.press('Escape');
     assert.equal(await el('.opt.sel').count(),0);
     await el('[data-riscar]').click();
