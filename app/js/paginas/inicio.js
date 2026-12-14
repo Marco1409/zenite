@@ -46,6 +46,8 @@ Pages.inicio = {
         </div>
       </section>
 
+      ${Z.Agenda.resumo()}
+      ${Plano.html()}
       <section class="stats" aria-label="Resumo">
         ${statCard('blue', 'Nível', 'bars', L.n, `${L.xp} de ${L.need} XP`, { count: L.n, live: 'lvl', lives: 'xp', mini: L.pct })}
         ${statCard('green', 'Taxa de acerto', 'check', an.first ? pct(an.rate) + '%' : '—', rateSub(an), an.first ? { count: pct(an.rate), suffix: '%' } : {})}
@@ -67,7 +69,6 @@ Pages.inicio = {
         <button class="btn btn-blue" data-a data-rec>Começar sessão ${ARR}</button>`}
       </section>
 
-      ${Plano.html()}
       <section class="grid2 stack">
         <div class="card">
           <div class="card-h" data-a><h2 class="h2 serif">Missões de hoje</h2><span class="xp-goal"><span data-live="today">${S.today}</span> XP hoje</span></div>
@@ -86,6 +87,7 @@ Pages.inicio = {
   </div>`;
   },
   mount(root, ctx) {
+    Z.Agenda.mount(root,ctx);
     Plano.mount(root, ctx);
     ctx.scene(root.querySelector('.home-banner'), { mode: 0, paper: IMG.sky(), under: IMG.stars, zoom: 1.52, anchor: [.97, .98], fallbackBg: IMG.sky() });
     root.querySelectorAll('[data-rec]').forEach(b => ctx.on(b, 'click', () => runRecommend(ctx, recommend())));

@@ -45,6 +45,7 @@ Pages.revisao = {
         </div>
       </section>
       ${Agenda.html(fila)}
+      ${Z.Cartoes.html()}
       ${CadernoErros.html()}
     </main>
     ${appFoot()}
@@ -87,6 +88,7 @@ Pages.revisao = {
         <p class="note">Uma questão sai daqui quando tu acerta ela de novo. A primeira tentativa continua no histórico e na taxa principal.</p>
       </section>
       ${Agenda.html(fila)}
+      ${Z.Cartoes.html()}
       ${CadernoErros.html()}
     </main>
     ${appFoot()}
@@ -95,6 +97,7 @@ Pages.revisao = {
   mount(root, ctx) {
     ctx.scene(root.querySelector('.rev-img'), { mode: 1, paper: IMG.sky(), under: IMG.stars, zoom: 1.04, anchor: [.62, .5], fallbackBg: IMG.sky() });
     Agenda.mount(root, ctx);
+    Z.Cartoes.mount(root,ctx);
     CadernoErros.mount(root, ctx);
     const st = Pages.revisao.st, listEl = root.querySelector('[data-list]');
     const repaint = () => { listEl.innerHTML = revRows(st); gsap.from(listEl.children, { autoAlpha: 0, y: 8, duration: .45, stagger: .03, ease: 'expo.out' }); ctx.refresh(); };
