@@ -1,4 +1,10 @@
 /* ───────── Início ───────── */
+.plano-form .estudo-acoes>label:not(.select){display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.plano-form fieldset{border:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0;min-width:0}
+.plano-form legend{margin-bottom:8px;padding:0}
+.plano-form fieldset label{display:flex;align-items:center;gap:6px;background:var(--opt);border-radius:22px;min-height:42px;padding:0 14px;cursor:pointer}
+.plano-form input{accent-color:var(--blue)}
+.plano-form [role=alert]{color:var(--bad);margin-top:8px}
 .banner{margin-top:clamp(18px,1.9vw,27px);height:clamp(360px,34.7vw,500px);border-radius:var(--r-banner)}
 .home-banner .kid{right:9.6%;height:100%}
 .b-copy{position:absolute;left:clamp(24px,3.2vw,46px);top:15.4%;z-index:2;color:#fff;pointer-events:none;max-width:60%}

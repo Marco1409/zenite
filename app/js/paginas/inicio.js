@@ -7,7 +7,7 @@
 
 const Z = window.Z;
 const {
-  ARR, IMG, KIND_NAME, NE, Pages, SEP, Store, appFoot, appHeader, bar,
+  ARR, IMG, KIND_NAME, NE, Pages, Plano, SEP, Store, appFoot, appHeader, bar,
   dateLong, dias, esc, greet, missionsHTML, pct, rateSub, rateTxt,
   recommend, resumeSpec, runRecommend, sessProgress, startSession,
   statCard
@@ -67,6 +67,7 @@ Pages.inicio = {
         <button class="btn btn-blue" data-a data-rec>Começar sessão ${ARR}</button>`}
       </section>
 
+      ${Plano.html()}
       <section class="grid2 stack">
         <div class="card">
           <div class="card-h" data-a><h2 class="h2 serif">Missões de hoje</h2><span class="xp-goal"><span data-live="today">${S.today}</span> XP hoje</span></div>
@@ -85,6 +86,7 @@ Pages.inicio = {
   </div>`;
   },
   mount(root, ctx) {
+    Plano.mount(root, ctx);
     ctx.scene(root.querySelector('.home-banner'), { mode: 0, paper: IMG.sky(), under: IMG.stars, zoom: 1.52, anchor: [.97, .98], fallbackBg: IMG.sky() });
     root.querySelectorAll('[data-rec]').forEach(b => ctx.on(b, 'click', () => runRecommend(ctx, recommend())));
     ctx.on(root.querySelector('[data-resume]'), 'click', () => { const s = Store.resumeTarget(); if (s) startSession(ctx, Store.openSession(resumeSpec(s))); });
